@@ -1,0 +1,81 @@
+<ion-header [translucent]="true">
+  <ion-toolbar class="ppal-modal-toolbar">
+    <ion-title style="font-weight: bold;">Zonas de dolor</ion-title>
+    <ion-button mode="ios" class="close-button" color="light" slot="end" fill="clear" (click)="leaveModal()">
+      <ion-icon name="close"></ion-icon>
+    </ion-button>
+  </ion-toolbar>
+</ion-header>
+
+<ion-content padding>
+  <!-- PREGUNTA 2.1 -->
+  <ion-text>
+    <h4>Pregunta 2:</h4>
+    <p>Marque sobre la imagen las ZONAS del cuerpo donde siente dolor y evalúe su INTENSIDAD.</p>
+    <p>Haga doble click sobre la pestaña de la vista que desee visualizar.</p>
+  </ion-text>
+
+  <ion-segment mode="ios" scrollable="true" [(ngModel)]="segmentModel" size=12>
+    <!-- (click)="rendererInit()" -->
+    <ion-segment-button value="anterior">
+      <ion-label size=6>Anterior</ion-label>
+    </ion-segment-button>
+    <ion-segment-button value="posterior">
+      <ion-label size=6>Posterior</ion-label>
+    </ion-segment-button>
+  </ion-segment>
+
+  <ion-item *ngIf="segmentModel === 'anterior'" lines="none">
+    <svg class="svg" viewBox="25 0 190 411">
+      <defs>
+        <pattern id="massImage" patternUnits="userSpaceOnUse" width="431" height="411">
+          <image href="../../assets/img/painmap_male_411.png" x="0" y="0" width="431" height="411" />
+        </pattern>
+      </defs>
+      <rect fill="url(#massImage)" x="0" y="0" width="431" height="411"/>
+      <g *ngFor="let part of body_parts">
+        <circle #body_part
+          [attr.id]="part.id"
+          [attr.name]="part.name"
+          [attr.r]="part.r"
+          [attr.cx]="part.cx"
+          [attr.cy]="part.cy"
+          (click)="pressBodyPart(part.id)"
+        ></circle>
+      </g>
+      
+    </svg>
+  </ion-item>
+
+  <ion-item *ngIf="segmentModel === 'posterior'" lines="none">
+    <svg class="svg" viewBox="215 0 190 412">
+      <defs>
+        <pattern id="massImage" patternUnits="userSpaceOnUse" width="431" height="412">
+          <image href="../../assets/img/painmap_male_411.png" x="0" y="0" width="431" height="412" />
+        </pattern>
+      </defs>
+      <rect fill="url(#massImage)" x="0" y="0" width="431" height="412"/>
+      <g *ngFor="let part of body_parts">
+        <circle #body_part
+          [attr.id]="part.id"
+          [attr.name]="part.name"
+          [attr.r]="part.r"
+          [attr.cx]="part.cx"
+          [attr.cy]="part.cy"
+          (click)="pressBodyPart(part.id)"
+        ></circle>
+      </g>
+    </svg>
+  </ion-item>
+
+  <ion-list>
+    <ion-row>
+      <ion-col>
+        <ion-button mode="ios" style="font-weight: bold;" class="send-button" expand="block" size="large" (click)="saveModal()">
+          <ion-label class="ion-text-wrap">GUARDAR CAMBIOS</ion-label>
+        </ion-button>
+      </ion-col>
+    </ion-row>
+  </ion-list>
+
+</ion-content>

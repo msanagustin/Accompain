@@ -1,0 +1,121 @@
+<ion-header [translucent]="true">
+  <ion-toolbar class="ppal-toolbar">
+    <ion-title>Menú principal</ion-title>
+    <ion-buttons slot="end" class="toolbar-buttons" (click)="logout()">
+      <ion-icon class="logout-icon" name="log-out-outline"></ion-icon>
+    </ion-buttons>
+  </ion-toolbar>
+</ion-header>
+
+<ion-content [scrollY]="false" [fullscreen]="true">
+
+  <ion-refresher slot="fixed" (ionRefresh)="[getPatient($event), getEva($event), getMed($event)]">
+    <ion-refresher-content></ion-refresher-content>
+  </ion-refresher>
+
+  <!-- ✅ Saludo + botón de perfil + imagen alineados -->
+  <ion-item lines="none">
+    <!-- Contenedor con saludo + botón de perfil -->
+    <ion-grid class="home-info" style="display: flex; align-items: center;">
+      <ion-row style="align-items: center;">
+        <ion-col size="auto" style="display: flex; align-items: center;">
+          <div>
+            <div class="home-name">Hola {{patient.nombre}}</div>
+            <div class="home-date"><b>Fecha de hoy: &nbsp;</b>{{todayDate}}</div>
+            <div class="home-ultimo-acceso" *ngIf="ultimoAcceso">Último acceso: {{ultimoAcceso}}</div>   <!-- CAMBIO 12.1 -->
+          </div>
+          <!-- Botón redondo con icono de perfil -->
+          <ion-button fill="solid" shape="round" class="profile-button" [routerLink]="['/profile']">
+            <ion-icon name="person-outline"></ion-icon>
+          </ion-button>
+        </ion-col>
+      </ion-row>
+    </ion-grid>
+  
+    <!-- Logo a la derecha como antes -->
+    <ion-thumbnail slot="end">
+      <img src="assets/img/logo2.jpeg" alt="Logo Accompain" style="width:65px;height:65px;">
+    </ion-thumbnail>
+  </ion-item>
+
+  <ion-grid>
+
+    <!-- CAMBIO 17.3 / 18.2: una sola fila para todos; la configuración (grupos-cancer.ts) decide si hay Dieta y Ejercicio -->
+    <ion-row>
+      <ion-col [size]="tarjetas.includes('dieta_ejercicio') ? 6 : 12">
+        <ion-card class="information-card" [routerLink]="['information']">
+          <ion-card-content>
+            <ion-icon size="large" name="bag-add-outline"></ion-icon>
+            <ion-card-title>Información</ion-card-title>
+          </ion-card-content>
+        </ion-card>
+      </ion-col>
+    
+      <ion-col size="6" *ngIf="tarjetas.includes('dieta_ejercicio')">
+        <ion-card class="ejerdieta-card" [routerLink]="['ejerdieta']">
+          <ion-card-content>
+            <ion-icon size="large" name="fitness-outline"></ion-icon>
+            <ion-card-title>Dieta y Ejercicio</ion-card-title>
+          </ion-card-content>
+        </ion-card>
+      </ion-col>
+    </ion-row>
+  <!-- Tarjetas -->
+    <ion-row>
+      <ion-col size="12">
+        <ion-card class="diary-card" [routerLink]="['diary']">
+          <ion-card-content>
+            <ion-icon size="large" name="add-circle-outline"></ion-icon>
+            <ion-card-title>Diario de dolor</ion-card-title>
+          </ion-card-content>
+        </ion-card>
+      </ion-col>
+    </ion-row>
+
+  </ion-grid>
+
+  <ion-segment mode="ios" scrollable="true" [(ngModel)]="segmentModel" size="12">
+    <ion-segment-button value="eva">
+      <ion-label style="font-weight: bold; font-size: 110%;">Nivel de dolor</ion-label>
+    </ion-segment-button>
+    <ion-segment-button value="medicacion">
+      <ion-label style="font-weight: bold; font-size: 110%;">Rescates</ion-label>
+    </ion-segment-button>
+  </ion-segment>
+
+
+<div class="scrollable-table">
+  <ion-grid class="results-table" *ngIf="segmentModel === 'eva'">
+    <ion-row class="results-table-header">
+      <ion-col size="6" style="font-weight: bold; font-size: 100%;">Fecha</ion-col>
+      <ion-col size="6" style="font-weight: bold; font-size: 100%;">Nivel de dolor</ion-col>
+    </ion-row>
+    <ion-row class="table-body" *ngFor="let eva_entry of last_eva_forms">
+      <ion-col size="6">{{eva_entry.fecha_eva}}</ion-col>
+      <ion-col size="6">{{eva_entry.eva}}</ion-col>
+    </ion-row>
+    <ion-row *ngIf="last_eva_forms && last_eva_forms.length == 0">
+      <ion-item id="mensaje" class="ion-text-wrap" lines="none">Aún no existen registros de dolor (EVA)</ion-item>
+    </ion-row>
+  </ion-grid>
+</div>
+
+<div class="scrollable-table">
+  <ion-grid class="results-table" *ngIf="segmentModel === 'medicacion'">
+    <ion-row class="results-table-header">
+      <ion-col size="4" style="font-weight: bold; font-size: 100%;">Fecha</ion-col>
+      <ion-col size="5" style="font-weight: bold; font-size: 100%;">Medicamento</ion-col>
+      <ion-col size="3" style="font-weight: bold; font-size: 100%;">Uds.</ion-col>
+    </ion-row>
+    <ion-row class="table-body" *ngFor="let med_entry of last_medication_forms">
+      <ion-col size="4">{{med_entry.fecha_med}}</ion-col>
+      <ion-col size="5">{{med_entry.name}}</ion-col>
+      <ion-col size="3">{{med_entry.units}}</ion-col>
+    </ion-row>
+    <ion-row *ngIf="last_medication_forms && last_medication_forms.length == 0">
+      <ion-item id="mensaje2" class="ion-text-wrap" lines="none">Aun no existen registros de medicación de rescate</ion-item>
+    </ion-row>
+  </ion-grid>
+</div>
+
+</ion-content>

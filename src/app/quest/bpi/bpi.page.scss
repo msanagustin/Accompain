@@ -1,0 +1,69 @@
+ion-text {
+    font-family: 'Poppins', sans-serif;
+}
+
+h5 {
+    //font-weight: bold;
+    font-style: italic;
+    margin-top: 20px;
+    margin-right: 3%;
+    margin-left: 3%;
+    color: red
+}
+
+h4 {
+    font-weight: bold;
+    margin-top: 20px;
+    margin-right: 3%;
+    margin-left: 3%;
+}
+
+p {
+    margin-top: 10px;
+    margin-right: 3%;
+    margin-left: 3%;
+    font-size: 120%;
+}
+
+
+ion-select {
+    margin-top: 10px;
+    margin-right: 4%;
+    margin-left: 4%;
+
+    background-color: #ebebeb44;
+}
+
+ion-item {
+    margin-top: 10px;
+    margin-right: 5%;
+    margin-left: 5%;
+}
+
+.image-map{
+    display: block;
+    margin-left: auto;
+    margin-right: auto;
+}
+
+ion-col{
+  margin: auto;
+}
+
+ion-range {
+  padding: inherit;
+  margin-left: 20px;
+  margin-right: 20px;
+}
+
+.legend-table {
+    margin-left: 20px;
+    margin-right: 20px;
+}
+
+.legend-table-header{
+    font-size: 15px;
+    text-align: center;
+    
+    border-radius: 4px;
+}

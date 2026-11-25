@@ -1,0 +1,69 @@
+[
+    {
+        "name": "Paracetamol 500 mg",
+        "id": "1",
+        "redcap_value": "paracetamol500",
+        "min_units": 1,
+        "max_units": 5
+    },{
+        "name": "Paracetamol 650 mg", 
+        "id": "2",
+        "redcap_value": "paracetamol650",
+        "min_units": 1,
+        "max_units": 5
+    },{
+        "name": "Paracetamol 1 g", 
+        "id": "3",
+        "redcap_value": "paracetamol1",
+        "min_units": 1,
+        "max_units": 5
+    },{
+        "name": "Nolotil 575 mg", 
+        "id": "4",
+        "redcap_value": "nolotil575",
+        "min_units": 1,
+        "max_units": 5
+    },{
+        "name": "Ibuprofeno 400 mg",
+        "id": "5",
+        "redcap_value": "ibuprofeno400",
+        "min_units": 1,
+        "max_units": 5
+    },{
+        "name": "Ibuprofeno 600 mg",
+        "id": "6",
+        "redcap_value": "ibuprofeno600",
+        "min_units": 1,
+        "max_units": 5
+    },{
+        "name": "Fentanilo 100 mcg", 
+        "id": "7",
+        "redcap_value": "fentanilo100",
+        "min_units": 1,
+        "max_units": 5
+    },{
+        "name": "Fentanilo 200 mcg", 
+        "id": "8",
+        "redcap_value": "fentanilo200",
+        "min_units": 1,
+        "max_units": 5
+    },{
+        "name": "Fentanilo 400 mcg", 
+        "id": "9",
+        "redcap_value": "fentanilo400",
+        "min_units": 1,
+        "max_units": 5
+    },{
+        "name": "Fentanilo 800 mcg", 
+        "id": "10",
+        "redcap_value": "fentanilo800",
+        "min_units": 1,
+        "max_units": 5
+    },{
+        "name": "Otro", 
+        "id": "11",
+        "redcap_value": "unidades_otro",
+        "min_units": 1,
+        "max_units": 5
+    }
+]

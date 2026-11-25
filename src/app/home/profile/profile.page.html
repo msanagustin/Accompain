@@ -1,0 +1,97 @@
+<ion-header [translucent]="true">
+  <ion-toolbar class="ppal-toolbar">
+    <ion-buttons slot="start" class="close-buttons">
+      <ion-back-button text="" icon="arrow-back" color='light' defaultHref="../home"></ion-back-button>
+    </ion-buttons>
+    <ion-title>Perfil</ion-title>
+  </ion-toolbar>
+  
+</ion-header>
+
+
+<ion-content>
+
+  <ion-item-divider>
+    <ion-label>
+      Mis datos
+    </ion-label>
+  </ion-item-divider>
+
+  <ion-item>
+    <ion-grid *ngIf="patient">
+      <ion-row>
+        <ion-col class="profile-att" style="font-weight: bold;" size=5>Nombre</ion-col>
+        <ion-col size=7>{{ patient.nombre }}</ion-col>
+      </ion-row>
+
+      <ion-row>
+        <ion-col class="profile-att" style="font-weight: bold;" size=5>Apellidos</ion-col>
+        <ion-col size=7>{{ patient.apellidos }}</ion-col>
+      </ion-row>
+
+      <ion-row>
+        <ion-col class="profile-att" style="font-weight: bold;" size=5>Sexo</ion-col>
+        <ion-col size=7>{{ patient.sexo }}</ion-col>
+      </ion-row>
+
+      <ion-row>
+        <ion-col class="profile-att" style="font-weight: bold;" size=5>Fecha de nacimiento</ion-col>
+        <ion-col size=7>{{ patient.nacimiento}}</ion-col>
+      </ion-row>
+
+      <!-- <ion-row>
+        <ion-col class="profile-att" style="font-weight: bold;" size=5>Tipo primario</ion-col>
+        <ion-col size=7>{{ patient.tipo_primario }}</ion-col>
+      </ion-row> -->
+    </ion-grid>
+  </ion-item>
+
+  <ion-item-divider>
+    <ion-label>
+      Mi tratamiento
+    </ion-label>
+  </ion-item-divider>
+
+  <ion-item>
+    <ion-grid>
+      <ion-row>
+        <ion-col class="profile-att" style="font-weight: bold;" size=5>Tratamiento</ion-col>
+        <ion-col size=7>{{treatment.tratamiento}}</ion-col>
+      </ion-row>
+
+      <ion-row>
+        <ion-col class="profile-att" style="font-weight: bold;" size=5>Fecha de inicio del tratamiento</ion-col>
+        <ion-col>{{treatment.fecha_tratamiento}}</ion-col>
+      </ion-row>
+    </ion-grid>
+  </ion-item>
+
+  <!-- REPRESENTAR UNA LISTA DE MEDICAMENTOS BASALES -->
+  <!-- <ion-item-divider>
+    <ion-label>
+      Mi medicación
+    </ion-label>
+  </ion-item-divider> -->
+  
+  <!-- <ion-item> -->
+   <!-- <ion-grid>
+    <ion-row>
+      <ion-col class="profile-att" style="font-weight: bold;">Medicación rutinaria</ion-col>
+    </ion-row>
+    <ion-row>
+      <ion-col><ion-list *ngFor="let part of med">
+        <ion-label><ion-icon name="checkmark-circle"></ion-icon> {{part}}</ion-label>
+      </ion-list></ion-col>
+    </ion-row>
+   </ion-grid> -->
+
+   <!-- <ion-row>
+        <ion-col class="profile-att" size=5>Zonas tratadas</ion-col>
+        <ion-col><ion-list *ngFor="let part of treated_parts">
+          <ion-label>{{part.name}}</ion-label>
+        </ion-list></ion-col>
+      </ion-row> -->
+  <!-- </ion-item> -->
+  
+</ion-content>
+

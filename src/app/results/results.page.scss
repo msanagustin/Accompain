@@ -1,0 +1,33 @@
+ion-segment {
+  margin-left: 20px;
+  margin-right: 20px;
+  border-radius: 4px;
+}
+ion-segment-button {
+  color: #2874A6;
+  --indicator-color: #2874A6;
+  --indicator-height: 1px;
+  --background-checked: #F2F3F4;
+  --background: #F9F9F9;
+}
+  
+ 
+.results-table {
+  margin-left: 20px;
+  margin-right: 20px;
+}
+.table-header{
+  font-size: 15px;
+  text-align: center;
+    
+  color: #2874A6;
+  background-color: #F2F3F4;
+  
+  border-radius: 4px;
+}
+.table-body{
+  font-size: 14px;
+  text-align: center;
+
+  justify-content: center;
+}

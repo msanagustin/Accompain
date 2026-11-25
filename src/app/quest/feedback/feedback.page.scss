@@ -1,0 +1,84 @@
+ion-content {
+    --background: #f9f9f9;
+    font-family: 'Poppins', sans-serif;
+  }
+  
+  /* Título de la encuesta */
+  .titulo-encuesta {
+    font-size: 1.4em;
+    font-weight: 600;
+    margin-bottom: 10px;
+    padding: 0 12px;
+    color: #222;
+  }
+  
+  /* Bloque de información */
+  .info-bloque {
+    background: #f0f0f0;
+    padding: 16px;
+    border-radius: 10px;
+    margin: 15px 10px;
+    font-size: 1.05em;
+    color: #333;
+  }
+  
+  /* Cada pregunta */
+  .bloque-pregunta {
+    background-color: #ffffff;
+    margin: 18px 10px;
+    padding: 16px;
+    border-radius: 12px;
+    box-shadow: 0 1px 5px rgba(0,0,0,0.06);
+    border: 1px solid #e5e5e5;
+  }
+  
+  /* Texto de la pregunta */
+  .bloque-pregunta h4 {
+    font-size: 1.2em;
+    font-weight: 600;
+    margin-bottom: 6px;
+    color: #333;
+  }
+  
+  .bloque-pregunta p {
+    font-size: 1.05em;
+    margin-bottom: 14px;
+    color: #444;
+  }
+  
+  /* Slider */
+  ion-range {
+    margin: 10px 0 6px 0;
+    --bar-background: #dcdcdc;
+    --bar-background-active: #3880ff;
+    --knob-background: #3880ff;
+    --pin-background: #3880ff;
+    --pin-color: white;
+  }
+  
+  /* Texto de respuesta seleccionada */
+  .respuesta-elegida {
+    text-align: right;
+    font-size: 0.9em;
+    margin-top: 6px;
+    color: #555;
+  }
+  
+  /* Botón */
+  .send-button {
+    margin: 30px 20px;
+    font-weight: bold;
+    font-size: 1.1em;
+    --background: #3880ff;
+    --background-hover: #4c8dff;
+    --background-activated: #4c8dff;
+    --border-radius: 8px;
+  }
+
+  .tittle-text {
+    font-weight: bold;
+    text-align: center;
+    --font-family: "Segoe UI";
+    font-size: 130%;
+}
+  

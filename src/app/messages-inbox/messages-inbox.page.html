@@ -1,0 +1,54 @@
+<ion-header [translucent]="true">
+  <ion-toolbar class="ppal-toolbar">
+    <ion-title>Mensajes</ion-title>
+  </ion-toolbar>
+</ion-header>
+
+<ion-content [fullscreen]="true">
+
+  <ion-refresher slot="fixed" (ionRefresh)="[getMessageList($event)]">
+    <ion-refresher-content></ion-refresher-content>
+  </ion-refresher>
+
+  <ion-segment mode="ios" scrollable="true" [(ngModel)]="segmentModel" size=12>
+    <ion-segment-button value="unread_messages">
+      <ion-label style="font-weight: bold; font-size: 110%;">Mensajes no leídos</ion-label>
+    </ion-segment-button>
+    <ion-segment-button value="read_messages">
+      <ion-label style="font-weight: bold; font-size: 110%;">Mensajes leídos</ion-label>
+    </ion-segment-button>
+  </ion-segment>
+
+  <ion-list *ngIf="segmentModel == 'unread_messages' && unread_messages && unread_messages.length > 0">
+    <ion-item *ngFor="let message of unread_messages" [routerLink]="[message.id_mensaje]">
+      <ion-grid>
+        <ion-row>
+          <ion-col class="text_size">{{message.fecha_mensaje}}</ion-col>
+        </ion-row>
+        <ion-row>
+          <ion-col class="text_size">
+            <ion-label><b>{{message.remitente}}</b></ion-label>
+            <ion-text>{{message.asunto}}</ion-text>
+          </ion-col>
+        </ion-row>
+      </ion-grid>
+    </ion-item>
+  </ion-list>
+
+  <ion-list *ngIf="segmentModel == 'read_messages' && read_messages && read_messages.length > 0">
+    <ion-item *ngFor="let message of read_messages" [routerLink]="[message.id_mensaje]">
+      <ion-grid>
+        <ion-row>
+          <ion-col class="text_size">{{message.fecha_mensaje}}</ion-col>
+        </ion-row>
+        <ion-row>
+          <ion-col class="text_size">
+            <ion-label><b>{{message.remitente}}</b></ion-label>
+            <ion-text>{{message.asunto}}</ion-text>
+          </ion-col>
+        </ion-row>
+      </ion-grid>
+    </ion-item>
+  </ion-list>   
+
+</ion-content>

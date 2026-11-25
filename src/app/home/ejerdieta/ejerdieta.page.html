@@ -1,0 +1,42 @@
+<ion-header [translucent]="true">
+  <ion-toolbar class="ppal-toolbar">
+    <ion-buttons slot="start" class="close-buttons">
+      <ion-back-button text="" icon="arrow-back" color="light" defaultHref="../home"></ion-back-button>
+    </ion-buttons>
+    <ion-title>Alimentación y Ejercicio</ion-title>
+  </ion-toolbar>
+</ion-header>
+
+<ion-content class="full-screen-content">
+  
+  <div class="centered-container">
+    <!-- Tarjeta de Alimentación -->
+    <ion-card class="full-width-card">
+      <ion-card-header>
+        <ion-card-title class="card-title">
+          <ion-icon name="restaurant-outline" class="card-icon"></ion-icon>
+          <span class="card-title-text">Aprender sobre la alimentación</span>
+        </ion-card-title>
+      </ion-card-header>
+      <ion-card-content>
+        <ion-card-subtitle class="subtitle">Consejos de alimentación</ion-card-subtitle>
+        <ion-button class="custom-button" expand="block" (click)="goToDietaPage()">Comenzar</ion-button>
+      </ion-card-content>
+    </ion-card>
+
+    <!-- Tarjeta de Ejercicio -->
+    <ion-card class="full-width-card tarjeta-ejercicio">
+      <ion-card-header>
+        <ion-card-title class="card-title">
+          <ion-icon name="fitness-outline" class="card-icon"></ion-icon>
+          <span class="card-title-text">Aprender sobre el ejercicio</span>
+        </ion-card-title>
+      </ion-card-header>
+      <ion-card-content>
+        <ion-card-subtitle class="subtitle">Consejos de ejercicios</ion-card-subtitle>
+        <ion-button class="custom-button" expand="block" (click)="goToEjercicioPage()">Comenzar</ion-button>
+      </ion-card-content>
+    </ion-card>
+  </div>
+
+</ion-content>

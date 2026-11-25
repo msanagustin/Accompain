@@ -1,0 +1,46 @@
+<ion-header [translucent]="true">
+  <ion-toolbar class="ppal-toolbar">
+    <ion-buttons slot="start" class="close-buttons">
+      <ion-back-button text="" icon="arrow-back" color='light' defaultHref="../home"></ion-back-button>
+    </ion-buttons>
+    <ion-title>Diario del dolor</ion-title>
+  </ion-toolbar>
+</ion-header>
+
+<ion-content>
+
+  <!-- Cuestionario EVA -->
+  <ion-card mode="ios">
+    <ion-card-header>
+      <ion-card-title>Añadir nivel de dolor</ion-card-title>
+    </ion-card-header>
+    <ion-card-content>
+      <ion-card-subtitle class="ion-text-center" style="font-weight: bold;font-size: 100%;">Escala Visual Analógica (EVA)</ion-card-subtitle>
+      <ion-button mode="ios" expand="block" (click)="presentEvaModal()">Comenzar</ion-button>
+    </ion-card-content>
+  </ion-card>
+
+  <!-- Cuestionario Medicación de rescate -->
+  <ion-card mode="ios">
+    <ion-card-header>
+      <ion-card-title>Añadir medicación de rescate</ion-card-title>
+    </ion-card-header>
+    <ion-card-content>
+      <ion-card-subtitle class="ion-text-center" style="font-weight: bold; font-size: 100%;">Medicamentos de alivio rápido del dolor</ion-card-subtitle>
+      <ion-button mode="ios" expand="block" (click)="presentMedicationModal()">Comenzar</ion-button>
+    </ion-card-content>
+  </ion-card>
+
+
+  <!-- Cuestionario de Usabilidad -->
+  <ion-card mode="ios" *ngIf="app_fd === '1'">
+    <ion-card-header>
+      <ion-img class="logo-app" src="assets/img/accompain.jpg"></ion-img>
+    </ion-card-header>
+    <ion-card-content>
+      <ion-card-subtitle class="ion-text-center" style="font-weight: bold; font-size: 100%;">Cuestionario de Usabilidad Accompain</ion-card-subtitle>
+      <ion-button mode="ios" expand="block" (click)="presentFeedbackModal()">Comenzar</ion-button>
+    </ion-card-content>
+  </ion-card>
+  
+</ion-content>

@@ -1,0 +1,51 @@
+<ion-header [translucent]="true">
+  <ion-toolbar class="ppal-toolbar">
+    <ion-title>
+      Resultados
+    </ion-title>
+  </ion-toolbar>
+</ion-header>
+
+<ion-content [fullscreen]="true">
+  
+  <ion-refresher slot="fixed" (ionRefresh)="[patientEva($event), patientNumQuest($event)]">
+    <ion-refresher-content></ion-refresher-content>
+  </ion-refresher>
+  
+  <div class="ion-padding">
+ 
+    <ion-card>
+      <ion-card-header class="ion-text-center" style="font-weight: bold; font-size: 130%;">
+        EVA en el último mes
+      </ion-card-header>
+      <ion-card-content>
+        <canvas #lineCanvas style="position: relative; height:30vh; width:40vw"></canvas>
+        <ion-item *ngIf="noData" lines="none">
+          <ion-label class="ion-text-wrap" color="danger" style="font-weight: bold; font-size: 110%;">Aún no existen datos de EVA en {{mes}}</ion-label>
+        </ion-item>
+      </ion-card-content>
+    </ion-card>
+
+    <ion-card>
+      <ion-card-header class="ion-text-center" style="font-weight: bold; font-size: 130%;">
+        Cuestionarios respondidos
+      </ion-card-header>
+      <ion-card-content>
+        <canvas #barCanvas style="position: relative; height:30vh; width:40vw"></canvas>
+        <ion-grid style="font-weight: bold; font-size: 110%;">
+          <ion-row>
+            <ion-col  offset="2" class="ion-align-self-center">
+             {{yQuest[0]}}
+            </ion-col>
+            <ion-col offset="1.5" class="ion-align-self-center">
+              {{yQuest[1]}}
+             </ion-col>
+             <ion-col offset="1.5" class="ion-align-self-center">
+              {{yQuest[2]}}
+             </ion-col>
+          </ion-row>
+        </ion-grid>
+      </ion-card-content>
+    </ion-card>
+  </div>
+</ion-content>

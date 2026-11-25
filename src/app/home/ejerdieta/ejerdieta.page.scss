@@ -1,0 +1,143 @@
+/* Contenedor que centra los cuestionarios en la pantalla */
+.centered-container {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+  height: 100vh; /* Ocupa toda la pantalla */
+  gap: 10px; /* Espacio entre los cuestionarios */
+}
+
+/* Estilo para ocupar toda la pantalla */
+.full-screen-content {
+  text-align: center;
+  padding: 0;
+  height: 100vh;
+  overflow-y: hidden;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+}
+
+/* Tarjetas de ancho completo centradas */
+.full-width-card {
+  width: 90vw; /* Ocupar el 90% del ancho de la pantalla */
+  max-width: 500px; /* Limitar el tamaño en pantallas grandes */
+  height: 45vh; /* Reducir la altura para mejor visualización */
+  border-radius: 10px; /* Bordes redondeados para mejor diseño */
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  margin: 0;
+  padding: 20px;
+  box-shadow: 0px 4px 8px rgba(0, 0, 0, 0.1);
+}
+
+/* Estilo de los iconos en las tarjetas */
+.card-icon {
+  font-size: 32px;
+  margin-bottom: 10px;
+  color: #d33f6a; /* Rojo */
+}
+
+/* Títulos de las tarjetas */
+ion-card-title {
+  font-size: 2em;
+  font-weight: bold;
+  text-align: center;
+}
+
+/* Subtítulos de las tarjetas */
+.subtitle {
+  font-size: 1.3em;
+  font-weight: bold;
+  color: #1e3d58; /* Azul oscuro */
+  margin-bottom: 15px;
+}
+
+/* Botón corregido para que el texto se vea completamente */
+.custom-button {
+  font-weight: bold;
+  font-size: 1.4em;
+  background-color: #d33f6a !important; /* Rojo */
+  color: white !important;
+  border-radius: 8px;
+  padding: 15px 0;
+  width: 90%;
+  max-width: 350px;
+  box-shadow: 3px 5px 8px rgba(0, 0, 0, 0.15);
+  transition: background-color 0.3s, transform 0.2s;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  text-transform: uppercase;
+}
+
+/* Quitar cualquier fondo extraño */
+.custom-button::part(native) {
+  background: none !important;
+  border: none !important;
+  box-shadow: none !important;
+  height: auto !important;
+}
+
+/* Efecto hover */
+.custom-button:hover {
+  background-color: #b02e56 !important; /* Rojo más oscuro */
+  transform: scale(1.05);
+}
+
+/* ===== Centrado común de las dos tarjetas (alimentación y ejercicio) ===== */
+.full-width-card ion-card-header,
+.full-width-card ion-card-content {
+  width: 100%;
+  box-sizing: border-box;
+  text-align: center;
+}
+
+/* Grupo icono + título centrado; si el título es largo, baja de línea junto al icono sin descentrarse */
+.card-title {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  margin: 0 auto;
+  max-width: 100%;
+  line-height: 1.2;
+}
+.card-title .card-icon {
+  flex: 0 0 auto;       /* el icono nunca se encoge ni se parte */
+  margin-bottom: 0;
+}
+.card-title-text {
+  min-width: 0;
+  text-align: center;
+  overflow-wrap: break-word;
+  hyphens: none;
+}
+
+/* Subtítulo centrado, mismo espaciado en las dos tarjetas */
+.full-width-card .subtitle {
+  display: block;
+  text-align: center;
+  margin: 0 0 16px 0;
+}
+
+/* Botón: mismo tamaño en las dos tarjetas y centrado con el resto */
+.full-width-card .custom-button {
+  margin-left: auto;
+  margin-right: auto;
+}
+
+/* ===== Tarjeta de ejercicio en el verde de la sección de ejercicio (la de alimentación no cambia) ===== */
+.tarjeta-ejercicio ion-card-title,
+.tarjeta-ejercicio .card-icon {
+  color: var(--accompain-verde-ejercicio);
+}
+.tarjeta-ejercicio .custom-button,
+.tarjeta-ejercicio .custom-button:hover {
+  background-color: var(--accompain-verde-ejercicio) !important;
+}

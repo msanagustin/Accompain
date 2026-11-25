@@ -1,0 +1,40 @@
+// CAMBIO 20: mismo esquema que QLQ-BR23 pero en azul neutro (lo ven pacientes de todos los tipos salvo mama)
+.custom-background { --background: #eef4f9; }
+
+.question-container {
+  margin: 12px 16px;
+  border-radius: 12px;
+  background-color: #ffffff;
+  box-shadow: 0px 4px 6px rgba(0, 0, 0, 0.1);
+}
+
+h4 { font-weight: bold; font-size: 18px; color: #2f6a94; margin: 0; }
+
+.encabezado { margin: 16px 18px 4px; }
+
+p { font-size: 16px; color: #444; }
+.pregunta { font-size: 17px; color: #222; margin-bottom: 6px; }
+.ayuda { font-size: 14px; color: #666; font-style: italic; }
+
+.opcion {
+  --background: #f3f7fb;
+  --min-height: 44px;
+  border-radius: 8px;
+  margin-bottom: 6px;
+  font-size: 16px;
+}
+
+.opcion-sexo { --background: #5390b8; white-space: normal; height: auto; min-height: 56px; margin-bottom: 12px; }
+
+.progreso { margin: 12px 16px 0; }
+
+.botones { padding: 4px 10px; }
+
+.send-button { font-weight: bold; font-size: 17px; --background: #2f6a94; }
+
+.copyright { font-size: 12px; color: #777; text-align: center; padding: 8px 20px 24px; }
+
+.centro { display: flex; justify-content: center; padding-top: 40%; }
+
+.title-text { font-size: 1.1em; font-weight: bold; text-align: center; }
+.back-icon { font-size: 26px; padding-left: 10px; }

@@ -1,0 +1,103 @@
+// ion-text {
+//     font-family: 'Poppins', sans-serif;
+// }
+
+// h4 {
+//     font-weight: bold;
+//     margin-top: 20px;
+//     margin-right: 3%;
+//     margin-left: 3%;
+// }
+
+// p {
+//     margin-top: 10px;
+//     margin-right: 3%;
+//     margin-left: 3%;
+//     font-size: 120%;
+// }
+
+// ion-col{
+//     margin-top: 10px;
+//     margin-right: 3%;
+//     margin-left: 3%;
+//     width: 20px;
+// }
+
+
+// ion-select {
+//     margin-top: 10px;
+//     margin-right: 4%;
+//     margin-left: 4%;
+
+//     background-color: #ebebeb44;
+// }
+
+// ion-item {
+//     margin-top: 10px;
+//     margin-right: 5%;
+//     margin-left: 5%;
+// }
+/* Fondo con color suave */
+/* Fondo con un tono más relajante */
+.custom-background {
+    background-color: #e0f7fa; /* Azul pastel */
+}
+
+/* Contenedor de cada pregunta */
+.question-container {
+    margin: 20px;
+    padding: 15px;
+    border-radius: 15px;
+    background-color: #ffffff;
+    box-shadow: 0px 3px 5px rgba(0, 0, 0, 0.08);
+}
+
+/* Fuente y espaciado para mejor legibilidad */
+ion-text {
+    font-family: 'Poppins', sans-serif;
+    color: #333;
+}
+
+/* Estilización del título de la pregunta */
+h4 {
+    font-weight: bold;
+    font-size: 18px;
+    color: #00796b; /* Azul oscuro */
+}
+
+/* Párrafos descriptivos */
+p {
+    font-size: 16px;
+    color: #444;
+    margin-bottom: 10px;
+}
+
+/* Mejor presentación del ion-select */
+.custom-select {
+    background: #b2ebf2; /* Azul claro */
+    border-radius: 10px;
+    padding: 5px;
+}
+
+/* Botón de enviar con diseño atractivo */
+.send-button {
+    font-weight: bold;
+    font-size: 18px;
+    background-color: #009688; /* Turquesa */
+    color: white;
+    border-radius: 15px;
+    box-shadow: 2px 4px 6px rgba(0, 0, 0, 0.15);
+    transition: 0.3s;
+}
+
+.send-button:hover {
+    background-color: #00796b;
+}
+/* Título centrado en la barra superior */
+.title-text {
+    font-size: 1.4em;
+    font-weight: bold;
+    text-align: center;
+    color: #d33f6a; /* Rojo elegante */
+  }
+  

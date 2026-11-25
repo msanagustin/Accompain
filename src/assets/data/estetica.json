@@ -1,0 +1,120 @@
+[
+
+	{
+		"id":  1,
+		"question": "¿Cómo juzga el resultado estético de la cirugía y de la radioterapia de su mama?",
+		"label": "Resultado estético",
+		"redcap_value": "resultado_estetico",
+		"answers": [
+			{"option": "Excelente", "redcap_value": 1},
+            {"option": "Bueno", "redcap_value": 2},
+            {"option": "Satisfactorio", "redcap_value": 3},
+            {"option": "Malo", "redcap_value": 4},
+			{"option": "Muy malo", "redcap_value": 5}
+		]
+    },{
+        "id": 2,
+        "question": "¿Hay diferencias entre la mama tratada y la no tratada? ",
+        "label": "Diferencia entre mamas",
+        "redcap_value": "diferencia_mamas",
+        "answers": [
+            {"option": "Nada en absoluto", "redcap_value": 1},
+            {"option": "Un poco", "redcap_value": 2},
+            {"option": "Moderada", "redcap_value": 3},
+            {"option": "Mucha", "redcap_value": 4},
+			{"option": "Muchísima", "redcap_value": 5}
+        ]
+    },{
+        "id": 3,
+		"question": "¿Es la mama tratada menor que la otra mama?",
+		"label": "Mama más pequeña",
+		"redcap_value": "mama_menor",
+		"answers": [
+			{"option": "Nada en absoluto", "redcap_value": 1},
+            {"option": "Un poco", "redcap_value": 2},
+            {"option": "Moderada", "redcap_value": 3},
+            {"option": "Mucha", "redcap_value": 4},
+			{"option": "Muchísimo", "redcap_value": 5}
+		]
+	},{
+        "id": 4,
+		"question": "¿Es la mama tratada mayor que la otra mama?",
+		"label": "Mama más grande",
+		"redcap_value": "mama_mayor",
+		"answers": [
+			{"option": "Nada en absoluto", "redcap_value": 1},
+            {"option": "Un poco", "redcap_value": 2},
+            {"option": "Moderada", "redcap_value": 3},
+            {"option": "Mucha", "redcap_value": 4},
+			{"option": "Muchísimo", "redcap_value": 5}
+		]
+	},{
+        "id": 5,
+		"question": "¿Está la mama tratada deformada?",
+		"label": "Mama deformada",
+		"redcap_value": "mama_deformada",
+		"answers": [
+			{"option": "Nada en absoluto", "redcap_value": 1},
+            {"option": "Un poco", "redcap_value": 2},
+            {"option": "Moderada", "redcap_value": 3},
+            {"option": "Mucha", "redcap_value": 4},
+			{"option": "Muchísimo", "redcap_value": 5}
+		]
+	},{
+        "id": 6,
+		"question": "¿Está el pezón de la mama tratada desplazado, por ejemplo hacia arriba o hacia el lado?",
+		"label": "Pezón desplazado",
+		"redcap_value": "pezon_desplazado",
+		"answers": [
+			{"option": "Nada en absoluto", "redcap_value": 1},
+            {"option": "Un poco", "redcap_value": 2},
+            {"option": "Moderada", "redcap_value": 3},
+            {"option": "Mucha", "redcap_value": 4},
+			{"option": "Muchísimo", "redcap_value": 5}
+		]
+	},{
+        "id": 7,
+		"question": "¿Tiene la mama tratada el color de la piel cambiado?",
+		"label": "Cambio de color de mama",
+		"redcap_value": "mama_color",
+		"answers": [
+			{"option": "Nada en absoluto", "redcap_value": 1},
+            {"option": "Un poco", "redcap_value": 2},
+            {"option": "Moderada", "redcap_value": 3},
+            {"option": "Mucha", "redcap_value": 4},
+			{"option": "Muchísimo", "redcap_value": 5}
+		]
+	},{
+        "id": 8,
+		"question": "¿Es la mama tratada más dura que la otra mama? ",
+		"label": "Mama más dura",
+		"redcap_value": "mama_dura",
+		"answers": [
+			{"option": "Nada en absoluto", "redcap_value": 1},
+            {"option": "Un poco", "redcap_value": 2},
+            {"option": "Moderada", "redcap_value": 3},
+            {"option": "Mucha", "redcap_value": 4},
+			{"option": "Muchísimo", "redcap_value": 5}
+		]
+	},{
+        "id": 9,
+		"question": "¿Ha tenido dolor en la mama irradiada durante los últimos 2 meses?",
+		"label": "Dolor en la mama",
+		"redcap_value": "mama_dolor",
+		"answers": [
+			{"option": "Sí", "redcap_value": 1},
+            {"option": "No", "redcap_value": 2}
+		]
+	},{
+        "id": 10,
+		"question": "¿Necesita  tomar pastillas para el dolor?",
+		"label": "Pastillas para el dolor",
+		"redcap_value": "pastillas_dolor",
+		"answers": [
+			{"option": "Nunca", "redcap_value": 1},
+            {"option": "A veces", "redcap_value": 2},
+            {"option": "Regularmente", "redcap_value": 3}
+		]
+	}
+]
+        

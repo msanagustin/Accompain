@@ -1,0 +1,83 @@
+ion-toolbar ion-title {
+    font-family: 'Poppins', sans-serif;
+    font-size: 1.2em;
+}
+ion-text {
+    font-family: 'Poppins', sans-serif;
+}
+
+h5 {
+    //font-weight: bold;
+    font-style: italic;
+    margin-top: 20px;
+    margin-right: 3%;
+    margin-left: 3%;
+    color: red
+}
+
+h4 {
+    font-weight: bold;
+    margin-top: 20px;
+    margin-right: 3%;
+    margin-left: 3%;
+}
+
+p {
+    margin-top: 10px;
+    margin-right: 3%;
+    margin-left: 3%;
+    font-size: 120%;
+}
+
+
+ion-select {
+    margin-top: 10px;
+    margin-right: 4%;
+    margin-left: 4%;
+
+    background-color: #ebebeb44;
+}
+
+.segment-button {
+    margin-top: 10px;
+    margin-right: 4%;
+    margin-left: 4%;
+
+    --background: #ebebeb44;
+    --color: #2874A6;
+    --background-activated-opacity: 0.8;
+    font-weight: bold;
+    font-size: 110%;
+}
+
+.segment-button {
+    font-weight: bold;
+    font-size: 110%;
+    text-align: center;
+    --background: #ebebeb44;
+    --color: #2874A6;
+    --border-color: black;
+    --border-radius: 15px;
+    --box-shadow: 0 3px #999;
+  }
+
+ion-item {
+    margin-top: 10px;
+    margin-right: 5%;
+    margin-left: 5%;
+}
+
+.image-map{
+    display: block;
+    margin-left: auto;
+    margin-right: auto;
+}
+
+ion-col{
+  margin: auto;
+}
+
+ion-label {
+    font-size: 130%;
+    font-weight: bold;
+}

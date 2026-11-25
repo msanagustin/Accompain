@@ -1,0 +1,7 @@
+{
+  "name": "accompain",
+  "integrations": {
+    "capacitor": {}
+  },
+  "type": "angular"
+}

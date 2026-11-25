@@ -1,0 +1,230 @@
+/* ===== CAMBIO 18.1: paleta azul de la sección Información (antes rosa/morado de mama) =====
+   El tema (variables.scss) no tiene este azul, por eso se definen aquí, solo para esta página. */
+:host {
+  --info-azul: #5390b8;          /* azul de la app: títulos grandes */
+  --info-azul-oscuro: #2f6a94;   /* más oscuro: negrita y subtítulos (más contraste para texto pequeño) */
+  --info-azul-claro: #a9c8dc;    /* líneas separadoras suaves */
+}
+
+/* Líneas <hr> de las diapositivas: mismo grosor por defecto, solo cambia el color */
+hr {
+  border-color: var(--info-azul-claro);
+}
+
+.swiper-slide {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  padding: 20px;
+}
+
+/* Espaciado para títulos dentro del Swiper */
+.swiper-slide h2 {
+  margin-top: 1rem;
+  font-size: 1.8em;
+  font-weight: bold;
+  color: var(--info-azul); /* CAMBIO 18.1: antes #d33f6a (rosa) */
+}
+
+/* Ajuste de las imágenes dentro del Swiper */
+.swiper-slide img {
+  max-height: 250px;
+  max-width: 80%;
+  margin: 15px auto;
+  border-radius: 10px;
+  box-shadow: 2px 4px 8px rgba(0, 0, 0, 0.1);
+}
+
+/* Estilo para los párrafos generales */
+p {
+  font-size: 1.1em;
+  line-height: 1.6;
+  color: #333;
+  text-align: justify;
+  padding: 0 20px;
+}
+
+/* Negrita destacada (CAMBIO 18.1: azul oscuro; antes #d33f6a rosa).
+   Solo la negrita dentro de párrafos: así no pisa el color de .title/.subtitle (que también son <strong>) */
+p b,
+p strong {
+  color: var(--info-azul-oscuro);
+}
+
+/* Información sobre el cáncer */
+.cancer-info {
+  font-family: 'Arial', sans-serif;
+  color: #333;
+  line-height: 1.6;
+  text-align: left;
+  padding: 20px;
+}
+
+/* Título principal */
+.title {
+  font-size: 1.6em;
+  text-align: center;
+  color: var(--info-azul); /* CAMBIO 18.1: antes #d33f6a (rosa) */
+  font-weight: bold;
+  margin-bottom: 10px;
+}
+
+/* Subtítulos */
+.subtitle {
+  font-size: 1.3em;
+  color: var(--info-azul-oscuro); /* CAMBIO 18.1: antes #6a1b9a (morado) */
+  font-weight: bold;
+  margin-top: 20px;
+}
+
+/* Línea divisoria */
+.divider {
+  margin: 20px 0;
+  border-bottom: 2px solid var(--info-azul-claro); /* CAMBIO 18.1: antes #d33f6a (rosa) */
+  width: 80%;
+  align-self: center;
+}
+/* Efecto hover para el botón de información legal */
+ion-button[color="secondary"]:hover {
+  transform: scale(1.05);
+}
+
+/* QUITAR COLOR DE FONDO DE LOS NÚMEROS DE PÁGINA */
+ion-chip {
+  background-color: transparent !important; /* Fondo transparente */
+  color: #333 !important; /* Color del texto neutro */
+  font-weight: bold;
+  font-size: 1.1em;
+  padding: 5px 10px;
+  border-radius: 20px;
+  margin-bottom: 10px;
+  border: 1px solid #ccc; /* Línea sutil para mejor visibilidad */
+}
+
+/* Ajuste en hover para los números de página */
+ion-chip:hover {
+  background-color: rgba(0, 0, 0, 0.05) !important; /* Sutil cambio en hover */
+}
+
+.scroll-hint {
+  text-align: center;
+  margin: 8px 0 14px;
+  font-size: 14px;
+  color: #666;
+  font-family: 'Poppins', sans-serif;
+
+  ion-icon {
+    font-size: 18px;
+    vertical-align: middle;
+    margin-right: 5px;
+    color: #666;
+  }
+}
+
+/* ===== Márgenes comunes de TODAS las diapositivas (incluida #plantillaInfo, para todos los tipos) =====
+   Nota: la regla .swiper-slide de arriba no llega a aplicarse (esos div los crea el componente Swiper y la
+   encapsulación de Angular no los alcanza). Por eso el margen se pone en .slide, que es nuestro.
+   Un solo margen horizontal para títulos y cuerpo, más la zona segura (notch / bordes redondeados). */
+:host {
+  --info-margen: 20px;
+  --info-titulo: var(--info-azul);   /* color ÚNICO de todos los títulos y subtítulos de las slides */
+  --espacio-imagen-titulo: 18px;     /* separación ÚNICA entre la imagen de cada slide y lo que va debajo */
+}
+
+.slide {
+  box-sizing: border-box;
+  width: 100%;
+  padding-left: calc(var(--info-margen) + env(safe-area-inset-left, 0px));
+  padding-right: calc(var(--info-margen) + env(safe-area-inset-right, 0px));
+  padding-bottom: env(safe-area-inset-bottom, 0px);
+}
+
+/* El margen ya lo da .slide: el cuerpo y los bloques interiores no añaden otro distinto */
+.slide p,
+.slide .cancer-info,
+.slide .emotion-info {
+  padding-left: 0;
+  padding-right: 0;
+}
+
+/* Títulos: alineados con el cuerpo, sin tocar los bordes y bajando de línea si son largos */
+.slide h1,
+.slide h2,
+.slide h3,
+.slide .title,
+.slide .subtitle {
+  display: block;
+  box-sizing: border-box;
+  max-width: 100%;
+  margin-left: 0;
+  margin-right: 0;
+  padding: 0;
+  white-space: normal;
+  overflow-wrap: break-word;
+  word-break: normal;
+  -webkit-hyphens: none;   /* sin guiones automáticos ("necesi-/tas") */
+  hyphens: none;
+  line-height: 1.25;
+  text-align: left;        /* alineados con el cuerpo */
+  color: var(--info-titulo);
+  font-weight: 700;
+}
+
+/* Única excepción: título de la última slide ("Contacto ayuda técnica Accompain:"), centrado */
+.slide .titulo-centrado {
+  text-align: center;
+}
+
+/* La negrita interna de un título (p. ej. <h3><b>…</b></h3>) toma el mismo color */
+.slide h1 b,
+.slide h2 b,
+.slide h3 b {
+  color: inherit;
+}
+
+/* Tamaños que se reducen en pantallas pequeñas sin pasar del tamaño actual */
+.slide h2 { font-size: clamp(1.35rem, 6vw, 1.8em); }
+.slide .title { font-size: clamp(1.25rem, 5.5vw, 1.6em); }
+.slide .subtitle { font-size: clamp(1.1rem, 4.8vw, 1.3em); }
+
+/* Al ser ahora bloques, el primer <br> que les sigue sobraría (dejaría un hueco extra) */
+.slide .title + br,
+.slide .subtitle + br {
+  display: none;
+}
+
+/* Las imágenes tienen 350px fijos en el HTML: en pantallas estrechas no deben salirse ni deformarse */
+.slide img {
+  max-width: 100%;
+  object-fit: contain;
+  /* bloque centrado y con el MISMO hueco debajo en todas las slides.
+     !important porque algunas imágenes traen margin en línea (style="margin: 0 auto") */
+  display: block;
+  margin-left: auto !important;
+  margin-right: auto !important;
+  margin-top: 0;
+  margin-bottom: var(--espacio-imagen-titulo) !important;
+}
+
+/* Lo que sigue a la imagen (normalmente el título) no suma su propio margen superior:
+   así el hueco es exactamente --espacio-imagen-titulo en todas las slides */
+.slide img + * {
+  margin-top: 0 !important;
+}
+
+/* ===== Botones de la última slide: mismos estilos para los dos, solo cambia el relleno ===== */
+.slide .boton-info {
+  display: block;
+  width: 100%;
+  height: 52px;
+  margin: 0 0 12px 0;       /* misma separación entre ellos en todas las pantallas */
+  --border-radius: 12px;
+  --padding-start: 12px;
+  --padding-end: 12px;
+  font-size: 16px;
+  font-weight: bold;
+  text-transform: none;
+  white-space: normal;
+}

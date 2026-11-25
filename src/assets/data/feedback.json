@@ -1,0 +1,132 @@
+[
+    {
+		"id": 1,
+		"question": "Creo que me gustaría usar este sistema frecuentemente.",
+		"label": "frecuencia",
+		"redcap_value": "p_1a",
+		"answers": [
+			{"option": "1", "redcap_value": 1},
+			{"option": "2", "redcap_value": 2},
+            {"option": "3", "redcap_value": 3},
+            {"option": "4", "redcap_value": 4},
+			{"option": "5", "redcap_value": 5}
+		]
+	},
+	{
+		"id": 2,
+		"question": "Encontré el sistema innecesariamente complejo.",
+		"label": "complejo",
+		"redcap_value": "p_1b",
+		"answers": [
+			{"option": "1", "redcap_value": 1},
+			{"option": "2", "redcap_value": 2},
+            {"option": "3", "redcap_value": 3},
+            {"option": "4", "redcap_value": 4},
+			{"option": "5", "redcap_value": 5}
+		]
+	},
+	{
+		"id": 3,
+		"question": "Pienso que el sistema era fácil de utilizar.",
+		"label": "facilidad",
+		"redcap_value": "p_2",
+		"answers": [
+			{"option": "1", "redcap_value": 1},
+			{"option": "2", "redcap_value": 2},
+            {"option": "3", "redcap_value": 3},
+            {"option": "4", "redcap_value": 4},
+			{"option": "5", "redcap_value": 5}
+		]
+	},
+	{
+		"id": 4,
+		"question": "Creo que necesitaría el apoyo de un técnico para poder utilizar este sistema.",
+		"label": "apoyo",
+		"redcap_value": "p_3",
+		"answers": [
+			{"option": "1", "redcap_value": 1},
+			{"option": "2", "redcap_value": 2},
+            {"option": "3", "redcap_value": 3},
+            {"option": "4", "redcap_value": 4},
+			{"option": "5", "redcap_value": 5}
+		]
+	},
+	{
+		"id": 5,
+		"question": "Encontré que las diferentes funciones del sistema estaban bien integradas.",
+		"label": "integradas",
+		"redcap_value": "p_4",
+		"answers": [
+			{"option": "1", "redcap_value": 1},
+			{"option": "2", "redcap_value": 2},
+            {"option": "3", "redcap_value": 3},
+            {"option": "4", "redcap_value": 4},
+			{"option": "5", "redcap_value": 5}
+		]
+	},
+	{
+		"id": 6,
+		"question": "Pienso que había demasiada inconsistencia en el sistema.",
+		"label": "inconsistencia",
+		"redcap_value": "p_5",
+		"answers": [
+			{"option": "1", "redcap_value": 1},
+			{"option": "2", "redcap_value": 2},
+            {"option": "3", "redcap_value": 3},
+            {"option": "4", "redcap_value": 4},
+			{"option": "5", "redcap_value": 5}
+		]
+	},
+	{
+		"id": 7,
+		"question": "Imagino que la mayoría de las personas aprendería a utilizar el sistema rápidamente.",
+		"label": "utilizacion",
+		"redcap_value": "p_6",
+		"answers": [
+			{"option": "1", "redcap_value": 1},
+			{"option": "2", "redcap_value": 2},
+            {"option": "3", "redcap_value": 3},
+            {"option": "4", "redcap_value": 4},
+			{"option": "5", "redcap_value": 5}
+		]
+	},
+	{
+		"id": 8,
+		"question": "Encontré el sistema muy complicado de usar.",
+		"label": "complejo",
+		"redcap_value": "p_7",
+		"answers": [
+			{"option": "1", "redcap_value": 1},
+			{"option": "2", "redcap_value": 2},
+            {"option": "3", "redcap_value": 3},
+            {"option": "4", "redcap_value": 4},
+			{"option": "5", "redcap_value": 5}
+		]
+	},
+	{
+		"id": 9,
+		"question": "Me sentí muy seguro al utilizar este sistema.",
+		"label": "seguro",
+		"redcap_value": "p_8",
+		"answers": [
+			{"option": "1", "redcap_value": 1},
+			{"option": "2", "redcap_value": 2},
+            {"option": "3", "redcap_value": 3},
+            {"option": "4", "redcap_value": 4},
+			{"option": "5", "redcap_value": 5}
+		]
+	},
+	{
+		"id": 10,
+		"question": "Necesité aprender muchas cosas antes de poder empezar a utilizar el sistema.",
+		"label": "aprender",
+		"redcap_value": "p_9",
+		"answers": [
+			{"option": "1", "redcap_value": 1},
+			{"option": "2", "redcap_value": 2},
+            {"option": "3", "redcap_value": 3},
+            {"option": "4", "redcap_value": 4},
+			{"option": "5", "redcap_value": 5}
+		]
+	}
+]

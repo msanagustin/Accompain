@@ -1,0 +1,115 @@
+/* Fondo con un tono lila pastel */
+.custom-background {
+    background-color: #f3e5f5; /* Lila pastel */
+}
+
+/* Contenedor de cada pregunta */
+.question-container {
+    margin: 20px;
+    padding: 18px;
+    border-radius: 15px;
+    background-color: #ffffff;
+    box-shadow: 0px 3px 5px rgba(0, 0, 0, 0.08);
+}
+
+/* Fuente y espaciado para mejor legibilidad */
+ion-text {
+    font-family: 'Poppins', sans-serif;
+    color: #333;
+}
+
+/* Estilización del título de la pregunta */
+h4 {
+    font-weight: bold;
+    font-size: 18px;
+    color: #995ea9; /* Morado oscuro */
+}
+
+/* Párrafos descriptivos */
+p {
+    font-size: 16px;
+    color: #444;
+    margin-bottom: 10px;
+}
+
+/* Mejor presentación del ion-select */
+.custom-select {
+    background: #e1bee7; /* Lila claro */
+    border-radius: 10px;
+    padding: 6px;
+}
+
+/* Botón de enviar con diseño atractivo */
+.send-button {
+    font-weight: bold;
+    font-size: 18px;
+    background-color: #8e24aa; /* Morado */
+    color: white;
+    border-radius: 15px;
+    box-shadow: 2px 4px 6px rgba(0, 0, 0, 0.15);
+    transition: 0.3s;
+}
+
+.send-button:hover {
+    background-color: #6a1b9a;
+}
+
+/* Título centrado en la barra superior */
+.title-text {
+    font-size: 1.4em;
+    font-weight: bold;
+    text-align: center;
+    color: #d33f6a !important; /* Rojo/rosa */
+}
+
+/* ESTILO CORREGIDO PARA QUE EL ENCABEZADO TENGA FONDO BLANCO Y LETRAS ROJAS */
+.ppal-toolbar {
+    background-color: white !important; /* Fondo blanco */
+    color: #d33f6a !important; /* Letras en rojo/rosa */
+    --ion-color-primary: white !important;
+    --background: white !important;
+}
+
+/* Asegurar que el título se vea rojo/rosa */
+ion-title {
+    color: #d33f6a !important; /* Rojo/rosa */
+    font-weight: bold;
+}
+
+/* Eliminar cualquier sombra o borde en el toolbar */
+ion-toolbar {
+    --border-color: transparent !important;
+    box-shadow: none !important;
+}
+
+/* Permitir que las opciones del ion-select se vean completas */
+ion-select-option {
+    white-space: normal !important;
+    overflow: visible !important;
+    text-overflow: unset !important;
+  }
+  
+  /* Ajustar el contenedor del popover (solo si usas interface="popover") */
+  ion-popover {
+    --min-width: 300px;
+    --max-width: 90vw;
+  }
+  
+  ion-select-option {
+    white-space: normal !important;
+    overflow-wrap: break-word !important;
+    white-space: pre-line !important;
+    text-overflow: unset !important;
+    line-height: 1.4 !important;
+  }
+  ion-popover {
+    --min-width: 280px;
+    --max-width: 95vw;
+  }
+  
+  .popover-content {
+    white-space: normal !important;
+  }
+
+
+

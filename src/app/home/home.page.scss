@@ -1,0 +1,162 @@
+.logout-icon {
+  font-size: 24px; /* Reducir tamaño del icono de logout */
+}
+
+.home-name {
+  font-size: 24px;
+  padding-left: 10px;
+  padding-right: 10px;
+  padding-top: 6px;
+  padding-bottom: 2px;
+}
+
+.home-date {
+  font-size: 14px;
+  padding-left: 10px;
+  padding-right: 10px;
+  padding-bottom: 6px;
+}
+
+#mensaje,
+#mensaje2 {
+  text-align: center;
+  font-size: 12px;
+  font-weight: bold;
+  margin-right: 15px;
+  margin-left: 15px;
+}
+
+ion-card {
+  border-radius: 8px;
+  width: 100%;
+  margin: 0 !important;
+
+  ion-card-header {
+    height: 0px;
+  }
+
+  ion-card-content {
+    text-align: center;
+    justify-content: center;
+    padding: 18px;
+  }
+
+  ion-icon {
+    font-size: 22px;
+    color: #1b4f72;
+  }
+
+  ion-card-title,
+  ion-card-subtitle {
+    font-size: 14px;
+    font-weight: bold;
+    color: #1b4f72;
+  }
+}
+
+.profile-card {
+  --background: #d4efdf;
+}
+.information-card {
+  --background: #d1f2eb;
+}
+.diary-card {
+  --background: #aed6f1;
+}
+.feedback-card {
+  --background: #fef5e7;
+}
+.ejerdieta-card {
+  --background: #f1e9f7;
+}
+
+ion-segment {
+  margin-left: 15px;
+  margin-right: 15px;
+  border-radius: 4px;
+}
+
+ion-segment-button {
+  font-size: 14px;
+  font-weight: normal; /* Todas empiezan sin negrita */
+  color: #2874a6;
+  --indicator-color: #2874a6;
+  --indicator-height: 2px;
+  --background: #f9f9f9;
+  --background-checked: #d6eaf8; /* Color más visible al seleccionar */
+}
+
+ion-segment-button.segment-button-checked {
+  font-weight: bold; /* Solo la activa va en negrita */
+  color: #1b4f72;
+}
+
+// .profile-button {
+//   width: 42px;
+//   height: 42px;
+//   margin-left: 12px;
+//   border-radius: 50%;
+//   --padding-start: 0;
+//   --padding-end: 0;
+//   display: flex;
+//   align-items: center;
+//   justify-content: center;
+// }
+.profile-button {
+  width: 42px;
+  height: 42px;
+  margin-left: 12px;
+  border-radius: 50%;
+  --background: #2874A6;
+  --color: white;
+  --padding-start: 0;
+  --padding-end: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.profile-button::part(native) {
+  color: white;
+}
+
+.profile-button ion-icon {
+  color: white !important;
+  font-size: 22px;
+}
+
+
+
+
+.profile-button ion-icon {
+  font-size: 24px;
+  color: #1b4f72;
+}
+.logo-floating {
+  position: absolute;
+  top: 120px; /* ajusta según la altura real del toolbar + item */
+  right: 16px;
+  width: 65px;
+  height: 65px;
+  z-index: 10;
+}
+
+.logo-floating img {
+  width: 100%;
+  height: 100%;
+  border-radius: 8px;
+  object-fit: cover;
+}
+
+.scrollable-table {
+  max-height: 40vh; /* o ajusta según necesites */
+  overflow-y: auto;
+  margin: 0 15px;
+}
+
+/* CAMBIO 12.1: último acceso */
+.home-ultimo-acceso {
+  font-size: 12px;
+  padding-left: 10px;
+  color: var(--ion-color-medium);
+}

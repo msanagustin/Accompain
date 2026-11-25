@@ -1,0 +1,1554 @@
+[
+    {
+        "id": 1,
+        "question": "Durante los últimos días, ¿ha sufrido PÉRDIDAS DE MEMORIA?",
+        "label": "Alteracion_cognitiva",
+        "category": "Neurológico",
+        "redcap_value": "altcognitiva_sintoma",
+        "answers": [
+            {"option": "No", "redcap_value": 0},
+            {"option": "Sí", "redcap_value": 1, "properties": [
+                {
+                    "question": "Frecuencia de las pérdidas de memoria",
+                    "label": "Frecuencia",
+                    "redcap_value": "frec_altcognitiva",
+                    "answers": [
+                        {"option": "Todo el día", "redcap_value": 0},
+                        {"option": "Por la mañana", "redcap_value": 1},
+                        {"option": "Por la tarde", "redcap_value": 2}
+                    ]
+                },{
+                    "question": "Intensidad de las pérdidas de memoria",
+                    "label": "Intensidad",
+                    "redcap_value": "intensidad_altcognitiva",
+                    "answers": [
+                        {"option": "Leve, sin interferir en actividades diarias", "redcap_value": 1},
+                        {"option": "Moderado, interfiere en actividades diarias", "redcap_value": 2},
+                        {"option": "Severo, impide realizar las actividades diarias", "redcap_value": 3}
+                    ]
+                }
+            ]}
+        ]
+    },{
+        "id": 2,
+        "question": "Durante los últimos días, ¿ha sufrido DETERIORO DE LA CONCENTRACIÓN?",
+        "label": "Deterioro_de_la_concentracion",
+        "category": "Neurológico",
+        "redcap_value": "detconcentracion_sintoma",
+        "answers": [
+            {"option": "No", "redcap_value": 0},
+            {"option": "Sí", "redcap_value": 1, "properties": [
+                {
+                    "question": "Frecuencia del deterioro de la concentración",
+                    "label": "Frecuencia",
+                    "redcap_value": "frec_detconcentracion",
+                    "answers": [
+                        {"option": "Todo el día", "redcap_value": 0},
+                        {"option": "Por la mañana", "redcap_value": 1},
+                        {"option": "Por la tarde", "redcap_value": 2}
+                    ]
+                },{
+                    "question": "Intensidad del deterioro de la concentración",
+                    "label": "Intensidad",
+                    "redcap_value": "int_detconcentracion",
+                    "answers": [
+                        {"option": "Falta de atención leve", "redcap_value": 1},
+                        {"option": "Nivel disminuido de concentración (limitante)", "redcap_value": 2},
+                        {"option": "Deterioro severo de la atención (muy limitante)", "redcap_value": 3}
+                    ]
+                }
+            ]}
+        ]
+    },{
+        "id": 3,
+        "question": "Durante los últimos días, ¿SE DUERME con facilidad?",
+        "label": "Nivel_deprimido_de_donciencia",
+        "category": "Neurológico",
+        "redcap_value": "depconciencia_sintoma",
+        "answers": [
+            {"option": "No", "redcap_value": 0},
+            {"option": "Sí", "redcap_value": 1, "properties": [
+                {
+                    "question": "Frecuencia del sueño",
+                    "label": "Frecuencia",
+                    "redcap_value": "frec_depconciencia",
+                    "answers": [
+                        {"option": "Todo el día", "redcap_value": 0},
+                        {"option": "Por la mañana", "redcap_value": 1},
+                        {"option": "Por la tarde", "redcap_value": 2}
+                    ]
+                },{
+                    "question": "Intensidad del sueño",
+                    "label": "Intensidad",
+                    "redcap_value": "int_depconciencia",
+                    "answers": [
+                        {"option": "Disminución del nivel de alerta", "redcap_value": 1},
+                        {"option": "Respuesta lenta a estímulos (limitante)", "redcap_value": 2},
+                        {"option": "Difícil de despertar - Somnolencia", "redcap_value": 3}
+                    ]
+                }
+            ]}
+        ]
+    },{
+        "id": 4,
+        "question": "Durante los últimos días, ¿ha sufrido DOLOR DE CABEZA?",
+        "label": "Cefalea",
+        "category": "Neurológico",
+        "redcap_value": "cefalea_sintoma",
+        "answers": [
+            {"option": "No", "redcap_value": 0},
+            {"option": "Sí", "redcap_value": 1, "properties": [
+                {
+                    "question": "Frecuencia de los dolores",
+                    "label": "Frecuencia",
+                    "redcap_value": "frec_cefalea",
+                    "answers": [
+                        {"option": "Todo el día", "redcap_value": 0},
+                        {"option": "Por la mañana", "redcap_value": 1},
+                        {"option": "Por la tarde", "redcap_value": 2}
+                    ]
+                },{
+                    "question": "Intensidad de los dolores",
+                    "label": "Intensidad",
+                    "redcap_value": "intensidad_cefalea",
+                    "answers": [
+                        {"option": "Leve", "redcap_value": 1},
+                        {"option": "Moderada (limitante)", "redcap_value": 2},
+                        {"option": "Severa (muy limitante)", "redcap_value": 3}
+                    ]
+                }
+            ]}
+        ]
+    },{
+        "id": 5,
+        "question": "Durante los últimos días, ¿tiene mucho SUEÑO?",
+        "label": "Somnolencia",
+        "category": "Neurológico",
+        "redcap_value": "somnolencia_sintoma",
+        "answers": [
+            {"option": "No", "redcap_value": 0},
+            {"option": "Sí", "redcap_value": 1, "properties": [
+                {
+                    "question": "Frecuencia de la somnolencia",
+                    "label": "Frecuencia",
+                    "redcap_value": "frec_somnolencia",
+                    "answers": [
+                        {"option": "Todo el día", "redcap_value": 0},
+                        {"option": "Por la mañana", "redcap_value": 1},
+                        {"option": "Por la tarde", "redcap_value": 2}
+                    ]
+                },{
+                    "question": "Intensidad de la somnolencia",
+                    "label": "Intensidad",
+                    "redcap_value": "intensidad_somnolencia",
+                    "answers": [
+                        {"option": "Leve pero más de lo habitual", "redcap_value": 1},
+                        {"option": "Sedación moderada (limitante)", "redcap_value": 2},
+                        {"option": "Obnubilación o estupor", "redcap_value": 3}
+                    ]
+                }
+            ]}
+        ]
+    },{
+        "id": 6,
+        "question": "Durante los últimos días, ¿se siente IRRITABLE?",
+        "label": "Irritabilidad",
+        "category": "Neurológico",
+        "redcap_value": "irritabilidad_sintoma",
+        "answers": [
+            {"option": "No", "redcap_value": 0},
+            {"option": "Sí", "redcap_value": 1, "properties": [
+                {
+                    "question": "Frecuencia de la irritabilidad",
+                    "label": "Frecuencia",
+                    "redcap_value": "frec_irritabilidad",
+                    "answers": [
+                        {"option": "Todo el día", "redcap_value": 0},
+                        {"option": "Por la mañana", "redcap_value": 1},
+                        {"option": "Por la tarde", "redcap_value": 2}
+                    ]
+                },{
+                    "question": "Intensidad de la irritabilidad",
+                    "label": "Intensidad",
+                    "redcap_value": "int_irritabilidad",
+                    "answers": [
+                        {"option": "Leve, fácilmente controlable", "redcap_value": 1},
+                        {"option": "Moderada (limitante)", "redcap_value": 2},
+                        {"option": "Severa o excesiva (muy limitante)", "redcap_value": 3}
+                    ]
+                }
+            ]}
+        ]
+    },{
+        "id": 1,
+        "question": "Durante los últimos días, ¿ha sufrido DISMINUCIÓN DE LA VISIÓN?",
+        "label": "Disminucion_de_la_vision",
+        "category": "General",
+        "redcap_value": "disvision_sintoma",
+        "answers": [
+            {"option": "No", "redcap_value": 0},
+            {"option": "Sí", "redcap_value": 1, "properties": [
+                {
+                    "question": "Frecuencia de la disminución de la visión",
+                    "label": "Frecuencia",
+                    "redcap_value": "frec_disvision",
+                    "answers": [
+                        {"option": "Todo el día", "redcap_value": 0},
+                        {"option": "Por la mañana", "redcap_value": 1},
+                        {"option": "Por la tarde", "redcap_value": 2}
+                    ]
+                },{
+                    "question": "Intensidad de la disminución de la visión",
+                    "label": "Intensidad",
+                    "redcap_value": "intensidad_disvision",
+                    "answers": [
+                        {"option": "Leve", "redcap_value": 1},
+                        {"option": "Moderada (limitante)", "redcap_value": 2},
+                        {"option": "Severa (muy limitante)", "redcap_value": 3}
+                    ]
+                }
+            ]}
+        ]
+    },{
+        "id": 2,
+        "question": "Durante los últimos días, ¿ha tenido FIEBRE?",
+        "label": "Fiebre",
+        "category": "General",
+        "redcap_value": "fiebre_sintoma",
+        "answers": [
+            {"option": "No", "redcap_value": 0},
+            {"option": "Sí", "redcap_value": 1, "properties": [
+                {
+                    "question": "Frecuencia de la fiebre",
+                    "label": "Frecuencia",
+                    "redcap_value": "frec_fiebre",
+                    "answers": [
+                        {"option": "Todo el día", "redcap_value": 0},
+                        {"option": "Por la mañana", "redcap_value": 1},
+                        {"option": "Por la tarde", "redcap_value": 2}
+                    ]
+                },{
+                    "question": "Intensidad de la fiebre",
+                    "label": "Intensidad",
+                    "redcap_value": "intensidad_fiebre",
+                    "answers": [
+                        {"option": "38.0-39.0ºC", "redcap_value": 1},
+                        {"option": "39.0-40.0ºC", "redcap_value": 2},
+                        {"option": "Más de 40.0ºC en 24h o menos", "redcap_value": 3},
+                        {"option": "Más de 40.0ºC en más de 24h", "redcap_value": 4}
+                    ]
+                }
+            ]}
+        ]
+    },{
+        "id": 3,
+        "question": "Durante los últimos días, ¿ha sufrido síntomas de GRIPE?",
+        "label": "Gripe",
+        "category": "General",
+        "redcap_value": "gripe_sintoma",
+        "answers": [
+            {"option": "No", "redcap_value": 0},
+            {"option": "Sí", "redcap_value": 1, "properties": [
+                {
+                    "question": "Frecuencia de los síntomas",
+                    "label": "Frecuencia",
+                    "redcap_value": "frec_gripe",
+                    "answers": [
+                        {"option": "Todo el día", "redcap_value": 0},
+                        {"option": "Por la mañana", "redcap_value": 1},
+                        {"option": "Por la tarde", "redcap_value": 2}
+                    ]
+                },{
+                    "question": "Intensidad de los síntomas",
+                    "label": "Intensidad",
+                    "redcap_value": "intensidad_gripe",
+                    "answers": [
+                        {"option": "Leve", "redcap_value": 1},
+                        {"option": "Moderada (limitante)", "redcap_value": 2},
+                        {"option": "Severa (muy limitante)", "redcap_value": 3}
+                    ]
+                }
+            ]}
+        ]
+    },{
+        "id": 4,
+        "question": "Durante los últimos días, ¿ha sufrido PÉRDIDA DE APETITO?",
+        "label": "Anorexia",
+        "category": "General",
+        "redcap_value": "anorexia_sintoma",
+        "answers": [
+            {"option": "No", "redcap_value": 0},
+            {"option": "Sí", "redcap_value": 1, "properties": [
+                {
+                    "question": "Frecuencia de la pérdida de apetito",
+                    "label": "Frecuencia",
+                    "redcap_value": "frec_anorexia",
+                    "answers": [
+                        {"option": "Todo el día", "redcap_value": 0},
+                        {"option": "Por la mañana", "redcap_value": 1},
+                        {"option": "Por la tarde", "redcap_value": 2}
+                    ]
+                },{
+                    "question": "Consecuencias de la pérdida de apetito",
+                    "label": "Consecuencias",
+                    "redcap_value": "consecuencia_anorexia",
+                    "answers": [
+                        {"option": "Leve", "redcap_value": 1},
+                        {"option": "Suplementos orales sin pérdida de peso", "redcap_value": 2},
+                        {"option": "Significativa pérdida de peso", "redcap_value": 3}
+                    ]
+                }
+            ]}
+        ]
+    },{
+        "id": 5,
+        "question": "Durante los últimos días, ¿ha sufrido DOLOR ARTICULAR?",
+        "label": "Artralgia",
+        "category": "General",
+        "redcap_value": "artralgia_sintoma",
+        "answers": [
+            {"option": "No", "redcap_value": 0},
+            {"option": "Sí", "redcap_value": 1, "properties": [
+                {
+                    "question": "Frecuencia del dolor articular",
+                    "label": "Frecuencia",
+                    "redcap_value": "frec_artralgia",
+                    "answers": [
+                        {"option": "Todo el día", "redcap_value": 0},
+                        {"option": "Por la mañana", "redcap_value": 1},
+                        {"option": "Por la tarde", "redcap_value": 2}
+                    ]
+                },{
+                    "question": "Intensidad del dolor articular",
+                    "label": "Intensidad",
+                    "redcap_value": "intensidad_artralgia",
+                    "answers": [
+                        {"option": "Leve", "redcap_value": 1},
+                        {"option": "Moderado (limitante)", "redcap_value": 2},
+                        {"option": "Severo (muy limitante)", "redcap_value": 3}
+                    ]
+                }
+            ]}
+        ]
+    },{
+        "id": 6,
+        "question": "Durante los últimos días, ¿ha sufrido CANSANCIO o FATIGA?",
+        "label": "Cansancio",
+        "category": "General",
+        "redcap_value": "cansancio_sintoma",
+        "answers": [
+            {"option": "No", "redcap_value": 0},
+            {"option": "Sí", "redcap_value": 1, "properties": [
+                {
+                    "question": "Frecuencia del cansancio o fatiga",
+                    "label": "Frecuencia",
+                    "redcap_value": "frec_cansancio",
+                    "answers": [
+                        {"option": "Todo el día", "redcap_value": 0},
+                        {"option": "Por la mañana", "redcap_value": 1},
+                        {"option": "Por la tarde", "redcap_value": 2}
+                    ]
+                },{
+                    "question": "Intensidad del cansancio o fatiga",
+                    "label": "Intensidad",
+                    "redcap_value": "intensidad_cansancio",
+                    "answers": [
+                        {"option": "Leve", "redcap_value": 1},
+                        {"option": "Moderada (limitante)", "redcap_value": 2},
+                        {"option": "Obnubilación o estupor", "redcap_value": 3}
+                    ]
+                }
+            ]}
+        ]
+    },{
+        "id": 7,
+        "question": "Durante los últimos días, ¿ha sufrido MAREOS?",
+        "label": "Mareos",
+        "category": "General",
+        "redcap_value": "mareo_sintoma",
+        "answers": [
+            {"option": "No", "redcap_value": 0},
+            {"option": "Sí", "redcap_value": 1, "properties": [
+                {
+                    "question": "Frecuencia de los mareos",
+                    "label": "Frecuencia",
+                    "redcap_value": "frec_mareo",
+                    "answers": [
+                        {"option": "Todo el día", "redcap_value": 0},
+                        {"option": "Por la mañana", "redcap_value": 1},
+                        {"option": "Por la tarde", "redcap_value": 2}
+                    ]
+                },{
+                    "question": "Intensidad de los mareos",
+                    "label": "Intensidad",
+                    "redcap_value": "intensidad_mareo",
+                    "answers": [
+                        {"option": "Leve inestabilidad", "redcap_value": 1},
+                        {"option": "Moderada inestabilidad(limitante)", "redcap_value": 2},
+                        {"option": "Severa inestabilidad (muy limitante)", "redcap_value": 3}
+                    ]
+                }
+            ]}
+        ]
+    },{
+        "id": 1,
+        "question": "Durante los últimos días, ¿ha sufrido DOLOR ABDOMINAL?",
+        "label": "Dolor_abdominal",
+        "category": "Gastrointestinal",
+        "redcap_value": "dolorabd_sintoma",
+        "answers": [
+            {"option": "No", "redcap_value": 0},
+            {"option": "Sí", "redcap_value": 1, "properties": [
+                {
+                    "question": "Frecuencia del dolor",
+                    "label": "Frecuencia",
+                    "redcap_value": "frec_dolorabd",
+                    "answers": [
+                        {"option": "Todo el día", "redcap_value": 0},
+                        {"option": "Por la mañana", "redcap_value": 1},
+                        {"option": "Por la tarde", "redcap_value": 2}
+                    ]
+                },{
+                    "question": "Intensidad del dolor",
+                    "label": "Intensidad",
+                    "redcap_value": "intensidad_dolorabd",
+                    "answers": [
+                        {"option": "Leve", "redcap_value": 1},
+                        {"option": "Moderado (limitante)", "redcap_value": 2},
+                        {"option": "Severo (muy limitante)", "redcap_value": 3}
+                    ]
+                }
+            ]}
+        ]
+    },{
+        "id": 2,
+        "question": "Durante los últimos días, ¿ha sufrido SANGRADO ANAL?",
+        "label": "Hemorragia_anal",
+        "category": "Gastrointestinal",
+        "redcap_value": "hemanal_sintoma",
+        "answers": [
+            {"option": "No", "redcap_value": 0},
+            {"option": "Sí", "redcap_value": 1, "properties": [
+                {
+                    "question": "Frecuencia del sangrado",
+                    "label": "Frecuencia",
+                    "redcap_value": "frec_hemanal",
+                    "answers": [
+                        {"option": "Todo el día", "redcap_value": 0},
+                        {"option": "Por la mañana", "redcap_value": 1},
+                        {"option": "Por la tarde", "redcap_value": 2}
+                    ]
+                },{
+                    "question": "Intensidad del sangrado",
+                    "label": "Intensidad",
+                    "redcap_value": "intensidad_hemanal",
+                    "answers": [
+                        {"option": "Leve", "redcap_value": 1},
+                        {"option": "Moderado (limitante)", "redcap_value": 2},
+                        {"option": "Severo (muy limitante)", "redcap_value": 3}
+                    ]
+                }
+            ]}
+        ]
+    },{
+        "id": 3,
+        "question": "Durante los últimos días, ¿ha experimentado DOLOR ANAL?",
+        "label": "Dolor_anal",
+        "category": "Gastrointestinal",
+        "redcap_value": "dolanal_sintoma",
+        "answers": [
+            {"option": "No", "redcap_value": 0},
+            {"option": "Sí", "redcap_value": 1, "properties": [
+                {
+                    "question": "Frecuencia del dolor",
+                    "label": "Frecuencia",
+                    "redcap_value": "frec_dolanal",
+                    "answers": [
+                        {"option": "Todo el día", "redcap_value": 0},
+                        {"option": "Por la mañana", "redcap_value": 1},
+                        {"option": "Por la tarde", "redcap_value": 2}
+                    ]
+                },{
+                    "question": "Intensidad del dolor",
+                    "label": "Intensidad",
+                    "redcap_value": "intensidad_dolanal",
+                    "answers": [
+                        {"option": "Leve", "redcap_value": 1},
+                        {"option": "Moderado (limitante)", "redcap_value": 2},
+                        {"option": "Severo (muy limitante)", "redcap_value": 3}
+                    ]
+                }
+            ]}
+        ]
+    },{
+        "id": 4,
+        "question": "Durante los últimos días, ¿ha sufrido ESTREÑIMIENTO (3 o más días sin deposición)?",
+        "label": "Estreñimiento",
+        "category": "Gastrointestinal",
+        "redcap_value": "estrenimiento_sintoma",
+        "answers": [
+            {"option": "No", "redcap_value": 0},
+            {"option": "Sí", "redcap_value": 1, "properties": [
+                {
+                    "question": "Frecuencia del estreñimiento",
+                    "label": "Frecuencia",
+                    "redcap_value": "frec_estrenimiento",
+                    "answers": [
+                        {"option": "Ocasional o intermitente", "redcap_value": 1},
+                        {"option": "Persistente (con laxantes/enemas)", "redcap_value": 2},
+                        {"option": "Estreñimiento con evacuación manual indicada", "redcap_value": 3}
+                    ]
+                }
+            ]}
+        ]
+    },{
+        "id": 5,
+        "question": "Durante los últimos días, ¿ha sufrido DIARREA (3 o más deposiciones al día)?",
+        "label": "Diarrea",
+        "category": "Gastrointestinal",
+        "redcap_value": "diarrea_sintoma",
+        "answers": [
+            {"option": "No", "redcap_value": 0},
+            {"option": "Sí", "redcap_value": 1, "properties": [
+                {
+                    "question": "Incremento de las deposiciones por día (sobre la normalidad)",
+                    "label": "Incremento",
+                    "redcap_value": "intensidad_diarrea",
+                    "answers": [
+                        {"option": "1-4 deposiciones", "redcap_value": 1},
+                        {"option": "4-6 deposiciones", "redcap_value": 2},
+                        {"option": "7 o más deposiciones", "redcap_value": 3}
+                    ]
+                }
+            ]}
+        ]
+    },{
+        "id": 6,
+        "question": "Durante los últimos días, ¿ha sufrido DOLOR, ACIDEZ o HINCHAZÓN de estómago?",
+        "label": "Dispepsia",
+        "category": "Gastrointestinal",
+        "redcap_value": "dispepsia_sintoma",
+        "answers": [
+            {"option": "No", "redcap_value": 0},
+            {"option": "Sí", "redcap_value": 1, "properties": [
+                {
+                    "question": "Frecuencia de los síntomas",
+                    "label": "Frecuencia",
+                    "redcap_value": "frec_dispepsia",
+                    "answers": [
+                        {"option": "Todo el día", "redcap_value": 0},
+                        {"option": "Por la mañana", "redcap_value": 1},
+                        {"option": "Por la tarde", "redcap_value": 2}
+                    ]
+                },{
+                    "question": "Intensidad de los síntomas",
+                    "label": "Intensidad",
+                    "redcap_value": "intensidad_dispepsia",
+                    "answers": [
+                        {"option": "Leve", "redcap_value": 1},
+                        {"option": "Moderado (limitante)", "redcap_value": 2},
+                        {"option": "Severo (muy limitante)", "redcap_value": 3}
+                    ]
+                }
+            ]}
+        ]
+    },{
+        "id": 7,
+        "question": "Durante los últimos días, ¿ha sufrido DIFICULTAD al TRAGAR?",
+        "label": "Disfagia",
+        "category": "Gastrointestinal",
+        "redcap_value": "disfagia_sintoma",
+        "answers": [
+            {"option": "No", "redcap_value": 0},
+            {"option": "Sí", "redcap_value": 1, "properties": [
+                {
+                    "question": "Frecuencia de la dificultad al tragar",
+                    "label": "Frecuencia",
+                    "redcap_value": "frec_disfagia",
+                    "answers": [
+                        {"option": "Todo el día", "redcap_value": 0},
+                        {"option": "Por la mañana", "redcap_value": 1},
+                        {"option": "Por la tarde", "redcap_value": 2}
+                    ]
+                },{
+                    "question": "Intensidad de la dificultad al tragar",
+                    "label": "Intensidad",
+                    "redcap_value": "intensidad_disfagia",
+                    "answers": [
+                        {"option": "Leve", "redcap_value": 1},
+                        {"option": "Moderado (limitante)", "redcap_value": 2},
+                        {"option": "Severo (muy limitante)", "redcap_value": 3}
+                    ]
+                }
+            ]}
+        ]
+    },{
+        "id": 8,
+        "question": "Durante los últimos días, ¿ha sufrido DOLOR al TRAGAR la comida?",
+        "label": "Esofagitis",
+        "category": "Gastrointestinal",
+        "redcap_value": "esofagitis_sintoma",
+        "answers": [
+            {"option": "No", "redcap_value": 0},
+            {"option": "Sí", "redcap_value": 1, "properties": [
+                {
+                    "question": "Frecuencia de la inflamación",
+                    "label": "Frecuencia",
+                    "redcap_value": "frec_esofagitis",
+                    "answers": [
+                        {"option": "Todo el día", "redcap_value": 0},
+                        {"option": "Por la mañana", "redcap_value": 1},
+                        {"option": "Por la tarde", "redcap_value": 2}
+                    ]
+                },{
+                    "question": "Intensidad de la inflamación",
+                    "label": "Intensidad",
+                    "redcap_value": "intensidad_esofagitis",
+                    "answers": [
+                        {"option": "Leve", "redcap_value": 1},
+                        {"option": "Moderado (dificultad al comer o tragar)", "redcap_value": 2},
+                        {"option": "Severo (imposibilidad de comer o tragar)", "redcap_value": 3}
+                    ]
+                }
+            ]}
+        ]
+    },{
+        "id": 9,
+        "question": "Durante los últimos días, ¿ha sufrido INCONTINENCIA FECAL?",
+        "label": "Incontinencia_fecal",
+        "category": "Gastrointestinal",
+        "redcap_value": "incontfecal_sintoma",
+        "answers": [
+            {"option": "No", "redcap_value": 0},
+            {"option": "Sí", "redcap_value": 1, "properties": [
+                {
+                    "question": "Frecuencia de la incontinencia",
+                    "label": "Frecuencia",
+                    "redcap_value": "frec_incontfecal",
+                    "answers": [
+                        {"option": "Todo el día", "redcap_value": 0},
+                        {"option": "Por la mañana", "redcap_value": 1},
+                        {"option": "Por la tarde", "redcap_value": 2}
+                    ]
+                },{
+                    "question": "Intensidad de la incontinencia",
+                    "label": "Intensidad",
+                    "redcap_value": "intensidad_incontfecal",
+                    "answers": [
+                        {"option": "Uso ocasional de toallas sanitarias", "redcap_value": 1},
+                        {"option": "Uso persistente de toallas sanitarias", "redcap_value": 2},
+                        {"option": "Severo (muy limitante)", "redcap_value": 3}
+                    ]
+                }
+            ]}
+        ]
+    },{
+        "id": 10,
+        "question": "Durante los últimos días, ¿ha tenido FLATULENCIAS?",
+        "label": "Flatulencias",
+        "category": "Gastrointestinal",
+        "redcap_value": "flatulencias_sintoma",
+        "answers": [
+            {"option": "No", "redcap_value": 0},
+            {"option": "Sí", "redcap_value": 1, "properties": [
+                {
+                    "question": "Frecuencia de las flatulencias",
+                    "label": "Frecuencia",
+                    "redcap_value": "frec_flatulencias",
+                    "answers": [
+                        {"option": "Todo el día", "redcap_value": 0},
+                        {"option": "Por la mañana", "redcap_value": 1},
+                        {"option": "Por la tarde", "redcap_value": 2}
+                    ]
+                },{
+                    "question": "Intensidad de las flatulencias",
+                    "label": "Intensidad",
+                    "redcap_value": "int_flatulencias",
+                    "answers": [
+                        {"option": "Leve", "redcap_value": 1},
+                        {"option": "Moderado (limitante)", "redcap_value": 2},
+                        {"option": "Severo (secuelas psicosociales)", "redcap_value": 3}
+                    ]
+                }
+            ]}
+        ]
+    },{
+        "id": 11,
+        "question": "Durante los últimos días, ¿ha sufrido DOLOR de estómago?",
+        "label": "Gastritis",
+        "category": "Gastrointestinal",
+        "redcap_value": "gastritis_sintoma",
+        "answers": [
+            {"option": "No", "redcap_value": 0},
+            {"option": "Sí", "redcap_value": 1, "properties": [
+                {
+                    "question": "Frecuencia de los síntomas",
+                    "label": "Frecuencia",
+                    "redcap_value": "frec_gastritis",
+                    "answers": [
+                        {"option": "Todo el día", "redcap_value": 0},
+                        {"option": "Por la mañana", "redcap_value": 1},
+                        {"option": "Por la tarde", "redcap_value": 2}
+                    ]
+                },{
+                    "question": "Intensidad de los síntomas",
+                    "label": "Intensidad",
+                    "redcap_value": "intensidad_gastritis",
+                    "answers": [
+                        {"option": "Leve", "redcap_value": 1},
+                        {"option": "Moderado (limitante)", "redcap_value": 2},
+                        {"option": "Severo (muy limitante - Alimentación alterada)", "redcap_value": 3}
+                    ]
+                }
+            ]}
+        ]
+    },{
+        "id": 12,
+        "question": "Durante los últimos días, ¿ha tenido REFLUJO?",
+        "label": "Reflujo_gastroesofagico",
+        "category": "Gastrointestinal",
+        "redcap_value": "reflujo_sintoma",
+        "answers": [
+            {"option": "No", "redcap_value": 0},
+            {"option": "Sí", "redcap_value": 1, "properties": [
+                {
+                    "question": "Frecuencia del reflujo",
+                    "label": "Frecuencia",
+                    "redcap_value": "frec_reflujo",
+                    "answers": [
+                        {"option": "Todo el día", "redcap_value": 0},
+                        {"option": "Por la mañana", "redcap_value": 1},
+                        {"option": "Por la tarde", "redcap_value": 2}
+                    ]
+                },{
+                    "question": "Intensidad del reflujo",
+                    "label": "Intensidad",
+                    "redcap_value": "intensidad_reflujo",
+                    "answers": [
+                        {"option": "Leve", "redcap_value": 1},
+                        {"option": "Moderado", "redcap_value": 2},
+                        {"option": "Severo", "redcap_value": 3}
+                    ]
+                }
+            ]}
+        ]
+    },{
+        "id": 13,
+        "question": "Durante los últimos días, ¿ha sufrido NÁUSEAS?",
+        "label": "Nauseas",
+        "category": "Gastrointestinal",
+        "redcap_value": "nauseas_sintoma",
+        "answers": [
+            {"option": "No", "redcap_value": 0},
+            {"option": "Sí", "redcap_value": 1, "properties": [
+                {
+                    "question": "Frecuencia de las náuseas",
+                    "label": "Frecuencia",
+                    "redcap_value": "frec_nauseas",
+                    "answers": [
+                        {"option": "Todo el día", "redcap_value": 0},
+                        {"option": "Por la mañana", "redcap_value": 1},
+                        {"option": "Por la tarde", "redcap_value": 2}
+                    ]
+                },{
+                    "question": "Consecuencia de las náuseas",
+                    "label": "Consecuencias",
+                    "redcap_value": "consecuencia_nauseas",
+                    "answers": [
+                        {"option": "Pérdida de apetito", "redcap_value": 1},
+                        {"option": "Disminución de la ingesta (sin pérdida de peso significativa)", "redcap_value": 2},
+                        {"option": "Disminución severa de la ingesta", "redcap_value": 3}
+                    ]
+                }
+            ]}
+        ]
+    },{
+        "id": 14,
+        "question": "Durante los últimos días, ¿ha sufrido VÓMITOS?",
+        "label": "Vomitos",
+        "category": "Gastrointestinal",
+        "redcap_value": "vomito_sintoma",
+        "answers": [
+            {"option": "No", "redcap_value": 0},
+            {"option": "Sí", "redcap_value": 1, "properties": [
+                {
+                    "question": "Frecuencia de los vómitos",
+                    "label": "Frecuencia",
+                    "redcap_value": "frec_vomito",
+                    "answers": [
+                        {"option": "Todo el día", "redcap_value": 0},
+                        {"option": "Por la mañana", "redcap_value": 1},
+                        {"option": "Por la tarde", "redcap_value": 2}
+                    ]
+                },{
+                    "question": "Intensidad de los vómitos",
+                    "label": "Intensidad",
+                    "redcap_value": "intensidad_vomito",
+                    "answers": [
+                        {"option": "1-2 episodios (en 24h)", "redcap_value": 1},
+                        {"option": "3-5 episodios (en 24h)", "redcap_value": 2},
+                        {"option": "6 o más episodios (en 24h)", "redcap_value": 3}
+                    ]
+                }
+            ]}
+        ]
+    },{
+        "id": 1,
+        "question": "Durante los últimos días, ¿ha percibido SANGRE en la ORINA?",
+        "label": "Hematuria",
+        "category": "Urinario",
+        "redcap_value": "hematuria_sintoma",
+        "answers": [
+            {"option": "No", "redcap_value": 0},
+            {"option": "Sí", "redcap_value": 1, "properties": [
+                {
+                    "question": "Frecuencia del sangrado",
+                    "label": "Frecuencia",
+                    "redcap_value": "frec_hematuria",
+                    "answers": [
+                        {"option": "Todo el día", "redcap_value": 0},
+                        {"option": "Por la mañana", "redcap_value": 1},
+                        {"option": "Por la tarde", "redcap_value": 2}
+                    ]
+                },{
+                    "question": "Intensidad del sangrado",
+                    "label": "Intensidad",
+                    "redcap_value": "intensidad_hematuria",
+                    "answers": [
+                        {"option": "Leve, pequeñas trazas", "redcap_value": 1},
+                        {"option": "Moderado (limitante, catéter urinario)", "redcap_value": 2},
+                        {"option": "Severo (muy limitante, medicamentos)", "redcap_value": 3}
+                    ]
+                }
+            ]}
+        ]
+    },{
+        "id": 2,
+        "question": "Durante los últimos días, ¿con qué FRECUENCIA ha ORINADO?",
+        "label": "Frecuencia_urinaria",
+        "category": "Urinario",
+        "redcap_value": "frecurinaria_sintoma",
+        "answers": [
+            {"option": "No", "redcap_value": 0},
+            {"option": "Sí", "redcap_value": 1, "properties": [
+                {
+                    "question": "Frecuencia de la orina",
+                    "label": "Frecuencia",
+                    "redcap_value": "frec_frecurinaria",
+                    "answers": [
+                        {"option": "Todo el día", "redcap_value": 0},
+                        {"option": "Por la mañana", "redcap_value": 1},
+                        {"option": "Por la tarde", "redcap_value": 2}
+                    ]
+                },{
+                    "question": "Intensidad de la orina",
+                    "label": "Intensidad",
+                    "redcap_value": "intensidad_frecurinaria",
+                    "answers": [
+                        {"option": "Menos de 6 veces (en 24h)", "redcap_value": 1},
+                        {"option": "6-7 veces (en 24h)", "redcap_value": 2},
+                        {"option": "Más de 7 veces (en 24h)", "redcap_value": 3}
+                    ]
+                }
+            ]}
+        ]
+    },{
+        "id": 3,
+        "question": "Durante los últimos días, ¿ha sufrido INCONTINENCIA URINARIA?",
+        "label": "Incontinencia_urinaria",
+        "category": "Urinario",
+        "redcap_value": "inconturinaria_sintoma",
+        "answers": [
+            {"option": "No", "redcap_value": 0},
+            {"option": "Sí", "redcap_value": 1, "properties": [
+                {
+                    "question": "Frecuencia de la incontinencia",
+                    "label": "Frecuencia",
+                    "redcap_value": "frec_inconturinaria",
+                    "answers": [
+                        {"option": "Todo el día", "redcap_value": 0},
+                        {"option": "Por la mañana", "redcap_value": 1},
+                        {"option": "Por la tarde", "redcap_value": 2}
+                    ]
+                },{
+                    "question": "Intensidad de la incontinencia",
+                    "label": "Intensidad",
+                    "redcap_value": "intensidad_inconturinaria",
+                    "answers": [
+                        {"option": "Ocasional (sin uso de compresas)", "redcap_value": 1},
+                        {"option": "Espontáneo (limitante, uso de compresas)", "redcap_value": 2},
+                        {"option": "Recurrente (muy limitante, uso de pinza o inyecciones)", "redcap_value": 3}
+                    ]
+                }
+            ]}
+        ]
+    },{
+        "id": 4,
+        "question": "Durante los últimos días, ¿ha sufrido INCAPACIDAD para ORINAR?",
+        "label": "Retencion_urinaria",
+        "category": "Urinario",
+        "redcap_value": "returinaria",
+        "answers": [
+            {"option": "No", "redcap_value": 0},
+            {"option": "Sí", "redcap_value": 1, "properties": [
+                {
+                    "question": "Frecuencia de la incapacidad",
+                    "label": "Frecuencia",
+                    "redcap_value": "frec_returinaria",
+                    "answers": [
+                        {"option": "Todo el día", "redcap_value": 0},
+                        {"option": "Por la mañana", "redcap_value": 1},
+                        {"option": "Por la tarde", "redcap_value": 2}
+                    ]
+                },{
+                    "question": "Intensidad de la incapacidad",
+                    "label": "Intensidad",
+                    "redcap_value": "intensidad_returinaria",
+                    "answers": [
+                        {"option": "Leve (sin catéter)", "redcap_value": 1},
+                        {"option": "Moderada (con catéter)", "redcap_value": 2},
+                        {"option": "Severa (pérdida de la función renal)", "redcap_value": 3}
+                    ]
+                }
+            ]}
+        ]
+    },{
+        "id": 5,
+        "question": "Durante los últimos días, ¿tiene que ir con prisa a ORINAR?",
+        "label": "Urgencia_urinaria",
+        "category": "Urinario",
+        "redcap_value": "urgurinaria_sintoma",
+        "answers": [
+            {"option": "No", "redcap_value": 0},
+            {"option": "Sí", "redcap_value": 1, "properties": [
+                {
+                    "question": "Frecuencia de la urgencia",
+                    "label": "Frecuencia",
+                    "redcap_value": "frec_urgurinaria",
+                    "answers": [
+                        {"option": "Todo el día", "redcap_value": 0},
+                        {"option": "Por la mañana", "redcap_value": 1},
+                        {"option": "Por la tarde", "redcap_value": 2}
+                    ]
+                },{
+                    "question": "Intensidad de la urgencia",
+                    "label": "Intensidad",
+                    "redcap_value": "intensidad_urgurinaria",
+                    "answers": [
+                        {"option": "Leve", "redcap_value": 1},
+                        {"option": "Moderada (con incontinencia)", "redcap_value": 2},
+                        {"option": "Severa (con dolor e incontinencia)", "redcap_value": 3}
+                    ]
+                }
+            ]}
+        ]
+    },{
+        "id": 1,
+        "question": "Durante los últimos días, ¿tiene falta de MENSTRUACIÓN?",
+        "label": "Dismenorrea",
+        "category": "Ginecológico/Rep Femenino",
+        "redcap_value": "dismenorrea_sintoma",
+        "answers": [
+            {"option": "No", "redcap_value": 0},
+            {"option": "Sí", "redcap_value": 1, "properties": [
+                {
+                    "question": "Frecuencia de los dolores",
+                    "label": "Frecuencia",
+                    "redcap_value": "frec_dismenorrea",
+                    "answers": [
+                        {"option": "Todo el día", "redcap_value": 0},
+                        {"option": "Por la mañana", "redcap_value": 1},
+                        {"option": "Por la tarde", "redcap_value": 2}
+                    ]
+                },{
+                    "question": "Intensidad de los dolores",
+                    "label": "Intensidad",
+                    "redcap_value": "intensidad_dismenorrea",
+                    "answers": [
+                        {"option": "Leve", "redcap_value": 1},
+                        {"option": "Moderado (limitante)", "redcap_value": 2},
+                        {"option": "Severo (muy limitante)", "redcap_value": 3}
+                    ]
+                }
+            ]}
+        ]
+    },{
+        "id": 2,
+        "question": "Durante los últimos días, ¿ha sufrido HEMORRAGIA UTERINA/VAGINAL?",
+        "label": "Hemorragia_uterina",
+        "category": "Ginecológico/Rep Femenino",
+        "redcap_value": "hemuterina_sintoma",
+        "answers": [
+            {"option": "No", "redcap_value": 0},
+            {"option": "Sí", "redcap_value": 1, "properties": [
+                {
+                    "question": "Frecuencia de la hemorragia",
+                    "label": "Frecuencia",
+                    "redcap_value": "frec_hemuterina",
+                    "answers": [
+                        {"option": "Todo el día", "redcap_value": 0},
+                        {"option": "Por la mañana", "redcap_value": 1},
+                        {"option": "Por la tarde", "redcap_value": 2}
+                    ]
+                },{
+                    "question": "Intensidad de la hemorragia",
+                    "label": "Intensidad",
+                    "redcap_value": "intensidad_hemuterina",
+                    "answers": [
+                        {"option": "Leve", "redcap_value": 1},
+                        {"option": "Moderado", "redcap_value": 2},
+                        {"option": "Severo", "redcap_value": 3}
+                    ]
+                }
+            ]}
+        ]
+    },{
+        "id": 3,
+        "question": "Durante los últimos días, ¿ha sufrido algún cambio en su FLUJO VAGINAL?",
+        "label": "Flujo_vaginal",
+        "category": "Ginecológico/Rep Femenino",
+        "redcap_value": "flujovaginal_sintoma",
+        "answers": [
+            {"option": "No", "redcap_value": 0},
+            {"option": "Sí", "redcap_value": 1, "properties": [
+                {
+                    "question": "Frecuencia del flujo",
+                    "label": "Frecuencia",
+                    "redcap_value": "frec_flujovaginal",
+                    "answers": [
+                        {"option": "Todo el día", "redcap_value": 0},
+                        {"option": "Por la mañana", "redcap_value": 1},
+                        {"option": "Por la tarde", "redcap_value": 2}
+                    ]
+                },{
+                    "question": "Intensidad del flujo",
+                    "label": "Intensidad",
+                    "redcap_value": "intensidad_flujovaginal",
+                    "answers": [
+                        {"option": "Leve", "redcap_value": 1},
+                        {"option": "Moderado (sin tampón o compresa)", "redcap_value": 2},
+                        {"option": "Severo (uso de tampón o compresa)", "redcap_value": 3}
+                    ]
+                }
+            ]}
+        ]
+    },{
+        "id": 4,
+        "question": "Durante los últimos días, ¿ha sufrido SEQUEDAD VAGINAL?",
+        "label": "Sequedad_vaginal",
+        "category": "Ginecológico/Rep Femenino",
+        "redcap_value": "seqvaginal_sintoma",
+        "answers": [
+            {"option": "No", "redcap_value": 0},
+            {"option": "Sí", "redcap_value": 1, "properties": [
+                {
+                    "question": "Frecuencia de la sequedad",
+                    "label": "Frecuencia",
+                    "redcap_value": "frec_seqvaginal",
+                    "answers": [
+                        {"option": "Todo el día", "redcap_value": 0},
+                        {"option": "Por la mañana", "redcap_value": 1},
+                        {"option": "Por la tarde", "redcap_value": 2}
+                    ]
+                },{
+                    "question": "Intensidad de la sequedad",
+                    "label": "Intensidad",
+                    "redcap_value": "intensidad_seqvaginal",
+                    "answers": [
+                        {"option": "Leve (no interfiere en la función sexual)", "redcap_value": 1},
+                        {"option": "Moderado (interfiere en la función sexual o causa malestar)", "redcap_value": 2},
+                        {"option": "Severo (genera dolor en las funciones sexuales o malestar grave)", "redcap_value": 3}
+                    ]
+                }
+            ]}
+        ]
+    },{
+        "id": 1,
+        "question": "Durante los últimos días, ¿ha notado algún CRECIMIENTO en las MAMAS?",
+        "label": "Ginecomastia",
+        "category": "Endocrino/Rep Masculino",
+        "redcap_value": "ginecomastia_sintoma",
+        "answers": [
+            {"option": "No", "redcap_value": 0},
+            {"option": "Sí", "redcap_value": 1, "properties": [
+                {
+                    "question": "Frecuencia del crecimiento",
+                    "label": "Frecuencia",
+                    "redcap_value": "frec_ginecomastia",
+                    "answers": [
+                        {"option": "Todo el día", "redcap_value": 0},
+                        {"option": "Por la mañana", "redcap_value": 1},
+                        {"option": "Por la tarde", "redcap_value": 2}
+                    ]
+                },{
+                    "question": "Intensidad del crecimiento",
+                    "label": "Intensidad",
+                    "redcap_value": "intensidad_ginecomastia",
+                    "answers": [
+                        {"option": "Leve", "redcap_value": 1},
+                        {"option": "Moderado (con dolor o impacto social)", "redcap_value": 2},
+                        {"option": "Severo (muy limitante)", "redcap_value": 3}
+                    ]
+                }
+            ]}
+        ]
+    },{
+        "id": 1,
+        "question": "Durante los últimos días, ¿ha sufrido algún episodio de TOS?",
+        "label": "Tos",
+        "category": "Respiratorio",
+        "redcap_value": "tos_sintoma",
+        "answers": [
+            {"option": "No", "redcap_value": 0},
+            {"option": "Sí", "redcap_value": 1, "properties": [
+                {
+                    "question": "Frecuencia de la tos",
+                    "label": "Frecuencia",
+                    "redcap_value": "frec_tos",
+                    "answers": [
+                        {"option": "Todo el día", "redcap_value": 0},
+                        {"option": "Por la mañana", "redcap_value": 1},
+                        {"option": "Por la tarde", "redcap_value": 2}
+                    ]
+                },{
+                    "question": "Intensidad de la tos",
+                    "label": "Intensidad",
+                    "redcap_value": "intensidad_tos",
+                    "answers": [
+                        {"option": "Leve", "redcap_value": 1},
+                        {"option": "Moderado (limitante)", "redcap_value": 2},
+                        {"option": "Severo (muy limitante)", "redcap_value": 3}
+                    ]
+                }
+            ]}
+        ]
+    },{
+        "id": 2,
+        "question": "Durante los últimos días, ¿ha experimentado DIFICULTAD PARA RESPIRAR?",
+        "label": "Disnea",
+        "category": "Respiratorio",
+        "redcap_value": "disnea_sintoma",
+        "answers": [
+            {"option": "No", "redcap_value": 0},
+            {"option": "Sí", "redcap_value": 1, "properties": [
+                {
+                    "question": "Frecuencia de la dificultad",
+                    "label": "Frecuencia",
+                    "redcap_value": "frec_disnea",
+                    "answers": [
+                        {"option": "Todo el día", "redcap_value": 0},
+                        {"option": "Por la mañana", "redcap_value": 1},
+                        {"option": "Por la tarde", "redcap_value": 2}
+                    ]
+                },{
+                    "question": "Intensidad de la dificultad",
+                    "label": "Intensidad",
+                    "redcap_value": "intensidad_disnea",
+                    "answers": [
+                        {"option": "Esfuerzo moderado", "redcap_value": 1},
+                        {"option": "Esfuerzo mínimo (limitante)", "redcap_value": 2},
+                        {"option": "En reposo (muy limitante)", "redcap_value": 3}
+                    ]
+                }
+            ]}
+        ]
+    },{
+        "id": 3,
+        "question": "Durante los últimos días, ¿ha sufrido ALTERACIÓN EN LA VOZ?",
+        "label": "Alteracion_de_la_voz",
+        "category": "Respiratorio",
+        "redcap_value": "altvoz_sintoma",
+        "answers": [
+            {"option": "No", "redcap_value": 0},
+            {"option": "Sí", "redcap_value": 1, "properties": [
+                {
+                    "question": "Frecuencia de la alteración",
+                    "label": "Frecuencia",
+                    "redcap_value": "frec_altvoz",
+                    "answers": [
+                        {"option": "Todo el día", "redcap_value": 0},
+                        {"option": "Por la mañana", "redcap_value": 1},
+                        {"option": "Por la tarde", "redcap_value": 2}
+                    ]
+                },{
+                    "question": "Intensidad de la alteración",
+                    "label": "Intensidad",
+                    "redcap_value": "intensidad_altvoz",
+                    "answers": [
+                        {"option": "Leve o intermitente", "redcap_value": 1},
+                        {"option": "Moderado o persistente", "redcap_value": 2},
+                        {"option": "Severo (incluso susurrando)", "redcap_value": 3}
+                    ]
+                }
+            ]}
+        ]
+    },{
+        "id": 1,
+        "question": "Durante los últimos días, ha sufrido SANGRADO NASAL?",
+        "label": "Epistaxis",
+        "category": "Hematológico",
+        "redcap_value": "epistaxis_sintoma",
+        "answers": [
+            {"option": "No", "redcap_value": 0},
+            {"option": "Sí", "redcap_value": 1, "properties": [
+                {
+                    "question": "Frecuencia del sangrado",
+                    "label": "Frecuencia",
+                    "redcap_value": "frec_epistaxis",
+                    "answers": [
+                        {"option": "Todo el día", "redcap_value": 0},
+                        {"option": "Por la mañana", "redcap_value": 1},
+                        {"option": "Por la tarde", "redcap_value": 2}
+                    ]
+                },{
+                    "question": "Intensidad del sangrado",
+                    "label": "Intensidad",
+                    "redcap_value": "intensidad_epistaxis",
+                    "answers": [
+                        {"option": "Leve", "redcap_value": 1},
+                        {"option": "Moderado", "redcap_value": 2},
+                        {"option": "Severo", "redcap_value": 3}
+                    ]
+                }
+            ]}
+        ]
+    },{
+        "id": 1,
+        "question": "Durante los últimos días, ¿ha sufrido PÉRDIDA DEL CABELLO?",
+        "label": "Alopecia",
+        "category": "Dermatológico",
+        "redcap_value": "alopecia_sintoma",
+        "answers": [
+            {"option": "No", "redcap_value": 0},
+            {"option": "Sí", "redcap_value": 1, "properties": [
+                {
+                    "question": "Frecuencia de la caída",
+                    "label": "Frecuencia",
+                    "redcap_value": "frec_alopecia",
+                    "answers": [
+                        {"option": "Todo el día", "redcap_value": 0},
+                        {"option": "Por la mañana", "redcap_value": 1},
+                        {"option": "Por la tarde", "redcap_value": 2}
+                    ]
+                },{
+                    "question": "Intensidad de la caída",
+                    "label": "Intensidad",
+                    "redcap_value": "intensidad_alopecia",
+                    "answers": [
+                        {"option": "Menos del 50% (no requiere peluca)", "redcap_value": 1},
+                        {"option": "Mayor o igual al 50% (es notable)", "redcap_value": 2}
+                    ]
+                }
+            ]}
+        ]
+    },{
+        "id": 2,
+        "question": "Durante los últimos días, ¿ha sufrido PICORES, INFLAMACIÓN O ESCAMACIÓN en la PIEL?",
+        "label": "Eczema",
+        "category": "Dermatológico",
+        "redcap_value": "eczema_sintoma",
+        "answers": [
+            {"option": "No", "redcap_value": 0},
+            {"option": "Sí", "redcap_value": 1, "properties": [
+                {
+                    "question": "Frecuencia de los síntomas",
+                    "label": "Frecuencia",
+                    "redcap_value": "frec_eczema",
+                    "answers": [
+                        {"option": "Todo el día", "redcap_value": 0},
+                        {"option": "Por la mañana", "redcap_value": 1},
+                        {"option": "Por la tarde", "redcap_value": 2}
+                    ]
+                },{
+                    "question": "Intensidad de los síntomas",
+                    "label": "Intensidad",
+                    "redcap_value": "intensidad_eczema",
+                    "answers": [
+                        {"option": "Leve", "redcap_value": 1},
+                        {"option": "Moderado, con crema o pastillas", "redcap_value": 2},
+                        {"option": "Grave, con inyecciones", "redcap_value": 3}
+                    ]
+                }
+            ]}
+        ]
+    },{
+        "id": 3,
+        "question": "Durante los últimos días, ¿ha sufrido PÉRDIDA DE UÑAS (total o parcial)?",
+        "label": "Perdida_de_unas",
+        "category": "Dermatológico",
+        "redcap_value": "unas_sintoma",
+        "answers": [
+            {"option": "No", "redcap_value": 0},
+            {"option": "Sí", "redcap_value": 1, "properties": [
+                {
+                    "question": "Frecuencia de la caída",
+                    "label": "Frecuencia",
+                    "redcap_value": "frec_unas",
+                    "answers": [
+                        {"option": "Todo el día", "redcap_value": 0},
+                        {"option": "Por la mañana", "redcap_value": 1},
+                        {"option": "Por la tarde", "redcap_value": 2}
+                    ]
+                },{
+                    "question": "Intensidad de la caída",
+                    "label": "Intensidad",
+                    "redcap_value": "intensidad_unas",
+                    "answers": [
+                        {"option": "Pérdida parcial de la uña (limitante)", "redcap_value": 1},
+                        {"option": "Pérdida dolorosa de la uña (muy limitante)", "redcap_value": 2}
+                    ]
+                }
+            ]}
+        ]
+    },{
+        "id": 4,
+        "question": "Durante los últimos días, ¿ha notado HERIDAS o AMPOLLAS en los PIES/MANOS?",
+        "label": "Sindrome_de_eritrodisestesis_palmo-plantar",
+        "category": "Dermatológico",
+        "redcap_value": "eritrodisestesis_sintoma",
+        "answers": [
+            {"option": "No", "redcap_value": 0},
+            {"option": "Sí", "redcap_value": 1, "properties": [
+                {
+                    "question": "Frecuencia de los síntomas",
+                    "label": "Frecuencia",
+                    "redcap_value": "frec_eritrodisestesis",
+                    "answers": [
+                        {"option": "Todo el día", "redcap_value": 0},
+                        {"option": "Por la mañana", "redcap_value": 1},
+                        {"option": "Por la tarde", "redcap_value": 2}
+                    ]
+                },{
+                    "question": "Intensidad de los síntomas",
+                    "label": "Intensidad",
+                    "redcap_value": "intensidad_eritrodisestesis",
+                    "answers": [
+                        {"option": "Cambios mínimos en la piel sin dolor", "redcap_value": 1},
+                        {"option": "Cambios en la piel con dolor (limitante)", "redcap_value": 2},
+                        {"option": "Cambios severos en la piel con dolor (muy limitante)", "redcap_value": 3}
+                    ]
+                }
+            ]}
+        ]
+    },{
+        "id": 5,
+        "question": "Durante los últimos días, ¿ha percibido SENSIBILIDAD A LA LUZ (en la piel)?",
+        "label": "Fotosensibilidad",
+        "category": "Dermatológico",
+        "redcap_value": "fotosensibilidad_sintoma",
+        "answers": [
+            {"option": "No", "redcap_value": 0},
+            {"option": "Sí", "redcap_value": 1, "properties": [
+                {
+                    "question": "Frecuencia de la sensibilidad",
+                    "label": "Frecuencia",
+                    "redcap_value": "frec_fotosensibilidad",
+                    "answers": [
+                        {"option": "Todo el día", "redcap_value": 0},
+                        {"option": "Por la mañana", "redcap_value": 1},
+                        {"option": "Por la tarde", "redcap_value": 2}
+                    ]
+                },{
+                    "question": "Intensidad de los síntomas",
+                    "label": "Intensidad",
+                    "redcap_value": "intensidad_fotosensibilidad",
+                    "answers": [
+                        {"option": "Irritación indolora (cubre menos del 10%)", "redcap_value": 1},
+                        {"option": "Irritación dolorosa (cubre del 10-30%)", "redcap_value": 2},
+                        {"option": "Irritación muy dolorosa (cubre más del 30%)", "redcap_value": 3}
+                    ]
+                }
+            ]}
+        ]
+    },{
+        "id": 6,
+        "question": "Durante los últimos días, ¿ha sufrido PICOR INTENSO en la PIEL?",
+        "label": "Prurito",
+        "category": "Dermatológico",
+        "redcap_value": "prurito_sintoma",
+        "answers": [
+            {"option": "No", "redcap_value": 0},
+            {"option": "Sí", "redcap_value": 1, "properties": [
+                {
+                    "question": "Frecuencia del picor",
+                    "label": "Frecuencia",
+                    "redcap_value": "frec_prurito",
+                    "answers": [
+                        {"option": "Todo el día", "redcap_value": 0},
+                        {"option": "Por la mañana", "redcap_value": 1},
+                        {"option": "Por la tarde", "redcap_value": 2}
+                    ]
+                },{
+                    "question": "Intensidad del picor",
+                    "label": "Intensidad",
+                    "redcap_value": "intensidad_prurito",
+                    "answers": [
+                        {"option": "Leve o localizado (crema necesaria)", "redcap_value": 1},
+                        {"option": "Generalizado e intermitente (cambios en la piel)", "redcap_value": 2},
+                        {"option": "Generalizado y constante (necesidad de terapia)", "redcap_value": 3}
+                    ]
+                }
+            ]}
+        ]
+    },{
+        "id": "Final",
+        "question": "¿Ha sufrido otros síntomas no mencionados anteriormente?",
+        "label": "Otros síntomas",
+        "category": "Neurológico",
+        "redcap_value": "otros_sintomas",
+        "answers": [
+            {"option": "No", "redcap_value": 0},
+            {"option": "Sí", "redcap_value": 1, "properties": [
+                {
+                    "question": "Indique cuáles han sido los síntomas no mencionados:",
+                    "label": "Escriba sus síntomas",
+                    "redcap_value": "nuevos_sintomas"
+                }
+            ]}
+        ]
+    },{
+        "id": "Final",
+        "question": "¿Ha sufrido otros síntomas no mencionados anteriormente?",
+        "label": "Otros síntomas",
+        "category": "Neurológico",
+        "redcap_value": "otrosN_sintomas",
+        "answers": [
+            {"option": "No", "redcap_value": 0},
+            {"option": "Sí", "redcap_value": 1, "properties": [
+                {
+                    "question": "Indique cuáles han sido los síntomas no mencionados:",
+                    "label": "Escriba sus síntomas",
+                    "redcap_value": "nuevos_sintomas"
+                }
+            ]}
+        ]
+    },{
+        "id": "Final",
+        "question": "¿Ha sufrido otros síntomas no mencionados anteriormente?",
+        "label": "Otros síntomas",
+        "category": "General",
+        "redcap_value": "otrosGe_sintomas",
+        "answers": [
+            {"option": "No", "redcap_value": 0},
+            {"option": "Sí", "redcap_value": 1, "properties": [
+                {
+                    "question": "Indique cuáles han sido los síntomas no mencionados:",
+                    "label": "Escriba sus síntomas",
+                    "redcap_value": "nuevos_sintomas"
+                }
+            ]}
+        ]
+    },{
+        "id": "Final",
+        "question": "¿Ha sufrido otros síntomas no mencionados anteriormente?",
+        "label": "Otros síntomas",
+        "category": "Gastrointestinal",
+        "redcap_value": "otrosGa_sintomas",
+        "answers": [
+            {"option": "No", "redcap_value": 0},
+            {"option": "Sí", "redcap_value": 1, "properties": [
+                {
+                    "question": "Indique cuáles han sido los síntomas no mencionados:",
+                    "label": "Escriba sus síntomas",
+                    "redcap_value": "nuevos_sintomas"
+                }
+            ]}
+        ]
+    },{
+        "id": "Final",
+        "question": "¿Ha sufrido otros síntomas no mencionados anteriormente?",
+        "label": "Otros síntomas",
+        "category": "Urinario",
+        "redcap_value": "otrosU_sintomas",
+        "answers": [
+            {"option": "No", "redcap_value": 0},
+            {"option": "Sí", "redcap_value": 1, "properties": [
+                {
+                    "question": "Indique cuáles han sido los síntomas no mencionados:",
+                    "label": "Escriba sus síntomas",
+                    "redcap_value": "nuevos_sintomas"
+                }
+            ]}
+        ]
+    },{
+        "id": "Final",
+        "question": "¿Ha sufrido otros síntomas no mencionados anteriormente?",
+        "label": "Otros síntomas",
+        "category": "Ginecológico/Rep Femenino",
+        "redcap_value": "otrosF_sintomas",
+        "answers": [
+            {"option": "No", "redcap_value": 0},
+            {"option": "Sí", "redcap_value": 1, "properties": [
+                {
+                    "question": "Indique cuáles han sido los síntomas no mencionados:",
+                    "label": "Escriba sus síntomas",
+                    "redcap_value": "nuevos_sintomas"
+                }
+            ]}
+        ]
+    },{
+        "id": "Final",
+        "question": "¿Ha sufrido otros síntomas no mencionados anteriormente?",
+        "label": "Otros síntomas",
+        "category": "Endocrino/Rep Masculino",
+        "redcap_value": "otrosM_sintomas",
+        "answers": [
+            {"option": "No", "redcap_value": 0},
+            {"option": "Sí", "redcap_value": 1, "properties": [
+                {
+                    "question": "Indique cuáles han sido los síntomas no mencionados:",
+                    "label": "Escriba sus síntomas",
+                    "redcap_value": "nuevos_sintomas"
+                }
+            ]}
+        ]
+    },{
+        "id": "Final",
+        "question": "¿Ha sufrido otros síntomas no mencionados anteriormente?",
+        "label": "Otros síntomas",
+        "category": "Respiratorio",
+        "redcap_value": "otrosR_sintomas",
+        "answers": [
+            {"option": "No", "redcap_value": 0},
+            {"option": "Sí", "redcap_value": 1, "properties": [
+                {
+                    "question": "Indique cuáles han sido los síntomas no mencionados:",
+                    "label": "Escriba sus síntomas",
+                    "redcap_value": "nuevos_sintomas"
+                }
+            ]}
+        ]
+    },{
+        "id": "Final",
+        "question": "¿Ha sufrido otros síntomas no mencionados anteriormente?",
+        "label": "Otros síntomas",
+        "category": "Hematológico",
+        "redcap_value": "otrosH_sintomas",
+        "answers": [
+            {"option": "No", "redcap_value": 0},
+            {"option": "Sí", "redcap_value": 1, "properties": [
+                {
+                    "question": "Indique cuáles han sido los síntomas no mencionados:",
+                    "label": "Escriba sus síntomas",
+                    "redcap_value": "nuevos_sintomas"
+                }
+            ]}
+        ]
+    },{
+        "id": "Final",
+        "question": "¿Ha sufrido otros síntomas no mencionados anteriormente?",
+        "label": "Otros síntomas",
+        "category": "Dermatológico",
+        "redcap_value": "otrosD_sintomas",
+        "answers": [
+            {"option": "No", "redcap_value": 0},
+            {"option": "Sí", "redcap_value": 1, "properties": [
+                {
+                    "question": "Indique cuáles han sido los síntomas no mencionados:",
+                    "label": "Escriba sus síntomas",
+                    "redcap_value": "nuevos_sintomas"
+                }
+            ]}
+        ]
+    }
+]

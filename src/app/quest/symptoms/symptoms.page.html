@@ -1,0 +1,53 @@
+<ion-header [translucent]="true">
+  <ion-toolbar class="ppal-toolbar">
+    <ion-title>{{ selectedCategory }}</ion-title>
+    <ion-buttons slot="start" class="close-buttons" (click)="leaveQuest2()">
+      <ion-icon class="back-icon" name="arrow-back"></ion-icon>
+    </ion-buttons>
+  </ion-toolbar>
+</ion-header>
+
+<ion-content>
+  <div *ngIf="!showQuestions">
+    <ion-list>
+      <ion-item *ngFor="let category of categories">
+        <ion-button mode="ios" style="font-weight: bold;" expand="block" size="large"
+          (click)="selectSymptom(category)">{{ category }}</ion-button>
+      </ion-item>
+    </ion-list>
+  </div>
+
+  <div *ngIf="showQuestions">
+    <ion-text *ngFor="let symptom of symptoms_questions">
+      <h4>Pregunta {{symptom.id}}:</h4>
+      <p>{{symptom.question}}</p>
+      <ion-select mode="ios" placeholder="{{symptom.label}}" interface="popover"
+      [(ngModel)]="symptoms_form[symptom.redcap_value]" name="{{symptom.redcap_value}}">
+          <ion-select-option *ngFor="let answer of symptom.answers" [value]="answer.redcap_value">
+            {{answer.option}}
+          </ion-select-option>
+        </ion-select>
+      <ion-text *ngIf="symptoms_form[symptom.redcap_value] == 1">
+        <ion-text *ngFor="let property of symptom.answers[1].properties">
+          <p>{{property.question}}</p>
+          <ion-select mode="ios" placeholder="{{property.label}}" interface="popover" 
+          [(ngModel)]="symptoms_form[property.redcap_value]" name="{{property.redcap_value}}">
+            <ion-select-option *ngFor="let answer of property.answers" [value]="answer.redcap_value">
+              {{answer.option}}
+            </ion-select-option>
+        </ion-select>
+        </ion-text>
+      </ion-text>
+      <br>
+    </ion-text>
+    
+    <ion-list>
+      <ion-row>
+        <ion-col>
+          <ion-button mode="ios" style="font-weight: bold;" class="send-button" expand="block" size="large"
+              (click)="postSymptomsForm()">ENVIAR CUESTIONARIO</ion-button>
+        </ion-col>
+      </ion-row>
+    </ion-list>
+  </div>
+</ion-content>

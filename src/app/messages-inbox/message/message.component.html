@@ -1,0 +1,68 @@
+<ion-header [translucent]="true">
+  <ion-toolbar class="ppal-toolbar" color="success">
+    <ion-buttons slot="start">
+      <ion-back-button text="" icon="arrow-back" defaultHref="../messages-inbox" class="back-button"></ion-back-button>
+    </ion-buttons>
+    <ion-title>Mensaje</ion-title>
+  </ion-toolbar>
+</ion-header>
+
+
+<ion-content>
+  <ion-list>
+    <ion-row>
+      <ion-col>
+        <div class="ion-text-wrap">
+          <h3><b>Asunto: </b>{{message.asunto}}</h3>
+          <p>{{message.fecha_mensaje}}</p>
+        </div>
+      </ion-col>
+    </ion-row>
+  </ion-list>
+  
+  <ion-item>
+    <ion-list>
+      <ion-row>
+        <ion-col id="cuerpo" class="ion-text-wrap">
+          {{message.cuerpo_mensaje}}
+        </ion-col>
+      </ion-row>
+    </ion-list> 
+  </ion-item>
+
+  <div>
+    <ion-list *ngIf="message.respuesta_mensaje === '1'; else noAnswer">
+      <ion-row>
+        <ion-col>
+          <div class="ion-text-wrap">
+            <ion-text style="font-weight: bold;">Respuesta:</ion-text>
+          </div>
+        </ion-col>
+      </ion-row>
+      <ion-row >
+        <ion-col>
+          <ion-button mode="ios" id="denegar" color="danger" expand="block" strong="true" (click)="changeConfirmationStatus('1')">NO</ion-button>
+        </ion-col>
+        <ion-col>
+          <ion-button mode="ios" id="aceptar" color="success" expand="block" strong="true" (click)="changeConfirmationStatus('2')">SÍ</ion-button>
+        </ion-col>
+      </ion-row>
+    </ion-list>
+
+    <ng-template #noAnswer>
+      <ion-list>  
+        <ion-row><ion-col></ion-col></ion-row>
+      </ion-list>
+    </ng-template>
+  </div>
+
+  <ion-list *ngIf="message.mensaje_leido === '1'; else mensajeLeido">
+    <ion-button mode="ios"  class="read-buttom" color="danger" expand="full" expand="block" size="large" (click)="changeReadStatus('1')"> 
+      <ion-icon slot="start" name="mail-outline"></ion-icon>Marcar como No leido</ion-button>
+  </ion-list>
+
+  <ng-template #mensajeLeido>
+    <ion-button mode="ios" class="read-buttom" color="tertiary" expand="block" size="large" (click)="changeReadStatus('0')"> 
+      <ion-icon slot="start" name="mail-open-outline"></ion-icon>Marcar como Leido</ion-button>
+  </ng-template>
+</ion-content>

@@ -1,0 +1,79 @@
+<ion-header [translucent]="true">
+  <ion-toolbar class="ppal-modal-toolbar">
+    <ion-title style="font-weight: bold;">Medicación</ion-title>
+    <ion-button mode="ios" class="close-button" color="light" slot="end" fill="clear" (click)="leaveModal()">
+      <ion-icon name="close"></ion-icon>
+    </ion-button>
+  </ion-toolbar>
+</ion-header>
+
+<ion-content>
+
+  <p><ion-text style="font-weight: bold;">Seleccione y añada la medicación de rescate:</ion-text></p>
+
+  <form [formGroup]="form" (ngSubmit)="postMedForm()">
+    <ion-item>
+      <ion-label style="font-weight: bold;">Fecha</ion-label>
+      <ion-datetime mode="ios" displayFormat="DD-MM-YYYY" [max]="todayDate" placeholder="Seleccione una fecha"
+      formControlName="fecha_med" cancelText="Cancelar" doneText="Hecho"></ion-datetime>
+    </ion-item>
+  </form>
+
+  <br>
+  <p><ion-text style="font-weight: bold;"></ion-text></p>
+  <form [formGroup]="medicine_form" (ngSubmit)="pushMedForm()">
+    <ion-list>
+      <ion-item>
+        <ion-label size=3 style="font-weight: bold;">Medicamento</ion-label>
+        <ion-select mode="ios" formControlName="med_id" size=9>
+          <ion-select-option *ngFor="let med of medication" [value]="med.id">{{med.name}}</ion-select-option>
+        </ion-select>
+      </ion-item>
+
+      <ion-item *ngIf="medicine_form.value.med_id == 11">
+        <br>
+        <ion-text style="font-weight: bold;">Indique el nombre del medicamento:</ion-text>
+        <ion-label position="stacked"></ion-label>        
+        <ion-input placeholder="Nombre del medicamento" formControlName="med_name"></ion-input>
+      </ion-item>
+
+      <ion-item>
+        <ion-label style="font-weight: bold;">Unidades</ion-label>
+        <ion-select mode="ios" formControlName="units">
+          <ion-select-option *ngFor="let unit of units" [value]="unit">{{unit}}</ion-select-option>
+        </ion-select>
+      </ion-item>
+    </ion-list>
+
+    <ion-button mode="ios" class="add-button" type="submit" [disabled]="!medicine_form.valid" style="font-weight: bold;" expand="block">Añadir</ion-button>
+  </form>
+
+  <br>
+  <p>En la siguiente tabla se muestran los medicamentos de rescate que ha indicado:</p>
+
+  <ion-grid class="add-table">
+    <ion-row class="results-table-header">
+      <ion-col style="font-weight: bold; font-size: 110%;">Medicamento</ion-col>
+      <ion-col style="font-weight: bold; font-size: 110%;">Unidades</ion-col>
+    </ion-row>
+    <ion-row class="table-body" *ngFor="let form of medication_form; let i = index;" (click)="presentAlertDelete(i)">
+      <ion-col>{{form.name}}</ion-col>
+      <ion-col>{{form.units}}</ion-col>
+      <ion-col size="1"><ion-icon id="delete" name="close"></ion-icon></ion-col>
+    </ion-row>
+  </ion-grid>
+
+  <ion-list>
+    <ion-row *ngIf="this.medication_form.length != 0">
+      <ion-col>
+        <p class="info">(Pulse sobre la cruz roja para eliminar el medicamento de la lista)</p>
+      </ion-col>
+    </ion-row>
+  </ion-list>
+
+  <form [formGroup]="form" (ngSubmit)="postMedForm()">
+    <ion-button mode="ios" style="font-weight: bold;" class="send-button" expand="block" size="large"
+    type="submit" [disabled]="!form.valid">ENVIAR CUESTIONARIO</ion-button>  
+  </form>
+
+</ion-content>

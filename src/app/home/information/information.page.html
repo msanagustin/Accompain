@@ -1,0 +1,227 @@
+<ion-header [translucent]="true">
+  <ion-toolbar class="ppal-toolbar">
+    <ion-buttons slot="start" class="close-buttons">
+      <ion-back-button text="" icon="arrow-back" color='light' defaultHref="./home"></ion-back-button>
+    </ion-buttons>
+    <ion-title>Información médica</ion-title>
+  </ion-toolbar>
+</ion-header>
+
+<ion-content>
+  <!-- CAMBIO 17: plantilla única de la diapositiva específica (grupo o tipo de cáncer), alimentada por const/info-cancer.ts.
+       Mismo HTML y clases que tenía la diapositiva de mama. -->
+  <ng-template #plantillaInfo let-i="i" let-pos="pos">
+    <div class="slide">
+      <br>
+      <ion-chip>
+        <ion-label>{{ num(pos) }}</ion-label>
+      </ion-chip>
+      <!-- ✅ AVISO -->
+      <div class="scroll-hint">
+        <ion-icon name="arrow-down-outline"></ion-icon>
+        <span>Desliza hacia abajo para ver más</span>
+      </div>
+      <p><i>Deslizar para ver información >></i></p>
+      <div class="cancer-info">
+        <!-- CAMBIO 19: imagen opcional y sin deformar (los PNG tienen distinta proporción) -->
+        <img *ngIf="i.imagen" [src]="i.imagen" [alt]="'Imagen de ' + i.nombre" style="width:350px;height:260px;object-fit:contain;display: block; margin: 0 auto;">
+
+        <strong class="title">{{ i.titulo }}</strong><br><br>
+        <p class="description">
+          {{ i.intro }}
+        </p>
+        <ng-container *ngFor="let s of i.secciones">
+          <div class="divider"></div>
+          <hr>
+          <strong class="subtitle">{{ s.titulo }}</strong><br>
+          <p class="description">
+            <ng-container *ngIf="s.texto">{{ s.texto }}</ng-container>
+            <ng-container *ngFor="let it of s.items; let ultimo = last">
+              <strong>{{ it.etiqueta }}:</strong> {{ it.texto }}<br *ngIf="!ultimo">
+            </ng-container>
+          </p>
+        </ng-container>
+        <ng-container *ngIf="i.cierre">
+          <div class="divider"></div>
+          <hr>
+          <strong class="title">Recuerda que cada caso es único.</strong>
+          <p class="description">
+            {{ i.cierre }}
+          </p>
+        </ng-container>
+      </div>
+    </div>
+  </ng-template>
+
+  <swiper [pagination]="true" [zoom]="true">
+
+    <ng-template swiperSlide>
+      <div class="slide">
+        <br>
+        <ion-chip>
+          <ion-label>{{ num(1) }}</ion-label>
+        </ion-chip>
+        <p><i>Deslizar para ver información >></i></p>
+        <img src="assets/img/medico_paciente.jpeg" alt="Imagen de bienvenida" style="width:350px;height:260px;">
+        <h1 *ngIf="patient?.sexo">
+          {{ patient.sexo === 'M' ? 'Bienvenida' : 'Bienvenido' }}
+        </h1>
+        
+        <!-- CAMBIO 17: texto según el grupo -->
+        <p>{{ infoA ? infoA.bienvenida : 'En esta sección podrá encontrar información médica acerca del dolor y otros síntomas, de cómo medirlo.' }}</p>
+      </div>
+    </ng-template>
+
+    <!-- CAMBIO 17: diapositiva 2 (grupo) y 3 (tipo concreto), solo si hay contenido -->
+    <ng-template swiperSlide *ngIf="infoA">
+      <ng-container *ngTemplateOutlet="plantillaInfo; context: { i: infoA, pos: 2 }"></ng-container>
+    </ng-template>
+    <ng-template swiperSlide *ngIf="infoB">
+      <ng-container *ngTemplateOutlet="plantillaInfo; context: { i: infoB, pos: 3 }"></ng-container>
+    </ng-template>
+
+    <!-- CAMBIO 17: emociones, común a todos -->
+    <ng-template swiperSlide>
+      <div class="slide">
+        <br>
+        <ion-chip>
+          <ion-label>{{ num(4) }}</ion-label>
+        </ion-chip>
+        <div class="scroll-hint">
+          <ion-icon name="arrow-down-outline"></ion-icon>
+          <span>Desliza hacia abajo para ver más</span>
+        </div>
+        <p><i>Deslizar para ver información >></i></p>
+        <div class="emotion-info">
+          <img src="assets/img/cm11.jpg" alt="Imagen de apoyo emocional" style="width:350px;height:260px;display: block; margin: 0 auto;">
+          <strong class="title">Manejo de las emociones y adaptación al diagnóstico de {{ nombreCancer }}</strong><br><br>
+          <p class="description">
+            El diagnóstico de {{ nombreCancer }} puede generar una amplia gama de emociones, como agobio, enfado, miedo y preocupación. Es fundamental reconocer que estos sentimientos son normales y que existen estrategias para manejarlos de manera efectiva.
+          </p>
+          <div class="divider"></div>
+    
+          <strong class="subtitle">Agobio</strong><br>
+          <p class="description">
+            Es común sentirse abrumado tras un diagnóstico de cáncer. Para recuperar el sentido de control, es útil informarse sobre la enfermedad, hacer preguntas al equipo médico y participar en actividades que distraigan la mente.
+          </p>
+          <div class="divider"></div>
+    
+          <strong class="subtitle">Enfado</strong><br>
+          <p class="description">
+            Sentir enfado es una reacción natural. Expresar estos sentimientos con amigos, familiares o profesionales de la salud mental puede ser beneficioso, compartirlo puede aliviar la carga emocional.
+          </p>
+          <div class="divider"></div>
+    
+          <strong class="subtitle">Miedo y preocupación</strong><br>
+          <p class="description">
+            El miedo al dolor, los cambios físicos y las incertidumbres son comunes. Obtener información precisa sobre el cáncer y los tratamientos puede reducir estos temores. Participar activamente en las decisiones médicas también brinda una sensación de control y tranquilidad.
+          </p>
+          <div class="divider"></div>
+    
+          <strong class="subtitle">Esperanza</strong><br>
+          <p class="description">
+            A pesar de los desafíos, muchas personas encuentran esperanza al aceptar su diagnóstico. Mantener una actitud positiva y buscar apoyo en seres queridos o grupos de apoyo puede fortalecer el bienestar emocional durante el tratamiento.
+          </p>
+          <div class="divider"></div>
+    
+          <strong class="subtitle">Adaptación</strong><br>
+          <p class="description">
+            Adaptarse al cáncer implica realizar cambios en la vida diaria y en la comunicación con los seres queridos y el equipo médico. Es importante aprender nuevas formas de interactuar y resolver problemas relacionados con la enfermedad. Buscar apoyo en grupos y profesionales puede facilitar este proceso.
+          </p>
+          <div class="divider"></div>
+    
+          <strong class="subtitle">Comunicación con el equipo de salud</strong><br>
+          <p class="description">
+            Mantener una comunicación abierta y honesta con el equipo médico es esencial. Hacer preguntas, expresar inquietudes y comprender el plan de tratamiento ayuda a tomar decisiones informadas y a sentirse más en control.
+          </p>
+          <div class="divider"></div>
+    
+          <strong class="subtitle">Cambios en la familia</strong><br>
+          <p class="description">
+            El cáncer afecta a toda la familia, y es posible que se requieran ajustes en las dinámicas familiares. Hablar abiertamente sobre los cambios y las necesidades puede fortalecer las relaciones y facilitar el apoyo mutuo.
+          </p>
+          <div class="divider"></div>
+    
+          <strong class="subtitle">Grupos de apoyo</strong><br>
+          <p class="description">
+            Unirse a grupos de apoyo permite compartir experiencias y emociones con personas que enfrentan situaciones similares. Esto puede proporcionar consuelo, reducir el sentimiento de aislamiento y ofrecer nuevas perspectivas para afrontar la enfermedad.
+          </p>
+        </div>
+      </div>
+    </ng-template>
+
+    <!-- CAMBIO 17: un solo juego de diapositivas 5 a 10 para todos (el que tenía mama) -->
+    <ng-template swiperSlide>
+      <div class="slide">
+        <br>
+        <ion-chip><ion-label>{{ num(5) }}</ion-label></ion-chip>
+        <img src="assets/img/eva.jpeg" alt="Imagen de escala EVA">
+        <h2>El dolor y otros síntomas en el cáncer</h2>
+        <p>Prácticamente todo dolor y otros síntomas causado por el cáncer se puede <b>controlar o aliviar </b>. Para ello es muy importante realizar un seguimiento del dolor.</p>
+        <p>En esta aplicación se proporciona una escala EVA que permite evaluar la intensidad de su dolor y otros síntomas diarios entre 0 a 10. Esta escala se encuentra en la página <b>"Diario del dolor"</b> que encontrará en el menú principal.</p>
+        <br>
+      </div>
+    </ng-template>
+
+    <ng-template swiperSlide>
+      <div class="slide">
+        <br>
+        <ion-chip><ion-label>{{ num(6) }}</ion-label></ion-chip>
+        <img src="assets/img/medicacion.jpeg" alt="Imagen de medicación de rescate" style="width:350px;height:260px;">
+        <h2>Medicación</h2>
+        <p>Otro factor muy importante para aliviar el dolor y otros síntomas es la medicación.</p>
+        <p>Para ello, esta aplicación le permite rellenar un formulario con la medicación de rescate que tome para <b>aliviar el dolor y otros síntomas</b>. Su médico tendrá acceso a esta información para realizar un seguimiento. Este formulario se encuentra en la página <b>"Diario del dolor"</b> que encontrará en el menú principal.</p>
+        <br>
+      </div>
+    </ng-template>
+
+    <ng-template swiperSlide>
+      <div class="slide">
+        <br>
+        <ion-chip><ion-label>{{ num(7) }}</ion-label></ion-chip>
+        <img src="assets/img/cuestionarios.jpeg" alt="Imagen de cuestionarios de seguimiento" style="width:350px;height:260px;">
+        <h2>Seguimiento</h2>
+        <p>La realización periodica de cuestionarios sobre su estilo de vida y su estado de salud permite obtener información esencial para <b>mejorar su calidad de vida</b>.</p>
+        <p>Estos formularios se encuentran en la página <b>"Encuestas"</b> y están programados en fechas especificas. Deben ser completados en su debido momento.</p>
+      </div>
+    </ng-template>
+
+    <ng-template swiperSlide>
+      <div class="slide">
+        <br>
+        <ion-chip><ion-label>{{ num(8) }}</ion-label></ion-chip>
+        <img src="assets/img/resultados.jpeg" alt="Imagen de resultados" style="width:350px;height:260px;">
+        <h2>Resultados</h2>
+        <p>Durante el tratamiento, es importante conocer la evolución de los resultados. De esta manera se puede <b>visualizar de forma fácil y sencilla la mejoría</b> a lo largo del tiempo.</p>
+        <p>Este apartado se encuentra en la página <b>"Resultados"</b>. Permite visualizar la evolución del nivel del dolor y el número de cuestionarios respondidos.</p>
+      </div>
+    </ng-template>
+
+    <ng-template swiperSlide>
+      <div class="slide">
+        <br>
+        <ion-chip><ion-label>{{ num(9) }}</ion-label></ion-chip>
+        <img src="assets/img/mensajes.jpeg" alt="Imagen de comunicación con el médico" style="width:350px;height:260px;">
+        <h2>Comunicación con el médico</h2>
+        <p>Mantenerse en contacto con el médico es fundamental para recibir consejos y estar en todo momento <b>acompañado</b></p>
+        <p>En la página <b>"Mensajes"</b> encontrará la vía a través de la cual el médico se pondrá en contacto con usted.</p>
+      </div>
+    </ng-template>
+
+    <ng-template swiperSlide>
+      <div class="slide">
+        <br>
+        <ion-chip><ion-label>{{ num(10) }}</ion-label></ion-chip>
+        <img src="assets/img/serviciotecnico.jpeg" alt="Imagen de servicio técnico" style="width:350px;height:350px;">
+        <h3 class="titulo-centrado"><b>Contacto ayuda técnica Accompain:</b></h3>
+        <a href="mailto:inc_accompain.hrc@salud.madrid.org">inc_accompain.hrc@salud.madrid.org</a>
+        <br>
+        <br>
+        <!-- CAMBIO 12.2 -->
+        <!-- Mismos estilos (.boton-info); solo cambia el relleno: uno sólido y otro con borde -->
+        <ion-button mode="ios" class="boton-info" fill="solid" color="secondary" expand="block" (click)="openModalPrivacidad()">Política de privacidad</ion-button>
+        <ion-button mode="ios" class="boton-info" fill="outline" color="secondary" expand="block" (click)="openModalInfo()">Información legal Accompain</ion-button>   
+      </div>
+    </ng-template>
+    </swiper>
+  </ion-content>

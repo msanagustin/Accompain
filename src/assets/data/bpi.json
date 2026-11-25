@@ -1,0 +1,760 @@
+[
+	{
+		"id": 1,
+		"question": "Todos hemos tenido dolor alguna vez en nuestra vida (por ejemplo, dolor de cabeza, contusiones, dolor de muelas). En la actualidad, ¿ha tenido un dolor distinto a estos dolores comunes?",
+		"label": "Dolor común",
+		"redcap_value": "dolor_comun",
+		"answers": [
+			{"option": "No", "redcap_value": 0},
+			{"option": "Sí", "redcap_value": 1}	
+		]
+	},{
+		"id": 2,
+		"question": "Marque sobre la imagen las zonas del cuerpo en las que siente dolor y evalúeles su intensidad",
+		"label": "",
+		"redcap_value": "regiones_bpi",
+		"body_parts": [
+			{
+				"name": "Craneo",
+				"id": "f01",
+				"redcap_value": "dolor_f01",
+				"cx":110,
+				"cy":20,
+				"r":7
+			},{
+				"name": "Craneo", 
+				"id": "f02",
+				"redcap_value": "dolor_f02",
+				"cx":128,
+				"cy":20,
+				"r":7
+			},{
+				"name": "Cara",
+				"id": "f03",
+				"redcap_value": "dolor_f03",
+				"cx":109,
+				"cy":42,
+				"r":8
+			},{
+				"name": "Cara",
+				"id": "f04",
+				"redcap_value": "dolor_f04",
+				"cx":128,
+				"cy":42,
+				"r":8
+			},{
+				"name": "Cuello",
+				"id": "f05", 
+				"redcap_value": "dolor_f05",
+				"cx":112,
+				"cy":65,
+				"r":5.5
+			},{
+				"name": "Cuello",
+				"id": "f06", 
+				"redcap_value": "dolor_f06",
+				"cx":126,
+				"cy":65,
+				"r":5.5
+			},{
+				"name": "Hombro",
+				"id": "f07", 
+				"redcap_value": "dolor_f07",
+				"cx":82,
+				"cy":90,
+				"r":10
+			},{
+				"name": "Pecho",
+				"id": "f08", 
+				"redcap_value": "dolor_f08",
+				"cx":101,
+				"cy":116,
+				"r":16
+			},{
+				"name": "Pecho",
+				"id": "f09", 
+				"redcap_value": "dolor_f09",
+				"cx":137,
+				"cy":116,
+				"r":16
+			},{
+				"name": "Hombro",
+				"id": "f10", 
+				"redcap_value": "dolor_f10",
+				"cx":156,
+				"cy":90,
+				"r":10 
+			},{
+				"name": "Bicep",
+				"id": "f11", 
+				"redcap_value": "dolor_f11",
+				"cx":73,
+				"cy":127,
+				"r":9
+			},{
+				"name": "Bicep",
+				"id": "f12", 
+				"redcap_value": "dolor_f12",
+				"cx":165,
+				"cy":127,
+				"r":9
+			},{
+				"name": "Codo",
+				"id": "f13", 
+				"redcap_value": "dolor_f13",
+				"cx":69,
+				"cy":151,
+				"r":7
+			},{
+				"name": "Codo",
+				"id": "f14", 
+				"redcap_value": "dolor_f14",
+				"cx":169,
+				"cy":151,
+				"r":7
+			},{
+				"name": "Antebrazo",
+				"id": "f15", 
+				"redcap_value": "dolor_f15",
+				"cx":64,
+				"cy":173,
+				"r":9 
+			},{
+				"name": "Abdomen",
+				"id": "f16", 
+				"redcap_value": "dolor_f16",
+				"cx":101,
+				"cy":170,
+				"r":15
+			},{
+				"name": "Abdomen",
+				"id": "f17", 
+				"redcap_value": "dolor_f17",
+				"cx":136,
+				"cy":170,
+				"r":15
+			},{
+				"name": "Antebrazo",
+				"id": "f18", 
+				"redcap_value": "dolor_f18",
+				"cx":174,
+				"cy":173,
+				"r":9 
+			},{
+				"name": "Muñeca",
+				"id": "f19", 
+				"redcap_value": "dolor_f19",
+				"cx":55,
+				"cy":198,
+				"r":6
+			},{
+				"name": "Cadera",
+				"id": "f20", 
+				"redcap_value": "dolor_f20",
+				"cx":89,
+				"cy":203,
+				"r":8
+			},{
+				"name": "Pubis",
+				"id": "f21", 
+				"redcap_value": "dolor_f21",
+				"cx":111,
+				"cy":208,
+				"r":6
+			},{
+				"name": "Pubis",
+				"id": "f22", 
+				"redcap_value": "dolor_f22",
+				"cx":127,
+				"cy":208,
+				"r":6
+			},{
+				"name": "Cadera",
+				"id": "f23", 
+				"redcap_value": "dolor_f23",
+				"cx":149,
+				"cy":203,
+				"r":8
+			},{
+				"name": "Muñeca",
+				"id": "f24", 
+				"redcap_value": "dolor_f24",
+				"cx":183,
+				"cy":198,
+				"r":6
+			},{
+				"name": "Mano",
+				"id": "f25", 
+				"redcap_value": "dolor_f25",
+				"cx":48,
+				"cy":216,
+				"r":8
+			},{
+				"name": "Muslo",
+				"id": "f26", 
+				"redcap_value": "dolor_f26",
+				"cx":99,
+				"cy":243,
+				"r":15
+			},{
+				"name": "Muslo",
+				"id": "f27", 
+				"redcap_value": "dolor_f27",
+				"cx":138,
+				"cy":243,
+				"r":15
+			},{
+				"name": "Mano",
+				"id": "f28", 
+				"redcap_value": "dolor_f28",
+				"cx":190,
+				"cy":216,
+				"r":8
+			},{
+				"name": "Rodilla",
+				"id": "f29", 
+				"redcap_value": "dolor_f29",
+				"cx":102,
+				"cy":296,
+				"r":11
+			},{
+				"name": "Rodilla",
+				"id": "f30", 
+				"redcap_value": "dolor_f30",
+				"cx":136,
+				"cy":296,
+				"r":11
+			},{
+				"name": "Pierna",
+				"id": "f31", 
+				"redcap_value": "dolor_f31",
+				"cx":100,
+				"cy":330,
+				"r":11
+			},{
+				"name": "Pierna",
+				"id": "f32", 
+				"redcap_value": "dolor_f32",
+				"cx":137.5,
+				"cy":330,
+				"r":11
+			},{
+				"name": "Tobillo",
+				"id": "f33", 
+				"redcap_value": "dolor_f33",
+				"cx":104,
+				"cy":365,
+				"r":7
+			},{
+				"name": "Tobillo",
+				"id": "f34", 
+				"redcap_value": "dolor_f34",
+				"cx":134,
+				"cy":365,
+				"r":7
+			},{
+				"name": "Pie",
+				"id": "f35", 
+				"redcap_value": "dolor_f35",
+				"cx":104,
+				"cy":387,
+				"r":7
+			},{
+				"name": "Pie",
+				"id": "f36", 
+				"redcap_value": "dolor_f36",
+				"cx":134,
+				"cy":387,
+				"r":7
+			},{
+				"name": "Craneo",
+				"id": "b01",
+				"redcap_value": "dolor_b01",
+				"cx":300,
+				"cy":19.5,
+				"r":7
+			},{
+				"name": "Craneo", 
+				"id": "b02",
+				"redcap_value": "dolor_b02",
+				"cx":318,
+				"cy":19.5,
+				"r":7
+			},{
+				"name": "Cara",
+				"id": "b03",
+				"redcap_value": "dolor_b03",
+				"cx":299,
+				"cy":41,
+				"r":8
+			},{
+				"name": "Cara",
+				"id": "b04",
+				"redcap_value": "dolor_b04",
+				"cx":319,
+				"cy":41,
+				"r":8
+			},{
+				"name": "Cuello",
+				"id": "b05", 
+				"redcap_value": "dolor_b05",
+				"cx":302,
+				"cy":66,
+				"r":5.5
+			},{
+				"name": "Cuello",
+				"id": "b06", 
+				"redcap_value": "dolor_b06",
+				"cx":316,
+				"cy":66,
+				"r":5.5
+			},{
+				"name": "Hombro",
+				"id": "b07", 
+				"redcap_value": "dolor_b07",
+				"cx":273,
+				"cy":92,
+				"r":13
+			},{
+				"name": "Espalda superior",
+				"id": "b08", 
+				"redcap_value": "dolor_b08",
+				"cx":296,
+				"cy":106,
+				"r":10
+			},{
+				"name": "Espalda superior",
+				"id": "b09", 
+				"redcap_value": "dolor_b09",
+				"cx":322,
+				"cy":106,
+				"r":10
+			},{
+				"name": "Hombro",
+				"id": "b10", 
+				"redcap_value": "dolor_b10",
+				"cx":344,
+				"cy":92,
+				"r":13
+			},{
+				"name": "Bicep",
+				"id": "b11", 
+				"redcap_value": "dolor_b11",
+				"cx":263,
+				"cy":130,
+				"r":9
+			},{
+				"name": "Espalda media",
+				"id": "b12", 
+				"redcap_value": "dolor_b12",
+				"cx": 291,
+				"cy": 140,
+				"r": 15.5
+			},{
+				"name": "Espalda media",
+				"id": "b13", 
+				"redcap_value": "dolor_b13",
+				"cx": 327,
+				"cy": 140,
+				"r": 15.5
+			},{
+				"name": "Bicep",
+				"id": "b14", 
+				"redcap_value": "dolor_b14",
+				"cx": 356,
+				"cy": 130,
+				"r": 9
+			},{
+				"name": "Codo",
+				"id": "b15", 
+				"redcap_value": "dolor_b15",
+				"cx": 258,
+				"cy": 151,
+				"r": 7
+			},{
+				"name": "Codo",
+				"id": "b16", 
+				"redcap_value": "dolor_b16",
+				"cx": 359.5,
+				"cy": 151,
+				"r": 7
+			},{
+				"name": "Antebrazo",
+				"id": "b17", 
+				"redcap_value": "dolor_b17",
+				"cx": 253,
+				"cy": 173,
+				"r": 9
+			},{
+				"name": "Espalda baja",
+				"id": "b18", 
+				"redcap_value": "dolor_b18",
+				"cx": 294,
+				"cy": 176,
+				"r": 10
+			},{
+				"name": "Espalda baja",
+				"id": "b19", 
+				"redcap_value": "dolor_b19",
+				"cx": 323,
+				"cy": 176,
+				"r": 10
+			},{
+				"name": "Antebrazo",
+				"id": "b20", 
+				"redcap_value": "dolor_b20",
+				"cx": 364,
+				"cy": 173,
+				"r": 9
+			},{
+				"name": "Muñeca",
+				"id": "b21", 
+				"redcap_value": "dolor_b21",
+				"cx": 245,
+				"cy": 198,
+				"r": 6
+			},{
+				"name": "Cadera",
+				"id": "b22", 
+				"redcap_value": "dolor_b22",
+				"cx": 279,
+				"cy": 201,
+				"r": 7
+			},{
+				"name": "Gluteo",
+				"id": "b23", 
+				"redcap_value": "dolor_b23",
+				"cx": 297,
+				"cy": 215,
+				"r": 10
+			},{
+				"name": "Gluteo",
+				"id": "b24", 
+				"redcap_value": "dolor_b24",
+				"cx": 321,
+				"cy": 215,
+				"r": 10
+			},{
+				"name": "Cadera",
+				"id": "b25", 
+				"redcap_value": "dolor_b25",
+				"cx": 339,
+				"cy": 201,
+				"r": 7
+			},{
+				"name": "Muñeca",
+				"id": "b26", 
+				"redcap_value": "dolor_b26",
+				"cx": 373,
+				"cy": 198,
+				"r": 6
+			},{
+				"name": "Mano",
+				"id": "b27", 
+				"redcap_value": "dolor_b27",
+				"cx": 237,
+				"cy": 217,
+				"r": 9
+			},{
+				"name": "Muslo",
+				"id": "b28", 
+				"redcap_value": "dolor_b28",
+				"cx": 290,
+				"cy": 254,
+				"r": 14
+			},{
+				"name": "Muslo",
+				"id": "b29", 
+				"redcap_value": "dolor_b29",
+				"cx": 328,
+				"cy": 254,
+				"r": 14
+			},{
+				"name": "Mano",
+				"id": "b30", 
+				"redcap_value": "dolor_b30",
+				"cx": 381,
+				"cy": 217,
+				"r": 9
+			},{
+				"name": "Rodilla",
+				"id": "b31", 
+				"redcap_value": "dolor_b31",
+				"cx": 292,
+				"cy": 297,
+				"r": 11
+			},{
+				"name": "Rodilla",
+				"id": "b32", 
+				"redcap_value": "dolor_b32",
+				"cx": 326,
+				"cy": 297,
+				"r": 11
+			},{
+				"name": "Pierna",
+				"id": "b33", 
+				"redcap_value": "dolor_b33",
+				"cx": 290,
+				"cy": 332,
+				"r": 11
+			},{
+				"name": "Pierna",
+				"id": "b34", 
+				"redcap_value": "dolor_b34",
+				"cx": 328,
+				"cy": 332,
+				"r": 11
+			},{
+				"name": "Tobillo",
+				"id": "b35", 
+				"redcap_value": "dolor_b35",
+				"cx": 294,
+				"cy": 367,
+				"r": 7
+			},{
+				"name": "Tobillo",
+				"id": "b36", 
+				"redcap_value": "dolor_b36",
+				"cx": 325,
+				"cy": 367,
+				"r": 7
+			},{
+				"name": "Pie",
+				"id": "b37", 
+				"redcap_value": "dolor_b37",
+				"cx": 295,
+				"cy": 388,
+				"r": 7
+			},{
+				"name": "Pie",
+				"id": "b38", 
+				"redcap_value": "dolor_b38",
+				"cx": 323,
+				"cy": 388,
+				"r": 7
+			}],
+		"body_parts_answers":[
+			{"option":"1: Moderado", "redcap_value":1},
+			{"option":"2: Moderado alto", "redcap_value":2},
+			{"option":"3: Fuerte", "redcap_value":3},
+			{"option":"4: Muy fuerte", "redcap_value":4},
+			{"option":"5: Insoportable", "redcap_value":5}
+		]
+	},{
+		"id": 3,
+		"question": "Clasifique su dolor seleccionando el número que mejor describe la INTENSIDAD MÁXIMA de dolor sentido en las últimas 24 horas (0=Ningún dolor; 10=El peor imaginable).",
+		"label": "Dolor máximo 24 horas",
+		"redcap_value": "dolor_maximo",
+		"answers": [
+			{"option": 0, "redcap_value": 0},
+			{"option": 1, "redcap_value": 1},
+			{"option": 2, "redcap_value": 2},
+			{"option": 3, "redcap_value": 3},
+			{"option": 4, "redcap_value": 4},
+			{"option": 5, "redcap_value": 5},
+			{"option": 6, "redcap_value": 6},
+			{"option": 7, "redcap_value": 7},
+			{"option": 8, "redcap_value": 8},
+			{"option": 9, "redcap_value": 9},
+			{"option": 10, "redcap_value": 10}
+		]
+	},{
+		"id": 4,
+		"question": "Clasifique su dolor seleccionando el número que mejor describe la INTENSIDAD MÍNIMA de dolor sentido en las últimas 24 horas (0=Ningún dolor; 10=El peor imaginable).",
+		"label": "Dolor mínimo 24 horas",
+		"redcap_value": "dolor_minimo",
+		"answers": [
+			{"option": 0, "redcap_value": 0},
+			{"option": 1, "redcap_value": 1},
+			{"option": 2, "redcap_value": 2},
+			{"option": 3, "redcap_value": 3},
+			{"option": 4, "redcap_value": 4},
+			{"option": 5, "redcap_value": 5},
+			{"option": 6, "redcap_value": 6},
+			{"option": 7, "redcap_value": 7},
+			{"option": 8, "redcap_value": 8},
+			{"option": 9, "redcap_value": 9},
+			{"option": 10, "redcap_value": 10}
+		]
+	},{
+		"id": 5,
+		"question": "Clasifique su dolor seleccionando el número que mejor describe la intensidad media de dolor sentido en las últimas 24 horas",
+		"label": "Dolor medio 24 horas",
+		"redcap_value": "dolor_medio",
+		"answers": [
+			{"option": 0, "redcap_value": 0},
+			{"option": 1, "redcap_value": 1},
+			{"option": 2, "redcap_value": 2},
+			{"option": 3, "redcap_value": 3},
+			{"option": 4, "redcap_value": 4},
+			{"option": 5, "redcap_value": 5},
+			{"option": 6, "redcap_value": 6},
+			{"option": 7, "redcap_value": 7},
+			{"option": 8, "redcap_value": 8},
+			{"option": 9, "redcap_value": 9},
+			{"option": 10, "redcap_value": 10}
+		]
+	},{
+		"id":6,
+		"question": "Clasifique su dolor seleccionando el número que mejor describe la intensidad media de su dolor actual",
+		"label": "Dolor medio actual",
+		"redcap_value": "dolor_actual",
+		"answers": [
+			{"option": 0, "redcap_value": 0},
+			{"option": 1, "redcap_value": 1},
+			{"option": 2, "redcap_value": 2},
+			{"option": 3, "redcap_value": 3},
+			{"option": 4, "redcap_value": 4},
+			{"option": 5, "redcap_value": 5},
+			{"option": 6, "redcap_value": 6},
+			{"option": 7, "redcap_value": 7},
+			{"option": 8, "redcap_value": 8},
+			{"option": 9, "redcap_value": 9},
+			{"option": 10, "redcap_value": 10}
+		]
+	},{
+		"id": 7,
+		"question": "En las últimas 24 horas, ¿cuánto ALIVIO ha sentido con el tratamiento o con el medicamento? Seleccione el número que mejor se adapte a su mejoría (0=Ningún alivio; 10=Alivio total).",
+		"label": "Alivio medicación 24 horas",
+		"redcap_value": "alivio_medicacion",
+		"answers": [
+			{"option": 0, "redcap_value": 0},
+			{"option": 1, "redcap_value": 1},
+			{"option": 2, "redcap_value": 2},
+			{"option": 3, "redcap_value": 3},
+			{"option": 4, "redcap_value": 4},
+			{"option": 5, "redcap_value": 5},
+			{"option": 6, "redcap_value": 6},
+			{"option": 7, "redcap_value": 7},
+			{"option": 8, "redcap_value": 8},
+			{"option": 9, "redcap_value": 9},
+			{"option": 10, "redcap_value": 10}
+		]
+	},{
+		"id": 8,
+		"question": "Seleccione el número que describe la manera en que el dolor le ha afectado durante las últimas 24 horas en su ACTIVIDAD GENERAL (0=No infiere; 10=Infiere por completo):",
+		"label": "Interferencia actividad general",
+		"redcap_value": "interferencia_actividad",
+		"answers": [
+			{"option": 0, "redcap_value": 0},
+			{"option": 1, "redcap_value": 1},
+			{"option": 2, "redcap_value": 2},
+			{"option": 3, "redcap_value": 3},
+			{"option": 4, "redcap_value": 4},
+			{"option": 5, "redcap_value": 5},
+			{"option": 6, "redcap_value": 6},
+			{"option": 7, "redcap_value": 7},
+			{"option": 8, "redcap_value": 8},
+			{"option": 9, "redcap_value": 9},
+			{"option": 10, "redcap_value": 10}
+		]
+	},{
+		"id": 9,
+		"question": "Seleccione el número que describe la manera en que el dolor le ha afectado durante las últimas 24 horas en su ESTADO DE ÁNIMO (0=No infiere; 10=Infiere por completo):",
+		"label": "Interferencia estado de ánimo",
+		"redcap_value": "interferencia_estado_animo",
+		"answers": [
+			{"option": 0, "redcap_value": 0},
+			{"option": 1, "redcap_value": 1},
+			{"option": 2, "redcap_value": 2},
+			{"option": 3, "redcap_value": 3},
+			{"option": 4, "redcap_value": 4},
+			{"option": 5, "redcap_value": 5},
+			{"option": 6, "redcap_value": 6},
+			{"option": 7, "redcap_value": 7},
+			{"option": 8, "redcap_value": 8},
+			{"option": 9, "redcap_value": 9},
+			{"option": 10, "redcap_value": 10}
+		]
+	},{
+		"id": 10,
+		"question": "Seleccione el número que describe la manera en que el dolor le ha afectado durante las últimas 24 horas en su CAPACIDAD DE CAMINAR (0=No infiere; 10=Infiere por completo):",
+		"label": "Interferencia capacidad de caminar",
+		"redcap_value": "interferencia_caminar",
+		"answers": [
+			{"option": 0, "redcap_value": 0},
+			{"option": 1, "redcap_value": 1},
+			{"option": 2, "redcap_value": 2},
+			{"option": 3, "redcap_value": 3},
+			{"option": 4, "redcap_value": 4},
+			{"option": 5, "redcap_value": 5},
+			{"option": 6, "redcap_value": 6},
+			{"option": 7, "redcap_value": 7},
+			{"option": 8, "redcap_value": 8},
+			{"option": 9, "redcap_value": 9},
+			{"option": 10, "redcap_value": 10}
+		]
+	},{
+		"id": 11,
+		"question": "Seleccione el número que describe la manera en que el dolor le ha afectado durante las últimas 24 horas en su TRABAJO NORMAL o fuera de casa (0=No infiere; 10=Infiere por completo):",
+		"label": "Interferencia trabajo normal",
+		"redcap_value": "interferencia_trabajo",
+		"answers": [
+			{"option": 0, "redcap_value": 0},
+			{"option": 1, "redcap_value": 1},
+			{"option": 2, "redcap_value": 2},
+			{"option": 3, "redcap_value": 3},
+			{"option": 4, "redcap_value": 4},
+			{"option": 5, "redcap_value": 5},
+			{"option": 6, "redcap_value": 6},
+			{"option": 7, "redcap_value": 7},
+			{"option": 8, "redcap_value": 8},
+			{"option": 9, "redcap_value": 9},
+			{"option": 10, "redcap_value": 10}
+		]
+	},{
+		"id": 12,
+		"question": "Seleccione el número que describe la manera en que el dolor le ha afectado durante las últimas 24 horas en sus RELACIONES con otras personas (0=No infiere; 10=Infiere por completo):",
+		"label": "Interferencia relaciones con otras personas",
+		"redcap_value": "interferencia_relaciones",
+		"answers": [
+			{"option": 0, "redcap_value": 0},
+			{"option": 1, "redcap_value": 1},
+			{"option": 2, "redcap_value": 2},
+			{"option": 3, "redcap_value": 3},
+			{"option": 4, "redcap_value": 4},
+			{"option": 5, "redcap_value": 5},
+			{"option": 6, "redcap_value": 6},
+			{"option": 7, "redcap_value": 7},
+			{"option": 8, "redcap_value": 8},
+			{"option": 9, "redcap_value": 9},
+			{"option": 10, "redcap_value": 10}
+		]
+	},{
+		"id": 13,
+		"question": "Seleccione el número que describe la manera en que el dolor le ha afectado durante las últimas 24 horas en su SUEÑO (0=No infiere; 10=Infiere por completo):",
+		"label": "Interferencia sueño",
+		"redcap_value": "interferencia_sueno",
+		"answers": [
+			{"option": 0, "redcap_value": 0},
+			{"option": 1, "redcap_value": 1},
+			{"option": 2, "redcap_value": 2},
+			{"option": 3, "redcap_value": 3},
+			{"option": 4, "redcap_value": 4},
+			{"option": 5, "redcap_value": 5},
+			{"option": 6, "redcap_value": 6},
+			{"option": 7, "redcap_value": 7},
+			{"option": 8, "redcap_value": 8},
+			{"option": 9, "redcap_value": 9},
+			{"option": 10, "redcap_value": 10}
+		]
+	},{
+		"id": 14,
+		"question": "Seleccione el número que describe la manera en que el dolor le ha afectado durante las últimas 24 horas en su CAPACIDAD DE DIVERSIÓN (0=No infiere; 10=Infiere por completo):",
+		"label": "Interferencia capacidad de diversión",
+		"redcap_value": "interferencia_diversion",
+		"answers": [
+			{"option": 0, "redcap_value": 0},
+			{"option": 1, "redcap_value": 1},
+			{"option": 2, "redcap_value": 2},
+			{"option": 3, "redcap_value": 3},
+			{"option": 4, "redcap_value": 4},
+			{"option": 5, "redcap_value": 5},
+			{"option": 6, "redcap_value": 6},
+			{"option": 7, "redcap_value": 7},
+			{"option": 8, "redcap_value": 8},
+			{"option": 9, "redcap_value": 9},
+			{"option": 10, "redcap_value": 10}
+		]
+	}
+]

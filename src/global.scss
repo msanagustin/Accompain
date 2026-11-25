@@ -1,0 +1,192 @@
+/*
+ * App Global CSS
+ * ----------------------------------------------------------------------------
+ * Put style rules here that you want to apply globally. These styles are for
+ * the entire app and not just one component. Additionally, this file can be
+ * used as an entry point to import other CSS/Sass files to be included in the
+ * output CSS.
+ * For more information on global stylesheets, visit the documentation:
+ * https://ionicframework.com/docs/layout/global-stylesheets
+ */
+
+/* Core CSS required for Ionic components to work properly */
+@import "~@ionic/angular/css/core.css";
+
+/* Basic CSS for apps built with Ionic */
+@import "~@ionic/angular/css/normalize.css";
+@import "~@ionic/angular/css/structure.css";
+@import "~@ionic/angular/css/typography.css";
+@import '~@ionic/angular/css/display.css';
+
+/* Optional CSS utils that can be commented out */
+@import "~@ionic/angular/css/padding.css";
+@import "~@ionic/angular/css/float-elements.css";
+@import "~@ionic/angular/css/text-alignment.css";
+@import "~@ionic/angular/css/text-transformation.css";
+@import "~@ionic/angular/css/flex-utils.css";
+
+/* Stylesheets for swiper modules*/
+@import '~swiper/scss';
+@import '~swiper/scss/autoplay';
+@import '~swiper/scss/keyboard';
+@import '~swiper/scss/pagination';
+@import '~swiper/scss/scrollbar';
+@import '~swiper/scss/zoom';
+@import '~@ionic/angular/css/ionic-swiper';
+
+:root {
+    --light-orange: #FAD7A0;
+  }
+
+// ion-header
+.ppal-toolbar{
+    --background: #2874A6;
+    // --background: #114984; //backround-color with ACCOMPAIN logo
+    --ion-text-color: #ffffff;
+
+    ion-title {
+        font-weight: bold;
+        text-align: center;
+        --font-family: "Segoe UI";
+        font-size: 130%;
+    }
+
+    .logo-accompain {
+        position: absolute;
+        width: 50px;
+        height: 50px;
+        margin-top: -12px;
+        margin-left: 7px;
+    }
+
+    .toolbar-buttons {
+        position: absolute;
+        margin-left: 90%;
+    }
+
+    .close-buttons {
+        position: absolute;
+        margin-left: 5%;
+    }
+}
+
+.back-button{
+    position: absolute;
+    font-size: 20px;
+    text-align: center;
+}
+
+.send-button {
+    margin-right: 3%;
+    margin-left: 3%;
+
+    --background: #2874A6;
+    --color: white;
+    text-align: center;
+    font-size: 16px;
+}
+
+.add-button {
+    margin-right: 10%;
+    margin-left: 10%;
+
+    color: #239B56;
+    --background: #D5F5E3;
+    text-align: center;
+}
+
+.close-button{
+    --color: #2874A6;
+    text-align: center;
+    font-size: 16px;
+}
+
+.ppal-modal-toolbar{
+    --background: #2874A6;
+    // --background: #114984; //backround-color with ACCOMPAIN logo
+    --ion-text-color: #ffffff;
+    font-family: 19.2px, "Poppins", sans-serif;
+}
+
+ion-segment {
+    margin-left: 20px;
+    margin-right: 20px;
+    border-radius: 4px;
+}
+ion-segment-button {
+    color: #2874A6;
+    --indicator-color: #2874A6;
+    --indicator-height: 1px;
+    --background-checked: #F2F3F4;
+    --background: #F9F9F9;
+}
+
+.results-table {
+    margin-left: 20px;
+    margin-right: 20px;
+}
+
+.results-table-header{
+    font-size: 15px;
+    text-align: center;
+        
+    color: #2874A6;
+    background-color: #F2F3F4;
+
+    border-radius: 4px;
+}
+
+.add-table {
+    margin-left: 10px;
+    margin-right: 10px;
+}
+
+.add-table-header{
+    font-size: 15px;
+    text-align: center;
+        
+    color: #2874A6;
+    background-color: #F2F3F4;
+
+    border-radius: 4px;
+
+    ion-col{
+        margin-right: 3%;
+        margin-left: 3%;
+        width: 20px;
+
+        display: flex;
+        align-items: center;
+        text-align: center;
+        justify-content: center;
+    }
+}
+.table-body{
+    font-size: 16px;
+    text-align: center;
+
+    justify-content: center;
+}
+
+.back-icon{
+    font-size: 32px;
+}
+
+:root {
+    .popover-content {
+        left: 15 !important;
+        width: 90%;
+    }
+}
+
+
+/* El aviso de error de envío (ErrorAlertService) usa ahora el diálogo nativo iOS, sin estilos propios. */
+
+ion-toast.toast-grande {
+  --min-height: 80px;
+  --border-radius: 14px;
+}
+ion-toast.toast-grande::part(message) {
+  font-size: 22px;
+  font-weight: 600;
+}

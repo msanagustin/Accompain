@@ -1,0 +1,59 @@
+<ion-header [translucent]="true">
+  <ion-toolbar class="ppal-toolbar">
+    <ion-title>Historia de dolor</ion-title>
+    <ion-buttons slot="start" class="close-buttons" (click)="leaveQuest()">
+      <ion-icon class="back-icon" name="arrow-back"></ion-icon>
+    </ion-buttons>
+  </ion-toolbar>
+</ion-header>
+
+<ion-content>
+  <ion-text *ngFor="let bpi of bpi_questions">
+    <h4>Pregunta {{bpi.id}}:</h4>
+    <p>{{bpi.question}}</p>
+    
+    <!-- Preguntas 1,3-30 -->
+    <ion-select *ngIf="bpi.id !== 2" mode="ios" placeholder="{{bpi.label}}" interface="popover"
+    [(ngModel)]="bpi_form[bpi.redcap_value]" name="{{bpi.redcap_value}}">
+      <ion-select-option *ngFor="let answer of bpi.answers" [value]="answer.redcap_value">
+        {{answer.option}}
+      </ion-select-option>
+    </ion-select>
+    
+    <!-- Pregunta 2 -->
+    <ion-item *ngIf="bpi.id === 2" lines="none">
+      <svg class="svg" viewBox="0 0 431 412">
+        <defs>
+          <pattern id="massImage" patternUnits="userSpaceOnUse" width="431" height="412">
+            <image href="../../assets/img/painmap_male_411.png" x="0" y="0" width="431" height="412" />
+          </pattern>
+        </defs>
+        <rect fill="url(#massImage)" x="0" y="0" width="431" height="412"/>
+        <g *ngFor="let part of body_parts">
+          <circle #body_part
+            [attr.id]="part.id"
+            [attr.name]="part.name"
+            [attr.r]="part.r"
+            [attr.cx]="part.cx"
+            [attr.cy]="part.cy"
+            fill="white" opacity ="0"
+            (click)="pressBodyPart(part.id)"
+          ></circle>
+        </g>
+      </svg>
+    </ion-item>
+    <ion-button *ngIf="bpi.id === 2" mode="ios" style="font-weight: bold;" class="send-button" color="secondary" expand="block" size="large" (click)="openBodyModal()">AMPLIAR CUERPO</ion-button>
+  </ion-text>
+
+  <!-- ================== -->
+
+  <ion-list>
+    <ion-row>
+      <ion-col>
+        <ion-button mode="ios" style="font-weight: bold;" class="send-button" expand="block" size="large"
+        (click)="postBpiForm()">ENVIAR CUESTIONARIO</ion-button>
+      </ion-col>
+    </ion-row>
+  </ion-list>
+
+</ion-content>

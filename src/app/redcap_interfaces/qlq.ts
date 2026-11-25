@@ -1,0 +1,41 @@
+export interface Qlq  {
+    record_id?: number,
+    redcap_repeat_instrument?: string,
+    redcap_repeat_instance?: number,
+    
+    fecha_qlq?: any,
+    
+    dificultad_carga?: number,
+    dificultad_paseo_largo?: number,
+    dificultad_paseo_corto?: number,
+    permanecer_cama?: number,
+    ayuda_tareas?: number,
+    impedimento_trabajo?: number,
+    impedimento_ocio?: number,
+    falta_aire?: number,
+    dolor_semana?: number,
+    descansar_semana?: number,
+    dificil_dormir?: number,
+    debilidad_semana?: number,
+    apetito_semana?: number,
+    nauseas_semana?: number,
+    vomito_semana?: number,
+    estrenimiento_semana?: number,
+    diarrea_semana?: number,
+    cansancio_semana?: number,
+    interferencia_dolor?: number,
+    concentracion_semana?: number,
+    nervios_semana?: number,
+    preocupacion_semana?: number,
+    irritacion_semana?: number,
+    depresion_semana?: number,
+    dificultad_recordar?: number,
+    familia_semana?: number,
+    social_semana?: number,
+    economia_semana?: number,
+    salud_semana?: number,
+    calidad_semana?: number,
+
+    qlq_c30_complete?: number
+}
+

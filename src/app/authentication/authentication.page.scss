@@ -1,0 +1,215 @@
+.auth-header {
+	//height: 80px;
+	ion-row {
+		height: 70px;
+	}
+	ion-col {
+		height: 70px;
+	}
+}
+
+.logo-hospital {
+	height: 65px;
+	position: absolute;
+	text-align: center;
+}
+
+.logo-upm {
+	height: 70px;
+	position: absolute;
+	text-align: center;
+	margin-right: 5%;
+
+  	right: 0px;
+  	// padding: 5px;
+}
+
+.logo-app {
+	display: block;
+	padding: 10px;
+  	margin-left: auto;
+  	margin-right: auto;
+  	width: 90%;
+}
+
+#boxLogin{
+	width: 90%;
+	height: 70%;
+    margin: auto;
+	background-color: #D4E6F1;
+	padding:10px;
+	border-radius: 10px;
+	margin-top: 15px;
+}
+
+ion-button {
+    --color: white;
+    text-align: center;
+    font-size: 16px;
+}
+
+p {
+	color: #B00020;
+	font-size: 18px;
+	padding: 10px;
+	text-align: center;
+}
+
+h3 {
+	font-weight: bold;
+}
+
+/* ===== CAMBIO 7: ayuda ===== */
+#boxAyuda {
+	width: 90%;
+	margin: 20px auto 40px auto;
+	text-align: center;
+}
+
+/* CAMBIO 8: ayuda discreta */
+.ayuda-enlace {
+	display: inline-block;
+	padding: 8px 4px;
+	font-size: 16px;
+	color: #12303A;
+	text-decoration: underline;
+	cursor: pointer;
+}
+
+/* CAMBIO 15.2: tarjetas de ayuda en una sola columna, todas del mismo ancho y estilo */
+.ayuda-lista {
+	display: flex;
+	flex-direction: column;
+	gap: 8px;
+	margin-top: 6px;
+}
+
+.ayuda-tarjeta {
+	width: 100%;
+	border: 1px solid #12303A;
+	border-radius: 12px;
+	background: #FFFFFF;
+	overflow: hidden;
+}
+
+.ayuda-cabecera {
+	display: block;
+	width: 100%;
+	min-height: 56px;      /* misma altura para todas las cabeceras */
+	padding: 8px 14px;
+	background: transparent;
+	color: #12303A;
+	border: none;
+	font-size: 16px;
+	font-weight: 600;
+	text-align: center;
+}
+
+.ayuda-tarjeta.activo .ayuda-cabecera {
+	background: #12303A;
+	color: #FFFFFF;
+}
+
+.ayuda-texto {
+	background: #FFFFFF;
+	padding: 16px;          /* CAMBIO 15.2: el borde lo pone ya la tarjeta */
+	text-align: left;
+	color: #000000;
+	font-size: 18px;
+	line-height: 1.5;
+}
+
+.ayuda-texto h4 {
+	margin: 0 0 8px 0;
+	font-size: 20px;
+	font-weight: 800;
+}
+
+.ayuda-texto li {
+	margin-bottom: 8px;
+}
+
+/* CAMBIO 15.2: botón de correo (sustituye a llamar/correo/horario), más pequeño y suave */
+.ayuda-correo {
+	display: flex;
+	align-items: center;
+	justify-content: center;
+	min-height: 36px;
+	padding: 6px 12px;
+	margin: 12px 0 0 0;
+	border: 1px solid #12303A;
+	border-radius: 10px;
+	background: transparent;
+	color: #12303A;
+	font-size: 14px;
+	font-weight: 600;
+	text-decoration: none;
+}
+
+/* ===== CAMBIO 11: huella / cara ===== */
+.biometria {
+	text-align: center;
+	margin-top: 0;   /* CAMBIO 13.2 */
+}
+
+.biometria ion-button {
+	--color: #12303A;
+	--border-color: #12303A;
+	--border-width: 2px;
+	/* CAMBIO 13.2: tamaño y letra los pone .boton-login, igual que "Acceder" */
+}
+
+.biometria-quitar {
+	display: inline-block;
+	padding: 8px;
+	font-size: 14px;
+	color: #12303A;
+	text-decoration: underline;
+	cursor: pointer;
+}
+
+/* ===== CAMBIO 12.3: correo de soporte ===== */
+.soporte-login {
+  text-align: center;
+  font-size: 13px;
+  padding: 12px 20px;
+  color: var(--ion-color-medium);
+  a { color: var(--ion-color-primary); }
+}
+
+/* ===== CAMBIO 13.1: error de login pequeño y sin hueco ===== */
+.login-error {
+  font-size: 13px;          /* más pequeño que antes, pero legible */
+  font-weight: bold;
+  color: var(--ion-color-danger);
+  margin: 6px 0 4px;        /* pegado al recuadro, sin tocarlo */
+  padding: 0;               /* anula el padding general de los <p> */
+  text-align: center;
+}
+
+/* ===== CAMBIO 13.2: botones de login iguales ===== */
+.boton-login {
+  --border-radius: 12px;
+  height: 44px;
+  font-size: 16px;
+  font-weight: 600;
+  margin-top: 12px;         /* separación pequeña entre campos y botones */
+}
+
+/* ===== CAMBIO 14.1: campos de login más bajos (SOLO iOS) =====
+   Se usa :host-context(.plt-ios) porque, con la encapsulación de Angular,
+   un selector ".plt-ios ..." escrito aquí no llega a la clase del <html>. */
+:host-context(.plt-ios) #boxLogin ion-item {
+  --min-height: 48px;
+  --padding-top: 0;
+  --padding-bottom: 0;
+}
+:host-context(.plt-ios) #boxLogin ion-label {
+  margin-top: 8px;
+  margin-bottom: 8px;
+}
+
+/* ===== CAMBIO 14.2: logos por debajo del notch / Dynamic Island (SOLO iOS) ===== */
+:host-context(.plt-ios) .cabecera-logos {
+  padding-top: env(safe-area-inset-top, 47px);
+}

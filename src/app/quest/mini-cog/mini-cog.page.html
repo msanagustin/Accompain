@@ -1,0 +1,96 @@
+<ion-header [translucent]="true">
+  <ion-toolbar class="ppal-toolbar">
+    <ion-title>Mini-Cog</ion-title>
+    <ion-buttons slot="start" class="close-buttons" (click)="leaveQuest()">
+      <ion-icon class="back-icon" name="arrow-back"></ion-icon>
+    </ion-buttons>
+  </ion-toolbar>
+</ion-header>
+
+<ion-content>
+  <swiper [zoom]="true" [allowSlidePrev]="false">
+
+    <ng-template swiperSlide>
+      <div class="slide">
+        <br>
+        <h3>Parte 1</h3>
+        <p>A continuación, al pulsar sobre el siguiente botón en el que pone "Sonido", va a escuchar tres palabras que necesita recordar ahora y más tarde.</p>
+        <ion-button mode="ios" style="font-weight: bold;" class="send-button" expand="block" size="large" 
+        (click)="playPalabras()" [disabled]="buttonDisabled">Sonido</ion-button>
+        <p class="deslizar"><i>Desliza a la izquierda para continuar <<</i></p>
+      </div>
+    </ng-template>
+
+    <ng-template swiperSlide>
+      <div class="slide">
+        <br>
+        <h3>Parte 1</h3>
+        <p>A continuación, debe introducir por orden las palabras que ha oído.</p>
+        <ion-item>
+          <ion-label class="pal" position="stacked">Palabra 1</ion-label>
+          <ion-input class="input" type="text" [(ngModel)]="palabra1_1"></ion-input>
+        </ion-item>
+        <ion-item>
+          <ion-label class="pal" position="stacked">Palabra 2</ion-label>
+          <ion-input class="input" type="text" [(ngModel)]="palabra1_2"></ion-input>
+        </ion-item>
+        <ion-item>
+          <ion-label class="pal" position="stacked">Palabra 3</ion-label>
+          <ion-input class="input" type="text" [(ngModel)]="palabra1_3"></ion-input>
+        </ion-item>
+        <br>
+        <ion-button mode="ios" style="font-weight: bold;" class="send-button" expand="block" size="large" 
+        (click)="comprobarPalabras()" [disabled]="comprobarDisabled">Comprobar</ion-button>
+        <p class="deslizar"><i>Desliza a la izquierda para continuar <<</i></p>
+      </div>
+    </ng-template>
+
+    <ng-template swiperSlide>
+      <div class="slide">
+        <br>
+        <h3>Parte 2</h3>
+        <p>A continuación, es necesario que tenga un papel y algo para escribir a mano.</p>
+        <p>Se le van a dar una serie de instrucciones. Cada vez que termine de realizar lo que se le dice, pulse el botón de <i>"Siguiente"</i></p>
+        <ion-list>
+          <ion-item *ngIf="instruccionActual !== null">{{ instrucciones[instruccionActual] }}</ion-item>
+        </ion-list>
+        <ion-button mode="ios" style="font-weight: bold;" class="send-button" expand="block" size="large" 
+        (click)="mostrarSiguienteInstruccion()" [disabled]="buttonDisabled2">Siguiente</ion-button> 
+        <p *ngIf="mostrarDeslizar" class="deslizar"><i>Desliza a la izquierda para continuar <<</i></p>
+      </div>
+    </ng-template> 
+
+    <ng-template swiperSlide>
+      <div class="slide">
+        <br>
+        <h3>Parte 2</h3>
+        <p>A continuación, tome una foto de su dibujo. Pulse en <i>"Hacer foto"</i></p>
+        <ion-button (click)="iniciarCamara()">Hacer foto</ion-button>
+        <img *ngIf="foto" [src]="foto" alt="Foto Capturada"> 
+        <p *ngIf="mostrarDeslizar" class="deslizar"><i>Desliza a la izquierda para continuar <<</i></p>
+      </div>
+    </ng-template>
+
+    <ng-template swiperSlide>
+      <div>
+        <br>
+        <h3>Parte 3</h3>
+        <p>A continuación, debe introducir por orden las palabras que ha oído antes.</p>
+        <ion-item>
+          <ion-label position="floating">Palabra 1</ion-label>
+          <ion-input type="text" [(ngModel)]="palabra2_1"></ion-input>
+        </ion-item>
+        <ion-item>
+          <ion-label position="floating">Palabra 2</ion-label>
+          <ion-input type="text" [(ngModel)]="palabra2_2"></ion-input>
+        </ion-item>
+        <ion-item>
+          <ion-label position="floating">Palabra 3</ion-label>
+          <ion-input type="text" [(ngModel)]="palabra2_3"></ion-input>
+        </ion-item>
+        <ion-button mode="ios" style="font-weight: bold;" class="send-button" expand="block" size="large" 
+        (click)="enviarCuestionario()" [disabled]="comprobarDisabled2">Enviar Cuestionario</ion-button>
+      </div>
+    </ng-template>
+  </swiper>
+</ion-content>

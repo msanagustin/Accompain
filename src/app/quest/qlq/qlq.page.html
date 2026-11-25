@@ -1,0 +1,33 @@
+<ion-header [translucent]="true">
+  <ion-toolbar class="ppal-toolbar">
+    <ion-title>Calidad de vida</ion-title>
+    <ion-buttons slot="start" class="close-buttons" (click)="leaveQuest()">
+      <ion-icon class="back-icon" name="arrow-back"></ion-icon>
+    </ion-buttons>
+  </ion-toolbar>
+</ion-header>
+
+<ion-content>
+
+  <ion-text *ngFor="let qlq of qlq_questions">
+    <h4>Pregunta {{qlq.id}}:</h4>
+    <p>{{qlq.question}}</p>
+    <ion-select mode="ios" placeholder="{{qlq.label}}" interface="popover"
+    [(ngModel)]="qlq_form[qlq.redcap_value]" name="{{qlq.redcap_value}}">
+        <ion-select-option *ngFor="let answer of qlq.answers" [value]="answer.redcap_value">
+          {{answer.option}}
+        </ion-select-option>
+      </ion-select>
+    <br>
+  </ion-text>
+  
+  <ion-list>
+    <ion-row>
+      <ion-col>
+        <ion-button mode="ios" style="font-weight: bold;" class="send-button" expand="block" size="large"
+            (click)="postQlqForm()">ENVIAR CUESTIONARIO</ion-button>
+      </ion-col>
+    </ion-row>
+  </ion-list>
+
+</ion-content>

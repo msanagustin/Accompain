@@ -1,0 +1,397 @@
+[
+    {
+        "id": 1,
+        "question": "¿Cuál es su peso actual?",
+        "label": "peso",
+        "redcap_value": "peso_sintoma_mama",
+        "input_type": "text"
+    }
+
+    ,{
+        "id": 2,
+        "question": "Durante los últimos días, ¿ha sufrido CANSANCIO o FATIGA?",
+        "label": "Cansancio",
+        "redcap_value": "cansancio_sintoma_mama",
+        "answers": [
+            {"option": "No", "redcap_value": 0},
+            {"option": "Sí", "redcap_value": 1, "properties": [
+                {
+                    "question": "Frecuencia del cansancio o fatiga",
+                    "label": "Frecuencia",
+                    "redcap_value": "frec_cansancio_mama",
+                    "answers": [
+                        {"option": "Todo el día", "redcap_value": 0},
+                        {"option": "Por la mañana", "redcap_value": 1},
+                        {"option": "Por la tarde", "redcap_value": 2}
+                    ]
+                },{
+                    "question": "Intensidad del cansancio o fatiga",
+                    "label": "Intensidad",
+                    "redcap_value": "intensidad_cansancio_mama",
+                    "answers": [
+                        {"option": "La fatiga se alivia con el descanso", "redcap_value": 0},
+                        {"option": "Fatiga no aliviada por el descanso: limitante", "redcap_value": 1},
+                        {"option": "Fatiga no aliviada por el descanso: muy limitante", "redcap_value": 2}
+                    ]
+                }
+            ]}
+        ]
+    },{
+        "id": 3,
+        "question": "Durante los últimos días, ¿ha sufrido SOFOCOS?",
+        "label": "Sofocos",
+        "redcap_value": "sofocos_sintoma_mama",
+        "answers": [
+            {"option": "No", "redcap_value": 0},
+            {"option": "Sí", "redcap_value": 1, "properties": [
+                {
+                    "question": "Frecuencia de los sofocos",
+                    "label": "Frecuencia",
+                    "redcap_value": "frec_sofocos_mama",
+                    "answers": [
+                        {"option": "Todo el día", "redcap_value": 0},
+                        {"option": "Por la mañana", "redcap_value": 1},
+                        {"option": "Por la tarde", "redcap_value": 2}
+                    ]
+                },{
+                    "question": "Intensidad de los sofocos",
+                    "label": "Intensidad",
+                    "redcap_value": "intensidad_sofocos_mama",
+                    "answers": [
+                        {"option": "Leve", "redcap_value": 1},
+                        {"option": "Moderada (limitante)", "redcap_value": 2},
+                        {"option": "Severa (muy limitante)", "redcap_value": 3}
+                    ]
+                }
+            ]}
+        ]
+    },
+    {
+        "id": 4,
+        "question": "Durante los últimos días, ¿ha sufrido IRRITABILIDAD?",
+        "label": "irritabilidad",
+        "redcap_value": "irritabilidad_sintoma_mama",
+        "answers": [
+            {"option": "No", "redcap_value": 0},
+            {"option": "Sí", "redcap_value": 1, "properties": [
+                {
+                    "question": "Intensidad de la irritabilidad",
+                    "label": "Intensidad",
+                    "redcap_value": "intensidad_irritabilidad_mama",
+                    "answers": [
+                        {"option": "Leve", "redcap_value": 1},
+                        {"option": "Moderada (limitante)", "redcap_value": 2},
+                        {"option": "Severa (muy limitante)", "redcap_value": 3}
+                    ]
+                }
+            ]}
+        ]
+    },
+    {
+        "id": 5,
+        "question": "Durante los últimos días, ¿ha sufrido una ALTERACIÓN EN LA INGESTA ALIMENTARIA?",
+        "label": "alimentación",
+        "redcap_value": "anorexia_sintoma_mama",
+        "answers": [
+            {"option": "No", "redcap_value": 0},
+            {"option": "Sí", "redcap_value": 1, "properties": [
+                {
+                    "question": "Estado de la alimentación",
+                    "label": "Estado",
+                    "redcap_value": "estado_anorexia_mama",
+                    "answers": [
+                        {"option": "Disminución del apetito sin cambios en los hábitos alimenticios", "redcap_value": 1},
+                        {"option": "Ingesta insuficiente sin pérdida de peso significativa ni signos de desnutrición", "redcap_value": 2},
+                        {"option": "Pérdida de peso significativa o signos de desnutrición", "redcap_value": 3},
+                        {"option": "Impacto en la salud general, requiere intervención y seguimiento", "redcap_value": 4}
+                    ]
+                }
+            ]}
+        ]
+    },
+    {
+        "id": 6,
+        "question": "Durante los últimos días, ¿ha sufrido DOLOR DE MAMA?",
+        "label": "Dolor de mama",
+        "redcap_value": "dolor_sintoma_mama",
+        "answers": [
+            {"option": "No", "redcap_value": 0},
+            {"option": "Sí", "redcap_value": 1, "properties": [
+                {
+                    "question": "Intensidad de los dolores",
+                    "label": "Intensidad",
+                    "redcap_value": "intensidad_dolor_mama",
+                    "answers": [
+                        {"option": "Leve", "redcap_value": 1},
+                        {"option": "Moderada (limitante)", "redcap_value": 2},
+                        {"option": "Severa (muy limitante)", "redcap_value": 3}
+                    ]
+                }
+            ]}
+        ]
+    },
+    {
+        "id": 7,
+        "question": "Durante los últimos días, ¿ha sufrido DOLOR DE BRAZO?",
+        "label": "Dolor de brazo",
+        "redcap_value": "brazo_sintoma_mama",
+        "answers": [
+            {"option": "No", "redcap_value": 0},
+            {"option": "Sí", "redcap_value": 1, "properties": [
+                {
+                    "question": "Intensidad de los dolores",
+                    "label": "Intensidad",
+                    "redcap_value": "intensidad_brazo_mama",
+                    "answers": [
+                        {"option": "Leve", "redcap_value": 1},
+                        {"option": "Moderada (limitante)", "redcap_value": 2},
+                        {"option": "Severa (muy limitante)", "redcap_value": 3}
+                    ]
+                }
+            ]}
+        ]
+    },
+    {
+        "id": 8,
+        "question": "Durante los últimos días, ¿ha sufrido SEQUEDAD VAGINAL?",
+        "label": "Sequedad",
+        "redcap_value": "sequedad_sintoma_mama",
+        "answers": [
+            {"option": "No", "redcap_value": 0},
+            {"option": "Sí", "redcap_value": 1, "properties": [
+                {
+                    "question": "Intensidad de la sequedad vaginal",
+                    "label": "Intensidad",
+                    "redcap_value": "intensidad_sequedad_mama",
+                    "answers": [
+                        {"option": "Leve", "redcap_value": 1},
+                        {"option": "Moderada (limitante)", "redcap_value": 2},
+                        {"option": "Severa (muy limitante)", "redcap_value": 3}
+                    ]
+                }
+            ]}
+        ]
+    },
+    {
+        "id": 9,
+        "question": "Durante los últimos días, ¿ha sufrido PÉRDIDAS DE MEMORIA?",
+        "label": "Memoria",
+        "redcap_value": "memoria_sintoma_mama",
+        "answers": [
+            {"option": "No", "redcap_value": 0},
+            {"option": "Sí", "redcap_value": 1, "properties": [
+                {
+                    "question": "Intensidad de las pérdidas de memoria",
+                    "label": "Intensidad",
+                    "redcap_value": "intensidad_memoria_mama",
+                    "answers": [
+                        {"option": "Leve (falta de atención y disminución en la concentración) ", "redcap_value": 1},
+                        {"option": "Moderada (mayor deterioro, limitante)", "redcap_value": 2},
+                        {"option": "evera (muy limitante)", "redcap_value": 3}
+                    ]
+                }
+            ]}
+        ]
+    },{
+        "id": 10,
+        "question": "Durante los últimos días, ¿ha sufrido DIFICULTAD PARA DORMIR?",
+        "label": "Sueño",
+        "redcap_value": "dormir_sintoma_mama",
+        "answers": [
+            {"option": "No", "redcap_value": 0},
+            {"option": "Sí", "redcap_value": 1, "properties": [
+                {
+                    "question": "Intensidad de la dificultad para dormir",
+                    "label": "Intensidad",
+                    "redcap_value": "intensidad_dormir_mama",
+                    "answers": [
+                        {"option": "Leve; dificultad leve para conciliar el sueño, mantenerlo o despertarse temprano", "redcap_value": 1},
+                        {"option": "Moderada (mayor dificultad)", "redcap_value": 2},
+                        {"option": "Severa", "redcap_value": 3}
+                    ]
+                }
+            ]}
+        ]
+    },{
+        "id": 11,
+        "question": "Durante los últimos días, ¿ha sufrido DISMINUCIÓN DE LA VISIÓN?",
+        "label": "Disminucion_de_la_vision",
+        "redcap_value": "vision_sintoma_mama",
+        "answers": [
+            {"option": "No", "redcap_value": 0},
+            {"option": "Sí", "redcap_value": 1, "properties": [
+                {
+                    "question": "Intensidad de la disminución de la visión",
+                    "label": "Intensidad",
+                    "redcap_value": "intensidad_vision_mama",
+                    "answers": [
+                        {"option": "Leve", "redcap_value": 1},
+                        {"option": "Moderada (limitante)", "redcap_value": 2},
+                        {"option": "Severa (muy limitante)", "redcap_value": 3}
+                    ]
+                }
+            ]}
+        ]
+    },
+    {
+        "id": 12,
+        "question": "Durante los últimos días, ¿ha sufrido MAREOS?",
+        "label": "Mareos",
+        "category": "General",
+        "redcap_value": "mareos_sintoma_mama",
+        "answers": [
+            {"option": "No", "redcap_value": 0},
+            {"option": "Sí", "redcap_value": 1, "properties": [
+                {
+                    "question": "Frecuencia de los mareos",
+                    "label": "Frecuencia",
+                    "redcap_value": "frec_mareos_mama",
+                    "answers": [
+                        {"option": "Todo el día", "redcap_value": 0},
+                        {"option": "Por la mañana", "redcap_value": 1},
+                        {"option": "Por la tarde", "redcap_value": 2}
+                    ]
+                },{
+                    "question": "Intensidad de los mareos",
+                    "label": "Intensidad",
+                    "redcap_value": "intensidad_mareos_mama",
+                    "answers": [
+                        {"option": "Leve inestabilidad", "redcap_value": 1},
+                        {"option": "Moderada inestabilidad(limitante)", "redcap_value": 2},
+                        {"option": "Severa inestabilidad (muy limitante)", "redcap_value": 3}
+                    ]
+                }
+            ]}
+        ]
+    },
+    {
+        "id": 13,
+        "question": "Durante los últimos días, ¿ha sufrido una mayor CAÍDA DE PELO?",
+        "label": "Caída de pelo",
+        "redcap_value": "alopecia_sintoma_mama",
+        "answers": [
+            {"option": "No", "redcap_value": 0},
+            {"option": "Sí", "redcap_value": 1, "properties": [
+                {
+                    "question": "Intensidad de la caída de pelo",
+                    "label": "Intensidad",
+                    "redcap_value": "intensidad_alopecia_mama",
+                    "answers": [
+                        {"option": "Leve; no evidente a distancia", "redcap_value": 1},
+                        {"option": "Moderada; fácilmente perceptible", "redcap_value": 2}
+                    ]
+                }
+            ]}
+        ]
+    },{
+        "id": 14,
+        "question": "Durante los últimos días, ¿ha sufrido ECZEMA (DEMATITIS ATÓPICA)?",
+        "label": "Eczema",
+        "redcap_value": "eczema_sintoma_mama",
+        "answers": [
+            {"option": "No", "redcap_value": 0},
+            {"option": "Sí", "redcap_value": 1, "properties": [
+                {
+                    "question": "Intensidad de la dermatitis",
+                    "label": "Intensidad",
+                    "redcap_value": "intensidad_eczema_mama",
+                    "answers": [
+                        {"option": "Asintomático o con síntomas leves ", "redcap_value": 1},
+                        {"option": "Moderada", "redcap_value": 2},
+                        {"option": "Severa", "redcap_value": 3}
+                    ]
+                }
+            ]}
+        ]
+    },{
+        "id": 15,
+        "question": "Durante los últimos días, ¿ha sufrido FOTOSENSIBILIDAD?",
+        "label": "Fotosensibilidad",
+        "redcap_value": "luz_sintoma_mama",
+        "answers": [
+            {"option": "No", "redcap_value": 0},
+            {"option": "Sí", "redcap_value": 1, "properties": [
+                {
+                    "question": "Intensidad de la fotosensibilidad",
+                    "label": "Intensidad",
+                    "redcap_value": "intensidad_luz_mama",
+                    "answers": [
+                        {"option": "Leve; Enrojecimiento indoloro", "redcap_value": 1},
+                        {"option": "Moderado; algo doloroso", "redcap_value": 2},
+                        {"option": "Severo; en gran parte del cuerpo", "redcap_value": 3}
+                    ]
+                }
+            ]}
+        ]
+    },{
+        "id": 16,
+        "question": "Durante los últimos días, ¿ha sufrido PRURITO (picazón intensa en la piel)?",
+        "label": "Prurito",
+        "redcap_value": "prurito_sintoma_mama",
+        "answers": [
+            {"option": "No", "redcap_value": 0},
+            {"option": "Sí", "redcap_value": 1, "properties": [
+                {
+                    "question": "Intensidad del picor",
+                    "label": "Intensidad",
+                    "redcap_value": "intensidad_prurito_mama",
+                    "answers": [
+                        {"option": "Leve o localizado", "redcap_value": 1},
+                        {"option": "Extenso e intermitente (limitante)", "redcap_value": 2},
+                        {"option": "Extenso y constante (muy limitante)", "redcap_value": 3}
+                    ]
+                }
+            ]}
+        ]
+    },{
+        "id": 17,
+        "question": "Durante los últimos días, ¿ha sufrido DOLOR ARTICULAR?",
+        "label": "Dolor articular",
+        "redcap_value": "articular_sintoma_mama",
+        "answers": [
+            {"option": "No", "redcap_value": 0},
+            {"option": "Sí", "redcap_value": 1, "properties": [
+                {
+                    "question": "Intensidad del dolor articular",
+                    "label": "Intensidad",
+                    "redcap_value": "intensidad_articular_mama",
+                    "answers": [
+                        {"option": "1", "redcap_value": 1},
+                        {"option": "2", "redcap_value": 2},
+                        {"option": "3", "redcap_value": 3},
+                        {"option": "4", "redcap_value": 4},
+                        {"option": "5", "redcap_value": 5},
+                        {"option": "6", "redcap_value": 6},
+                        {"option": "7", "redcap_value": 7},
+                        {"option": "8", "redcap_value": 8},
+                        {"option": "9", "redcap_value": 9},
+                        {"option": "10", "redcap_value": 10}
+                    ]
+                },
+                {
+                    "question": "¿Dónde se localiza el dolor articular?",
+                    "label": "Localización del dolor",
+                    "redcap_value": "localizacion_articular_mama",
+                    "input_type": "text"
+                }
+            ]}
+        ]
+    },{
+        "id": "Final",
+        "question": "¿Ha sufrido otros síntomas no mencionados anteriormente?",
+        "label": "Otros síntomas",
+        "category": "Dermatológico",
+        "redcap_value": "otros_sintomas_mama",
+        "answers": [
+            {"option": "No", "redcap_value": 0},
+            {"option": "Sí", "redcap_value": 1, "properties": [
+                {
+                    "question": "Indique cuáles han sido los síntomas no mencionados:",
+                    "label": "Escriba sus síntomas",
+                    "redcap_value": "nuevos_sintomas_mama",
+                    "input_type": "text"
+                }
+            ]}
+        ]
+    }
+]

@@ -1,0 +1,130 @@
+ <ion-header [translucent]="true">
+    <ion-toolbar class="ppal-toolbar">
+      <div class="header-container">
+        <ion-buttons slot="start" class="close-buttons">
+          <ion-back-button text="" icon="arrow-back" color="light" defaultHref="./home"></ion-back-button>
+        </ion-buttons>
+        <ion-title class="header-title">Nutrición</ion-title>
+      </div>
+    </ion-toolbar>
+  </ion-header>
+  
+  <ion-content class="content">
+    <ion-card>
+      <ion-card-header>
+        <ion-card-title>
+          <ion-icon name="fitness-outline"></ion-icon> Nutrición en Pacientes con {{ nombreCancer }}
+        </ion-card-title>
+      </ion-card-header>
+      <ion-card-content>
+        <p>Una alimentación equilibrada ayuda a mejorar la calidad de vida y la tolerancia a los tratamientos.</p>
+      </ion-card-content>
+    </ion-card>
+  
+    <ion-card>
+      <ion-card-header>
+        <ion-card-title>
+          <ion-icon name="restaurant-outline"></ion-icon> Recomendaciones Generales de Alimentación
+        </ion-card-title>
+      </ion-card-header>
+      <ion-card-content>
+        <ion-list>
+          <ion-item>
+            <ion-icon name="fish-outline" slot="start"></ion-icon>
+            <ion-label class="ion-text-wrap">
+              <strong>Dieta Mediterránea:</strong> Rica en verduras, frutas y grasas saludables. Consumo moderado de carnes blancas y lácteos.
+            </ion-label>
+          </ion-item>
+          <ion-item>
+            <ion-icon name="alarm-outline" slot="start"></ion-icon>
+            <ion-label class="ion-text-wrap">
+              <strong>Horarios de comida:</strong> Comer cada 2-3 horas e incluir 5-6 comidas al día en porciones pequeñas.
+            </ion-label>
+          </ion-item>
+          <ion-item>
+            <ion-icon name="water-outline" slot="start"></ion-icon>
+            <ion-label class="ion-text-wrap">
+              <strong>Hidratación:</strong> Beber al menos 2 litros de agua diarios. Evitar refrescos azucarados.
+            </ion-label>
+          </ion-item>
+          <ion-item>
+            <ion-icon name="warning-outline" slot="start"></ion-icon>
+            <ion-label class="ion-text-wrap">
+              <strong>Evitar:</strong> Alcohol, ultraprocesados y grasas trans.
+            </ion-label>
+          </ion-item>
+        </ion-list>
+      </ion-card-content>
+    </ion-card>
+  
+    <ion-card>
+      <ion-card-header>
+        <ion-card-title>
+          <ion-icon name="medical-outline"></ion-icon> Nutrición en Diferentes Etapas del Tratamiento
+        </ion-card-title>
+      </ion-card-header>
+      <ion-card-content>
+        <ion-list>
+          <ion-item>
+            <ion-icon name="leaf-outline" slot="start"></ion-icon>
+            <ion-label class="ion-text-wrap">
+              <strong>Antes del tratamiento:</strong> Dieta rica en proteínas y nutrientes.
+            </ion-label>
+          </ion-item>
+          <ion-item>
+            <ion-icon name="medkit-outline" slot="start"></ion-icon>
+            <ion-label class="ion-text-wrap">
+              <strong>Durante el tratamiento:</strong> Adaptar la dieta según efectos secundarios.
+              <br>
+              <ion-icon name="chevron-forward-outline"></ion-icon> Si sufre pérdida de apetito: comer porciones pequeñas y frecuentes.
+              <br>
+              <ion-icon name="chevron-forward-outline"></ion-icon> Si hay náuseas y vómitos evitar olores fuertes y comidas muy calientes.
+              <br>
+              <ion-icon name="chevron-forward-outline"></ion-icon> Aumentar hidratación y consumir alimentos suaves para la diarrea.
+              <br>
+              <ion-icon name="chevron-forward-outline"></ion-icon> Más fibra y actividad física para el estreñimiento.
+              <br>
+              <ion-icon name="chevron-forward-outline"></ion-icon> Incluir alimentos ricos en calorías saludables si hay pérdida de peso.
+            </ion-label>
+          </ion-item>
+          <ion-item>
+            <ion-icon name="heart-outline" slot="start"></ion-icon>
+            <ion-label class="ion-text-wrap">
+              <strong>Después del tratamiento:</strong> Priorizar antioxidantes y alimentos frescos.
+            </ion-label>
+          </ion-item>
+        </ion-list>
+      </ion-card-content>
+    </ion-card>
+  
+    <ion-card>
+      <ion-card-header>
+        <ion-card-title>
+          <ion-icon name="help-circle-outline"></ion-icon> Preguntas Frecuentes
+        </ion-card-title>
+      </ion-card-header>
+      <ion-card-content>
+        <ion-list>
+          <ion-item>
+            <ion-icon name="flask-outline" slot="start"></ion-icon>
+            <ion-label class="ion-text-wrap">
+              <strong>¿Los alimentos curan el cáncer?</strong> No, pero una buena dieta mejora la calidad de vida.
+            </ion-label>
+          </ion-item>
+          <ion-item>
+            <ion-icon name="cafe-outline" slot="start"></ion-icon>
+            <ion-label class="ion-text-wrap">
+              <strong>¿Puedo consumir lácteos?</strong> Sí, salvo intolerancia. Yogur natural recomendado.
+            </ion-label>
+          </ion-item>
+          <ion-item>
+            <ion-icon name="nutrition-outline" slot="start"></ion-icon>
+            <ion-label class="ion-text-wrap">
+              <strong>¿Es mejor una dieta vegana?</strong> No hay evidencia concluyente, pero más vegetales es positivo.
+            </ion-label>
+          </ion-item>
+        </ion-list>
+      </ion-card-content>
+    </ion-card>
+  </ion-content>
+  

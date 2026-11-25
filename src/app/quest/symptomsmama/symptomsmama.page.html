@@ -1,0 +1,79 @@
+<ion-header [translucent]="true">
+  <ion-toolbar class="ppal-toolbar">
+    <ion-buttons slot="start" class="close-buttons" (click)="leaveQuest()">
+      <ion-icon class="back-icon" name="arrow-back"></ion-icon>
+    </ion-buttons>
+    <ion-title class="title-text">SÍNTOMAS</ion-title>
+  </ion-toolbar>
+</ion-header>
+
+<ion-content class="custom-background">
+  <div *ngIf="symptomsmama_questions && symptomsmama_questions.length > 0">
+    <ion-card class="question-container" *ngFor="let question of symptomsmama_questions">
+      <ion-card-header>
+        <h4>Pregunta {{ question.id }}:</h4>
+      </ion-card-header>
+      <ion-card-content>
+        <p>{{ question.question }}</p>
+        <ion-item>
+          <ng-container [ngSwitch]="question.input_type">
+            <ion-input *ngSwitchCase="'text'" 
+              type="text" 
+              placeholder="{{ question.label }}"
+              [(ngModel)]="symptomsmama_form[question.redcap_value]" 
+              name="{{ question.redcap_value }}">
+            </ion-input>
+            <ion-select *ngSwitchDefault 
+              mode="ios" 
+              placeholder="{{ question.label }}" 
+              interface="popover"
+              [(ngModel)]="symptomsmama_form[question.redcap_value]" 
+              name="{{ question.redcap_value }}">
+              <ion-select-option *ngFor="let answer of question.answers" [value]="answer.redcap_value">
+                {{ answer.option }}
+              </ion-select-option>
+            </ion-select>
+          </ng-container>
+        </ion-item>
+
+        <ng-container *ngIf="question.answers && symptomsmama_form[question.redcap_value] == 1">
+          <div *ngFor="let property of question.answers[1].properties">
+            <p>{{ property.question }}</p>
+            <ion-item>
+              <ng-container [ngSwitch]="property.input_type">
+                <ion-input *ngSwitchCase="'text'" 
+                  type="text" 
+                  placeholder="{{ property.label }}"
+                  [(ngModel)]="symptomsmama_form[property.redcap_value]" 
+                  name="{{ property.redcap_value }}">
+                </ion-input>
+                <ion-select *ngSwitchDefault 
+                  mode="ios" 
+                  placeholder="{{ property.label }}" 
+                  interface="popover"
+                  [(ngModel)]="symptomsmama_form[property.redcap_value]" 
+                  name="{{ property.redcap_value }}">
+                  <ion-select-option *ngFor="let answer of property.answers" [value]="answer.redcap_value">
+                    {{ answer.option }}
+                  </ion-select-option>
+                </ion-select>
+              </ng-container>
+            </ion-item>
+          </div>
+        </ng-container>
+      </ion-card-content>
+    </ion-card>
+
+    <ion-list>
+      <ion-row>
+        <ion-col>
+          <ion-button mode="ios" class="send-button" expand="block" size="large"
+            (click)="postSymptomsmamaForm()">ENVIAR CUESTIONARIO</ion-button>
+        </ion-col>
+      </ion-row>
+    </ion-list>
+  </div>
+</ion-content>
+
+
+

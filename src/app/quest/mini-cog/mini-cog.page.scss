@@ -1,0 +1,56 @@
+ion-text {
+    font-family: 'Poppins', sans-serif;
+}
+
+.input {
+    border: 1px solid #ccc; 
+    padding: 8px; 
+    border-radius: 4px;
+    --padding-start: 12px;
+}
+
+.pal {
+    margin-bottom: 4px;
+    font-size: 20px;
+}
+
+h3 {
+    font-weight: bold;
+}
+
+h4 {
+    font-weight: bold;
+    margin-top: 20px;
+    margin-right: 3%;
+    margin-left: 3%;
+}
+
+p {
+    margin-top: 10px;
+    margin-right: 3%;
+    margin-left: 3%;
+    font-size: 120%;
+}
+
+ion-col{
+    margin-top: 10px;
+    margin-right: 3%;
+    margin-left: 3%;
+    width: 20px;
+}
+
+
+ion-select {
+    margin-top: 10px;
+    margin-right: 4%;
+    margin-left: 4%;
+
+    background-color: #ebebeb44;
+}
+
+ion-item {
+    margin-top: 10px;
+    margin-right: 5%;
+    margin-left: 5%;
+    font-size: 30px;
+}
