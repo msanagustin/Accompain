@@ -11,11 +11,10 @@ import { QuestService } from '../services/quest/quest.service';
 })
 export class TabsPage implements OnInit {
 
-  unread: number;
   // CAMBIO 22: número de cuestionarios por hacer de ESTE paciente
   pendientes$: Observable<number> = this.questSrvc.tarjetas$.pipe(map(t => t.filter(x => x.abierto && x.cuenta).length));
 
-  constructor(private messageSrvc: MessagesService, private questSrvc: QuestService) {}
+  constructor(public messageSrvc: MessagesService, private questSrvc: QuestService) {}
 
   // CAMBIO 1: aviso de mensajes sin leer al entrar en la app
   ngOnInit() {
@@ -24,8 +23,6 @@ export class TabsPage implements OnInit {
 
   async messageBadge() {
     await this.messageSrvc.getStorage();   // carga el record_id del paciente
-    this.messageSrvc.getMessageList(this.messageSrvc.id).subscribe(data => {
-      this.unread = data.filter(m => m.mensaje_leido === '0').length;
-    }, () => console.error('No se pudieron cargar los mensajes sin leer'));
+    this.messageSrvc.getMessageList(this.messageSrvc.id).subscribe(() => {}, () => console.error('No se pudieron cargar los mensajes sin leer'));
   }
 }

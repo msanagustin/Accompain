@@ -4,55 +4,38 @@
   </ion-toolbar>
 </ion-header>
 
-<ion-content [fullscreen]="true">
-
-  <ion-refresher slot="fixed" (ionRefresh)="[getMessageList($event)]">
+<ion-content class="fondo">
+  <ion-refresher slot="fixed" (ionRefresh)="getMessageList($event)">
     <ion-refresher-content></ion-refresher-content>
   </ion-refresher>
 
-  <ion-segment mode="ios" scrollable="true" [(ngModel)]="segmentModel" size=12>
-    <ion-segment-button value="unread_messages">
-      <ion-label style="font-weight: bold; font-size: 110%;">Mensajes no leídos</ion-label>
-    </ion-segment-button>
-    <ion-segment-button value="read_messages">
-      <ion-label style="font-weight: bold; font-size: 110%;">Mensajes leídos</ion-label>
-    </ion-segment-button>
-  </ion-segment>
+  <div class="pagina">
+    <div class="vacio" *ngIf="!cargado && !error"><ion-spinner name="crescent"></ion-spinner><p>Cargando…</p></div>
 
-  <ion-list *ngIf="segmentModel == 'unread_messages' && unread_messages && unread_messages.length > 0">
-    <ion-item *ngFor="let message of unread_messages" [routerLink]="[message.id_mensaje]">
-      <ion-grid>
-        <ion-row>
-          <ion-col class="text_size">{{message.fecha_mensaje}}</ion-col>
-        </ion-row>
-        <ion-row>
-          <ion-col class="text_size">
-            <ion-label><b>{{message.remitente}}</b></ion-label>
-            <ion-text>{{message.asunto}}</ion-text>
-          </ion-col>
-        </ion-row>
-      </ion-grid>
-    </ion-item>
-  </ion-list>
+    <div class="vacio" *ngIf="error && !cargado">
+      <ion-icon name="cloud-offline-outline" aria-hidden="true"></ion-icon>
+      <p>No se han podido cargar los mensajes. Compruebe su conexión a internet.</p>
+      <ion-button mode="ios" size="large" (click)="getMessageList(null)">Volver a intentarlo</ion-button>
+    </div>
 
-  <ion-list *ngIf="segmentModel == 'read_messages' && read_messages && read_messages.length > 0">
-    <ion-item *ngFor="let message of read_messages" [routerLink]="[message.id_mensaje]">
-      <ion-grid>
-        <ion-row>
-          <ion-col class="text_size">{{message.fecha_mensaje}}</ion-col>
-        </ion-row>
-        <ion-row>
-          <ion-col class="text_size">
-            <ion-label><b>{{message.remitente}}</b></ion-label>
-            <ion-text>{{message.asunto}}</ion-text>
-          </ion-col>
-        </ion-row>
-      </ion-grid>
-    </ion-item>
-  </ion-list>   
+    <ng-container *ngIf="cargado">
+      <div class="selector" role="tablist">
+        <button type="button" role="tab" [class.elegido]="segmentModel === 'unread_messages'" [attr.aria-selected]="segmentModel === 'unread_messages'" (click)="segmentModel = 'unread_messages'">
+          Nuevos<span class="cuenta" *ngIf="unread_messages.length > 0">{{ unread_messages.length }}</span></button>
+        <button type="button" role="tab" [class.elegido]="segmentModel === 'read_messages'" [attr.aria-selected]="segmentModel === 'read_messages'" (click)="segmentModel = 'read_messages'">Leídos</button>
+      </div>
 
-  <!-- CAMBIO 21 -->
-  <p class="sin-mensajes" *ngIf="cargado && segmentModel == 'unread_messages' && unread_messages.length == 0">No tiene mensajes nuevos.</p>
-  <p class="sin-mensajes" *ngIf="cargado && segmentModel == 'read_messages' && read_messages.length == 0">Aún no hay mensajes leídos.</p>
+      <button type="button" class="mensaje" *ngFor="let m of lista" [class.nuevo]="m.mensaje_leido === '0'" [routerLink]="[m.id_mensaje]">
+        <span class="cabecera"><span class="remitente">{{ m.remitente || 'Su equipo médico' }}</span><span class="fecha">{{ fecha(m.fecha_mensaje) }}</span></span>
+        <span class="asunto">{{ m.asunto || 'Sin asunto' }}</span>
+        <span class="resumen">{{ m.cuerpo_mensaje }}</span>
+        <span class="pie-mensaje"><span class="pide" *ngIf="pideRespuesta(m)">Espera su respuesta</span><span class="abrir">Leer <ion-icon name="chevron-forward" aria-hidden="true"></ion-icon></span></span>
+      </button>
 
+      <div class="vacio" *ngIf="lista.length === 0">
+        <ion-icon name="mail-open-outline" aria-hidden="true"></ion-icon>
+        <p>{{ segmentModel === 'unread_messages' ? 'No tiene mensajes nuevos.' : 'Aún no hay mensajes leídos.' }}</p>
+      </div>
+    </ng-container>
+  </div>
 </ion-content>

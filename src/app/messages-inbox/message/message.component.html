@@ -1,68 +1,39 @@
 <ion-header>
-  <ion-toolbar class="ppal-toolbar" color="success">
+  <ion-toolbar class="ppal-toolbar">
     <ion-buttons slot="start">
-      <ion-back-button text="" aria-label="Volver" icon="arrow-back" defaultHref="../messages-inbox" class="back-button"></ion-back-button>
+      <ion-back-button text="" aria-label="Volver a mensajes" icon="arrow-back" color="light" defaultHref="/tabs/messages-inbox"></ion-back-button>
     </ion-buttons>
     <ion-title>Mensaje</ion-title>
   </ion-toolbar>
 </ion-header>
 
+<ion-content class="fondo">
+  <div class="pagina">
+    <div class="vacio" *ngIf="!cargado && !error"><ion-spinner name="crescent"></ion-spinner></div>
+    <div class="vacio" *ngIf="error || (cargado && !message)">
+      <p>No se ha podido abrir el mensaje. Compruebe su conexión a internet.</p>
+      <ion-button mode="ios" size="large" (click)="getMessage()">Volver a intentarlo</ion-button>
+    </div>
 
-<ion-content>
-  <ion-list>
-    <ion-row>
-      <ion-col>
-        <div class="ion-text-wrap">
-          <h3><b>Asunto: </b>{{message.asunto}}</h3>
-          <p>{{message.fecha_mensaje}}</p>
-        </div>
-      </ion-col>
-    </ion-row>
-  </ion-list>
-  
-  <ion-item>
-    <ion-list>
-      <ion-row>
-        <ion-col id="cuerpo" class="ion-text-wrap">
-          {{message.cuerpo_mensaje}}
-        </ion-col>
-      </ion-row>
-    </ion-list> 
-  </ion-item>
+    <ng-container *ngIf="message && !error">
+      <article class="panel">
+        <p class="de"><b>{{ message.remitente || 'Su equipo médico' }}</b><br>{{ fecha(message.fecha_mensaje) }}</p>
+        <h1>{{ message.asunto || 'Sin asunto' }}</h1>
+        <p class="cuerpo">{{ message.cuerpo_mensaje }}</p>
+      </article>
 
-  <div>
-    <ion-list *ngIf="message.respuesta_mensaje === '1'; else noAnswer">
-      <ion-row>
-        <ion-col>
-          <div class="ion-text-wrap">
-            <ion-text style="font-weight: bold;">Respuesta:</ion-text>
-          </div>
-        </ion-col>
-      </ion-row>
-      <ion-row >
-        <ion-col>
-          <ion-button mode="ios" id="denegar" color="danger" expand="block" strong="true" (click)="changeConfirmationStatus('1')">NO</ion-button>
-        </ion-col>
-        <ion-col>
-          <ion-button mode="ios" id="aceptar" color="success" expand="block" strong="true" (click)="changeConfirmationStatus('2')">SÍ</ion-button>
-        </ion-col>
-      </ion-row>
-    </ion-list>
+      <!-- Códigos de REDCap (confirmacion_mensaje): 1 = No puedo, 2 = Entendido -->
+      <section class="panel" *ngIf="message.respuesta_mensaje === '1'">
+        <h2>{{ message.confirmacion_mensaje === '1' || message.confirmacion_mensaje === '2' ? 'Su respuesta' : '¿Qué le responde?' }}</h2>
+        <button type="button" class="respuesta" [class.elegida]="message.confirmacion_mensaje === '2'" [attr.aria-pressed]="message.confirmacion_mensaje === '2'" [disabled]="guardando" (click)="changeConfirmationStatus('2')">
+          <ion-icon [name]="message.confirmacion_mensaje === '2' ? 'checkmark-circle' : 'ellipse-outline'" aria-hidden="true"></ion-icon><span>Sí, entendido</span></button>
+        <button type="button" class="respuesta" [class.elegida]="message.confirmacion_mensaje === '1'" [attr.aria-pressed]="message.confirmacion_mensaje === '1'" [disabled]="guardando" (click)="changeConfirmationStatus('1')">
+          <ion-icon [name]="message.confirmacion_mensaje === '1' ? 'checkmark-circle' : 'ellipse-outline'" aria-hidden="true"></ion-icon><span>No puedo</span></button>
+      </section>
 
-    <ng-template #noAnswer>
-      <ion-list>  
-        <ion-row><ion-col></ion-col></ion-row>
-      </ion-list>
-    </ng-template>
+      <ion-button mode="ios" expand="block" size="large" class="leido" [disabled]="guardando" [fill]="message.mensaje_leido === '1' ? 'outline' : 'solid'" (click)="changeReadStatus()">
+        {{ message.mensaje_leido === '1' ? 'Marcar como no leído' : 'Ya lo he leído' }}
+      </ion-button>
+    </ng-container>
   </div>
-
-  <ion-list *ngIf="message.mensaje_leido === '1'; else mensajeLeido">
-    <ion-button mode="ios"  class="read-buttom" color="danger" expand="full" expand="block" size="large" (click)="changeReadStatus('1')"> 
-      <ion-icon slot="start" name="mail-outline"></ion-icon>Marcar como No leido</ion-button>
-  </ion-list>
-
-  <ng-template #mensajeLeido>
-    <ion-button mode="ios" class="read-buttom" color="tertiary" expand="block" size="large" (click)="changeReadStatus('0')"> 
-      <ion-icon slot="start" name="mail-open-outline"></ion-icon>Marcar como Leido</ion-button>
-  </ng-template>
 </ion-content>

@@ -1,5 +1,6 @@
 import { Injectable } from '@angular/core';
 import { Observable } from 'rxjs';
+import { tap } from 'rxjs/operators';
 
 import { DataService } from '../data/data.service';
 import { StorageService } from '../storage/storage.service';
@@ -13,6 +14,7 @@ export class MessagesService {
 
   id: number;
 
+  sinLeer = 0;   // para el número de la pestaña
   num_read: number;
   num_unread: number;
 
@@ -35,7 +37,8 @@ export class MessagesService {
     const forms = 'mensajes';
     const fields: string[] = null;
 
-    return this.dataSrvc.export(record, forms, fields)
+    return this.dataSrvc.export(record, forms, fields).pipe(
+      tap((data: Message[]) => { this.sinLeer = (data || []).filter(m => m.mensaje_leido === '0').length; }))
   }
 
   //Método que obtiene solo un mensaje

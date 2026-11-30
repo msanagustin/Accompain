@@ -1,4 +1,5 @@
 <ion-content class="login">
+ <div class="pantalla">
   <div class="logos cabecera-logos">
     <img src="assets/img/logo-huryc.jpg" alt="Hospital Universitario Ramón y Cajal">
     <img src="assets/img/logo_irycis.png" alt="IRYCIS">
@@ -21,9 +22,7 @@
     </section>
 
     <section class="panel" *ngIf="!biometriaLista || verFormulario">
-      <form (ngSubmit)="login()" id="boxLogin" autocomplete="on">
-        <h1>Entrar</h1>
-
+      <form (ngSubmit)="login()" id="boxLogin" aria-label="Entrar en Accompain" autocomplete="on">
         <label for="campo-usuario">Usuario</label>
         <div class="campo" [class.mal]="mensajeLogin && !sinConexion">
           <ion-icon name="person-outline" aria-hidden="true"></ion-icon>
@@ -73,9 +72,10 @@
 
     <!-- CAMBIO 12.3: correo de soporte, siempre visible -->
     <section class="soporte">
-      <p>¿Problemas para acceder? Escríbanos y le ayudamos.</p>
+      <p><span class="linea">¿Problemas para acceder?</span><span class="linea">Escríbanos y le ayudamos.</span></p>
       <button type="button" class="boton-soporte" (click)="soporte.escribir()"><ion-icon name="mail-outline" aria-hidden="true"></ion-icon>Escribir a soporte</button>
       <p class="correo">inc_accompain.hrc&#64;salud.madrid.org</p>
     </section>
   </div>
+ </div>
 </ion-content>

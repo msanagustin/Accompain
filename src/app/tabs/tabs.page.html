@@ -20,8 +20,7 @@
 
     <ion-tab-button tab="messages-inbox" (click)="messageBadge()">
       <ion-icon name="chatbubbles-outline"></ion-icon>
-      <!-- <ion-badge *ngIf="unread != 0" color="warning">{{unread}}</ion-badge> -->
-      <ion-badge *ngIf="unread && unread > 0" color="warning">{{unread}}</ion-badge>
+      <ion-badge *ngIf="messageSrvc.sinLeer > 0" color="danger">{{ messageSrvc.sinLeer }}</ion-badge>
 
       <ion-label>Mensajes</ion-label>
     </ion-tab-button>
