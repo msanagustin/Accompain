@@ -1,5 +1,7 @@
-import { MessagesService } from './../services/messages/messages.service';
 import { Component, OnInit } from '@angular/core';
+import { Observable } from 'rxjs';
+import { map } from 'rxjs/operators';
+import { MessagesService } from './../services/messages/messages.service';
 import { QuestService } from '../services/quest/quest.service';
 
 @Component({
@@ -10,37 +12,20 @@ import { QuestService } from '../services/quest/quest.service';
 export class TabsPage implements OnInit {
 
   unread: number;
-  quest: boolean;
+  // CAMBIO 22: número de cuestionarios por hacer de ESTE paciente
+  pendientes$: Observable<number> = this.questSrvc.tarjetas$.pipe(map(t => t.filter(x => x.abierto && x.cuenta).length));
 
-  constructor(
-    private messageSrvc: MessagesService,
-    private questSrvc: QuestService)
-   {}
+  constructor(private messageSrvc: MessagesService, private questSrvc: QuestService) {}
 
-  // ===== CAMBIO 1 (inicio): aviso de mensajes sin leer al entrar en la app =====
+  // CAMBIO 1: aviso de mensajes sin leer al entrar en la app
   ngOnInit() {
     this.messageBadge();
   }
 
   async messageBadge() {
-    // ANTES (comentado, no existía getUnreadMessages en el servicio):
-    // this.unread = this.messageSrvc.getUnreadMessages().length;
-
     await this.messageSrvc.getStorage();   // carga el record_id del paciente
     this.messageSrvc.getMessageList(this.messageSrvc.id).subscribe(data => {
       this.unread = data.filter(m => m.mensaje_leido === '0').length;
-    }, err => console.error('No se pudieron cargar los mensajes sin leer:', err));
+    }, () => console.error('No se pudieron cargar los mensajes sin leer'));
   }
-  // ===== CAMBIO 1 (fin) =====
-  
-  questBadge(){
-    if(this.questSrvc.loadQuestBadge()){
-      this.quest = true;
-    } else {
-      this.quest = false;
-    }
-  }
-
-
 }
-

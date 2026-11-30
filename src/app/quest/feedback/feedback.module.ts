@@ -8,8 +8,11 @@ import { FeedbackPageRoutingModule } from './feedback-routing.module';
 
 import { FeedbackPage } from './feedback.page';
 
+import { ComponentesModule } from 'src/app/components/componentes.module';   // CAMBIO 22
+
 @NgModule({
   imports: [
+    ComponentesModule,
     CommonModule,
     FormsModule,
     IonicModule,

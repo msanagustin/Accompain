@@ -1,97 +1,81 @@
-<ion-header class="auth-header cabecera-logos">   <!-- CAMBIO 14.2: clase cabecera-logos -->
-  <br>
-  <ion-grid>
-    <ion-row>
-      <ion-col size="5">
-        <img class="logo-hospital" src="assets/img/logo-huryc.jpg" style="width:140px;height:40px;">
-      </ion-col>
-      <ion-col size="5">
-        <img class="logo-irycis" src="assets/img/logo_irycis.png" style="width:180px;height:60px;">
-      </ion-col>
-      <ion-col size="2">
-        <img class="logo-upm" src="assets/img/logo.jpg" style="width:55px;height:60px;">
-      </ion-col>
-    </ion-row>
-  </ion-grid>
-</ion-header>
+<ion-content class="login">
+  <div class="logos cabecera-logos">
+    <img src="assets/img/logo-huryc.jpg" alt="Hospital Universitario Ramón y Cajal">
+    <img src="assets/img/logo_irycis.png" alt="IRYCIS">
+    <img class="upm" src="assets/img/logo.jpg" alt="Universidad Politécnica de Madrid">
+  </div>
 
-<ion-content>
-  <br>
+  <img class="logo-app" src="assets/img/accompain.jpg" alt="Accompain">
 
-  <img class="logo-app" src="assets/img/accompain.jpg">
+  <div class="contenido">
+    <p class="nota" role="status" *ngIf="caducada"><ion-icon name="time-outline" aria-hidden="true"></ion-icon>Por seguridad hemos cerrado su sesión. Entre de nuevo. Lo que tenía a medias sigue guardado.</p>
 
-  <!-- Formulario con ngSubmit para detectar tecla Enter/Ir -->
-  <form (ngSubmit)="login()">
-    <div id="boxLogin">
-      <h3>Inicio de sesión</h3>
+    <!-- CAMBIO 22: si el acceso rápido está activado, es lo primero y lo más grande -->
+    <section class="panel rapido" *ngIf="biometriaLista">
+      <button type="button" class="boton-rapido" [disabled]="entrando" (click)="loginBiometrico()">
+        <ion-icon name="finger-print" aria-hidden="true"></ion-icon>
+        <span>Entrar<small>con su huella, su cara o el código del móvil</small></span>
+      </button>
+      <p class="login-error" role="alert" *ngIf="mensajeRapido">{{ mensajeRapido }}</p>
+      <button type="button" class="enlace" *ngIf="!verFormulario" (click)="verFormulario = true">Entrar con usuario y contraseña</button>
+    </section>
 
-      <ion-item lines="full">
-        <ion-label position="stacked">Usuario</ion-label>
-        <ion-input [(ngModel)]="login_params.user" name="user" type="text" required></ion-input>
-      </ion-item>
+    <section class="panel" *ngIf="!biometriaLista || verFormulario">
+      <form (ngSubmit)="login()" id="boxLogin" autocomplete="on">
+        <h1>Entrar</h1>
 
-      <ion-item lines="full">
-        <ion-label position="stacked">Contraseña</ion-label>
-        <ion-input
-          [(ngModel)]="login_params.password"
-          name="password"
-          type="password"
-          required
-          (keyup.enter)="login()">
-        </ion-input>
-      </ion-item>
-      
+        <label for="campo-usuario">Usuario</label>
+        <div class="campo" [class.mal]="mensajeLogin && !sinConexion">
+          <ion-icon name="person-outline" aria-hidden="true"></ion-icon>
+          <input id="campo-usuario" [(ngModel)]="login_params.user" name="user" type="text" autocomplete="username"
+            autocapitalize="none" autocorrect="off" spellcheck="false" enterkeyhint="next" (keyup.enter)="$event.preventDefault(); clave.focus()">
+        </div>
 
-      <!-- CAMBIO 13.1 / 15.3: un único mensaje corto, en una línea, distinto según el caso -->
-      <p *ngIf="mensajeLogin" class="login-error">{{ mensajeLogin }}</p>
+        <label for="campo-clave">Contraseña</label>
+        <div class="campo" [class.mal]="mensajeLogin && !sinConexion">
+          <ion-icon name="lock-closed-outline" aria-hidden="true"></ion-icon>
+          <input #clave id="campo-clave" [(ngModel)]="login_params.password" name="password" [type]="verClave ? 'text' : 'password'"
+            autocomplete="current-password" autocapitalize="none" autocorrect="off" spellcheck="false" enterkeyhint="go">
+          <button type="button" class="ojo" [attr.aria-label]="verClave ? 'Ocultar contraseña' : 'Ver contraseña'" [attr.aria-pressed]="verClave" (click)="verClave = !verClave">
+            <ion-icon [name]="verClave ? 'eye-off-outline' : 'eye-outline'" aria-hidden="true"></ion-icon><span>{{ verClave ? 'Ocultar' : 'Ver' }}</span>
+          </button>
+        </div>
 
-      <ion-row>
-        <ion-col>
-          <!-- Botón de tipo submit para funcionar con tecla Enter -->
-          <ion-button mode="ios" type="submit" expand="block" class="boton-login">   <!-- CAMBIO 13.2 -->
-            Acceder
-          </ion-button>
-        </ion-col>
-      </ion-row>
+        <p class="login-error" role="alert" *ngIf="mensajeLogin"><ion-icon name="alert-circle" aria-hidden="true"></ion-icon>{{ mensajeLogin }}</p>
 
-      <!-- CAMBIO 11: entrar con huella o cara (solo si está activada) -->
-      <div class="biometria" *ngIf="biometriaLista">
-        <!-- CAMBIO 13.2: mismo tamaño que "Acceder" (misma fila/columna y misma clase) -->
-        <ion-row>
-          <ion-col>
-            <ion-button mode="ios" expand="block" fill="outline" type="button" class="boton-login" (click)="loginBiometrico()">
-              Entrar con huella, cara o código
-            </ion-button>
-          </ion-col>
-        </ion-row>
-        <a class="biometria-quitar" (click)="dejarBiometria()">Dejar de usar acceso rápido</a>
-      </div>
-    </div>
-  </form>
+        <button type="submit" class="boton-entrar" [disabled]="entrando">Entrar</button>
+      </form>
+    </section>
 
-  <!-- CAMBIO 7: ayuda para entrar -->
-  <div id="boxAyuda">
-    <!-- CAMBIO 8: ayuda plegada y botones más discretos -->
-    <!-- CAMBIO 15.1: nuevo texto, sin flecha; al cerrar se cierran también las tarjetas -->
-    <a class="ayuda-enlace" (click)="toggleMenuAyuda()">¿Algo no funciona? Ayuda paso a paso</a>
+    <!-- Ayuda: un solo sitio para todo -->
+    <section class="ayuda">
+      <button type="button" class="ayuda-titulo" [attr.aria-expanded]="menuAyuda" (click)="toggleMenuAyuda()">
+        <ion-icon name="help-circle-outline" aria-hidden="true"></ion-icon>
+        <span>¿Necesita ayuda para entrar?</span>
+        <ion-icon class="flecha" [class.abierta]="menuAyuda" name="chevron-down" aria-hidden="true"></ion-icon>
+      </button>
 
-    <!-- CAMBIO 15.2: tarjetas en una sola columna, todas iguales; el contenido se abre dentro de cada una -->
-    <div class="ayuda-lista" *ngIf="menuAyuda">
-      <div class="ayuda-tarjeta" *ngFor="let t of tarjetasAyuda" [class.activo]="ayudaAbierta === t.clave">
-        <button type="button" class="ayuda-cabecera" (click)="toggleAyuda(t.clave)">{{ t.etiqueta }}</button>
-        <div class="ayuda-texto" *ngIf="ayudaAbierta === t.clave">
-          <h4>{{ ayudas[t.clave].titulo }}</h4>
-          <ol>
+      <div class="ayuda-lista" *ngIf="menuAyuda">
+        <div class="ayuda-tarjeta" *ngFor="let t of tarjetasAyuda" [class.activa]="ayudaAbierta === t.clave">
+          <button type="button" class="ayuda-cabecera" [attr.aria-expanded]="ayudaAbierta === t.clave" (click)="toggleAyuda(t.clave)">
+            <ion-icon [name]="t.icono" aria-hidden="true"></ion-icon><span>{{ t.etiqueta }}</span>
+            <ion-icon class="flecha" [class.abierta]="ayudaAbierta === t.clave" name="chevron-down" aria-hidden="true"></ion-icon>
+          </button>
+          <ol *ngIf="ayudaAbierta === t.clave">
             <li *ngFor="let paso of ayudas[t.clave].pasos">{{ paso }}</li>
           </ol>
-          <a class="ayuda-correo" href="mailto:inc_accompain.hrc@salud.madrid.org">Escribir a soporte</a>
         </div>
+
+        <button type="button" class="quitar" *ngIf="biometriaLista" (click)="dejarBiometria()">
+          <ion-icon name="close-circle-outline" aria-hidden="true"></ion-icon><span>Dejar de usar el acceso rápido</span></button>
       </div>
-    </div>
+    </section>
+
+    <!-- CAMBIO 12.3: correo de soporte, siempre visible -->
+    <section class="soporte">
+      <p>¿Problemas para acceder? Escríbanos y le ayudamos.</p>
+      <button type="button" class="boton-soporte" (click)="soporte.escribir()"><ion-icon name="mail-outline" aria-hidden="true"></ion-icon>Escribir a soporte</button>
+      <p class="correo">inc_accompain.hrc&#64;salud.madrid.org</p>
+    </section>
   </div>
-  <!-- CAMBIO 12.3: correo de soporte, visible siempre -->
-  <p class="soporte-login">
-    ¿Problemas para acceder? Escriba a
-    <a href="mailto:inc_accompain.hrc@salud.madrid.org">inc_accompain.hrc@salud.madrid.org</a>
-  </p>
 </ion-content>

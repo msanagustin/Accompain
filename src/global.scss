@@ -40,7 +40,8 @@
 
 // ion-header
 .ppal-toolbar{
-    --background: #2874A6;
+    --background: #1f6391;
+    --opacity: 1;
     // --background: #114984; //backround-color with ACCOMPAIN logo
     --ion-text-color: #ffffff;
 
@@ -193,3 +194,23 @@ ion-toast.toast-grande::part(message) {
 
 /* CAMBIO 21: texto de los desplegables legible */
 ion-select { --placeholder-color: #444; --placeholder-opacity: 1; }
+
+/* ===== CAMBIO 22 ===== */
+/* Tamaño de letra elegido por el paciente (también dentro de los componentes de Ionic: se hereda) */
+/* Se amplía el contenido de cada pantalla (la cabecera y las pestañas no, para que siempre quepan) */
+html { -webkit-text-size-adjust: 100%; text-size-adjust: 100%; }
+html.letra-grande ion-content > *:not(swiper):not(ion-refresher), html.letra-grande .slide, html.letra-grande ion-alert .alert-wrapper { zoom: 1.15; }
+html.letra-muy-grande ion-content > *:not(swiper):not(ion-refresher), html.letra-muy-grande .slide, html.letra-muy-grande ion-alert .alert-wrapper { zoom: 1.3; }
+
+button { font-family: inherit; }
+button:focus-visible, a:focus-visible, ion-button:focus-visible { outline: 3px solid #ffb300; outline-offset: 2px; }
+.volver { display: flex; align-items: center; justify-content: center; width: 52px; height: 48px; background: transparent; color: #fff; font-size: 30px; }
+
+/* Avisos con letra y botones grandes */
+ion-alert .alert-title.sc-ion-alert-ios { font-size: 21px; }
+ion-alert .alert-message.sc-ion-alert-ios { font-size: 18px; line-height: 1.4; }
+ion-alert .alert-button.sc-ion-alert-ios { font-size: 18px; min-height: 52px; }
+ion-alert .alert-wrapper.sc-ion-alert-ios { max-width: 330px; width: 86%; }
+ion-alert.alerta-vertical .alert-button-group { flex-direction: column; }
+ion-alert.alerta-vertical .alert-button { width: 100%; flex: none; border-right: 0 !important; }
+ion-loading .loading-content { font-size: 18px; }

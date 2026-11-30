@@ -1,173 +1,29 @@
-.logout-icon {
-  font-size: 24px; /* Reducir tamaño del icono de logout */
-}
+.pagina { padding: 16px 16px 36px; max-width: 640px; margin: 0 auto; }
+.icono { display: flex; align-items: center; gap: 6px; min-width: 48px; min-height: 48px; padding: 0 10px; background: transparent; color: #fff; font-size: 16px; font-weight: 600;
+  ion-icon { font-size: 30px; } &.salir ion-icon { font-size: 24px; } }
 
-.home-name {
-  font-size: 24px;
-  padding-left: 10px;
-  padding-right: 10px;
-  padding-top: 6px;
-  padding-bottom: 2px;
-}
+.saludo { display: flex; align-items: center; justify-content: space-between; gap: 12px; margin-bottom: 14px;
+  h1 { font-size: 28px; font-weight: 800; color: #12303a; margin: 0; }
+  .acceso { font-size: 15px; color: #43606f; margin: 4px 0 0; }   /* CAMBIO 12.1 */
+  img { width: 60px; height: 60px; object-fit: contain; flex: none; } }
 
-.home-date {
-  font-size: 14px;
-  padding-left: 10px;
-  padding-right: 10px;
-  padding-bottom: 6px;
-}
+.hoy { display: flex; align-items: center; gap: 16px; width: 100%; min-height: 92px; padding: 16px 18px; margin-bottom: 16px; text-align: left;
+  border-radius: 22px; background: #1f6391; color: #fff; font-size: 21px; font-weight: 800; line-height: 1.3; box-shadow: 0 6px 18px rgba(31, 99, 145, .30);
+  ion-icon { font-size: 40px; flex: none; } span { flex: 1; } small { display: block; font-size: 17px; font-weight: 500; margin-top: 2px; } .flecha { font-size: 28px; }
+  &.nada { background: #e7f4ea; color: #14532d; box-shadow: none; min-height: 72px; font-size: 19px; ion-icon { color: #1e7e34; } } }
 
-#mensaje,
-#mensaje2 {
-  text-align: center;
-  font-size: 12px;
-  font-weight: bold;
-  margin-right: 15px;
-  margin-left: 15px;
-}
+.baldosa { display: flex; align-items: center; gap: 14px; width: 100%; min-height: 84px; padding: 16px; border-radius: 20px; color: #12303a; font-size: 19px; font-weight: 700; text-align: left; line-height: 1.25;
+  ion-icon { font-size: 36px; flex: none; color: #1b4f72; } small { display: block; font-size: 16px; font-weight: 500; margin-top: 2px; color: #33505f; } }
+.diario { background: #cfe6f6; margin-bottom: 14px; }
+.info { background: #d1f2eb; } .dieta { background: #efe6f7; }
+.pareja { display: flex; gap: 14px; margin-bottom: 26px;
+  .baldosa { flex: 1; flex-direction: column; justify-content: center; text-align: center; gap: 8px; min-height: 108px; padding: 12px 8px; font-size: 18px; } }
 
-ion-card {
-  border-radius: 8px;
-  width: 100%;
-  margin: 0 !important;
-
-  ion-card-header {
-    height: 0px;
-  }
-
-  ion-card-content {
-    text-align: center;
-    justify-content: center;
-    padding: 18px;
-  }
-
-  ion-icon {
-    font-size: 22px;
-    color: #1b4f72;
-  }
-
-  ion-card-title,
-  ion-card-subtitle {
-    font-size: 14px;
-    font-weight: bold;
-    color: #1b4f72;
-  }
-}
-
-.profile-card {
-  --background: #d4efdf;
-}
-.information-card {
-  --background: #d1f2eb;
-}
-.diary-card {
-  --background: #aed6f1;
-}
-.feedback-card {
-  --background: #fef5e7;
-}
-.ejerdieta-card {
-  --background: #f1e9f7;
-}
-
-ion-segment {
-  margin-left: 15px;
-  margin-right: 15px;
-  border-radius: 4px;
-}
-
-ion-segment-button {
-  font-size: 14px;
-  font-weight: normal; /* Todas empiezan sin negrita */
-  color: #2874a6;
-  --indicator-color: #2874a6;
-  --indicator-height: 2px;
-  --background: #f9f9f9;
-  --background-checked: #d6eaf8; /* Color más visible al seleccionar */
-}
-
-ion-segment-button.segment-button-checked {
-  font-weight: bold; /* Solo la activa va en negrita */
-  color: #1b4f72;
-}
-
-// .profile-button {
-//   width: 42px;
-//   height: 42px;
-//   margin-left: 12px;
-//   border-radius: 50%;
-//   --padding-start: 0;
-//   --padding-end: 0;
-//   display: flex;
-//   align-items: center;
-//   justify-content: center;
-// }
-.profile-button {
-  width: 42px;
-  height: 42px;
-  margin-left: 12px;
-  border-radius: 50%;
-  --background: #2874A6;
-  --color: white;
-  --padding-start: 0;
-  --padding-end: 0;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-}
-
-.profile-button::part(native) {
-  color: white;
-}
-
-.profile-button ion-icon {
-  color: white !important;
-  font-size: 22px;
-}
-
-
-
-
-.profile-button ion-icon {
-  font-size: 24px;
-  color: #1b4f72;
-}
-.logo-floating {
-  position: absolute;
-  top: 120px; /* ajusta según la altura real del toolbar + item */
-  right: 16px;
-  width: 65px;
-  height: 65px;
-  z-index: 10;
-}
-
-.logo-floating img {
-  width: 100%;
-  height: 100%;
-  border-radius: 8px;
-  object-fit: cover;
-}
-
-.scrollable-table {
-  max-height: 40vh; /* o ajusta según necesites */
-  overflow-y: auto;
-  margin: 0 15px;
-}
-
-/* CAMBIO 12.1: último acceso */
-.home-ultimo-acceso {
-  font-size: 12px;
-  padding-left: 10px;
-  color: var(--ion-color-medium);
-}
-
-/* CAMBIO 21: pantallas estrechas */
-.home-date { white-space: nowrap; }
-@media (max-width: 375px) {
-  .home-date { font-size: 12px; }
-  .home-name { font-size: 20px; }
-  ion-thumbnail { display: none; }   /* deja sitio al botón de perfil */
-  .profile-button { margin-left: 2px; min-width: 42px; }
-  .scrollable-table { margin: 0 4px; }
-  .results-table ion-col { font-size: 12px; padding: 4px 1px; }
-}
+h2 { font-size: 20px; font-weight: 800; color: #12303a; margin: 0 0 12px; }
+.selector { display: flex; gap: 8px; margin-bottom: 12px;
+  button { flex: 1; min-height: 50px; border: 2px solid #b9cfdf; border-radius: 14px; background: #fff; color: #12303a; font-size: 18px; font-weight: 600; }
+  button.elegido { background: #1f6391; border-color: #1f6391; color: #fff; } }
+.registros { list-style: none; margin: 0; padding: 0;
+  li { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 14px 16px; margin-bottom: 8px; border-radius: 14px; background: #f3f7fa; color: #12303a; font-size: 17px; line-height: 1.4; }
+  b { white-space: nowrap; } span b { white-space: normal; }
+  .sin { justify-content: center; color: #43606f; text-align: center; } }

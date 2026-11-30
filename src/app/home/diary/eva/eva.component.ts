@@ -118,14 +118,16 @@ export class EvaComponent implements OnInit {
     toast.present();
   }
 
+  // CAMBIO 22: con dolor de 8 o más no se promete que el médico llamará (la app no puede asegurarlo).
+  // Pendiente de Elena: texto definitivo y teléfono del equipo.
   async presentDoctorToast() {
-    const toast = await this.toastCntrl.create({
-      message: 'Sus respuestas se han registrado correctamente. Su médico se pondrá en contacto con usted.',
-      duration: 4000,
-      mode: 'ios',
-      color: "warning"
+    const alert = await this.alertCntrl.create({
+      mode: 'ios', backdropDismiss: false,
+      header: 'Su dolor es alto',
+      message: 'Lo hemos anotado. Contacte con su equipo médico. Si es una urgencia o no puede esperar, llame al 112.',
+      buttons: ['Entendido']
     });
-    toast.present();
+    await alert.present();
   }
 
   async presentAlertConfirm() {

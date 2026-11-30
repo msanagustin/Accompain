@@ -1,8 +1,8 @@
 <!-- CAMBIO 20: cuestionario específico EORTC. Los textos vienen literales de shared/eortc/modulos-eortc.ts -->
 <ion-header>
   <ion-toolbar class="ppal-toolbar">
-    <ion-buttons slot="start" class="close-buttons" (click)="leaveQuest()">
-      <ion-icon class="back-icon" name="arrow-back"></ion-icon>
+    <ion-buttons slot="start" class="close-buttons" role="button" tabindex="0" aria-label="Volver" (click)="leaveQuest()">
+      <ion-icon class="back-icon" name="close"></ion-icon>
     </ion-buttons>
     <ion-title class="title-text">{{ modulo ? modulo.nombre : 'CUESTIONARIO' }}</ion-title>
   </ion-toolbar>
@@ -49,10 +49,11 @@
     <ng-container *ngIf="bloqueActual as b">
       <h4 class="encabezado" *ngIf="b.encabezado">{{ b.encabezado }}</h4>
 
-      <ion-card class="question-container" *ngFor="let i of b.items; trackBy: trackItem">
+      <ion-card class="question-container" [class.falta]="falta(b, i)" *ngFor="let i of b.items; trackBy: trackItem">
         <ion-card-content>
           <p class="pregunta"><b *ngIf="i.n">{{ i.n }}.</b> {{ i.texto }}</p>
           <p class="ayuda" *ngIf="i.ayuda">{{ i.ayuda }}</p>
+          <p class="avisofalta" role="alert" *ngIf="falta(b, i)">Falta contestar esta pregunta</p>
           <ion-radio-group [value]="resp[campo(b, i)]" [allowEmptySelection]="opcional(b, i)"
                            (ionChange)="marcar(b, i, $event.detail.value)">
             <ion-item lines="none" class="opcion" *ngFor="let o of opciones(i); trackBy: trackOpcion">
@@ -71,7 +72,7 @@
       </ion-col>
       <ion-col>
         <ion-button mode="ios" class="send-button" expand="block"
-                    [disabled]="enviando || (bloqueActual && !bloqueCompleto(bloqueActual))"
+                    [disabled]="enviando"
                     (click)="siguiente()">
           <ng-container *ngIf="actual.tipo === 'intro'">Comenzar</ng-container>
           <ng-container *ngIf="bloqueActual">

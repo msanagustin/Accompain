@@ -7,8 +7,16 @@ import { DataService } from '../data/data.service';
 import { PatientService } from '../patient/patient.service';
 import { GrupoCancerService } from '../grupo-cancer/grupo-cancer.service';   // CAMBIO 21
 import { CuestionarioId } from 'src/app/const/grupos-cancer';
+import { BehaviorSubject } from 'rxjs';
+import { estaAbierto, indiceRelevante } from 'src/app/shared/calendario';   // CAMBIO 22
+import { MODULOS_EORTC } from 'src/app/shared/eortc/modulos-eortc';
 import { StorageService } from '../storage/storage.service';
 import { Patient } from 'src/app/redcap_interfaces/patient'; //yo
+
+export interface TarjetaCuestionario {
+  numero: number; titulo: string; nombre: string; sigla: string; minutos: number; ruta: string;
+  abierto: boolean; cuenta: boolean; proxima: string; texto: string;
+}
 
 @Injectable({
   providedIn: 'root'
@@ -60,7 +68,6 @@ export class QuestService {
     private grupoSrvc: GrupoCancerService) {   // CAMBIO 21 
       this.getStorage().then(data => {})
       this.todayDate = moment().format('DD-MM-YYYY');
-        console.log('>> QuestService')
     }
 
 //intentamos sacar datos del paciente
@@ -77,13 +84,11 @@ async getPatientData(): Promise<any> {
     }
     this.patientSrvc.getPatient(this.id).subscribe(
       (patientData) => {
-        console.log("Datos recibidos de getPatient:", patientData); // Verifica la estructura de los datos
 
         // Comprueba si `patientData` es un array y accede al campo según su estructura
         // if (Array.isArray(patientData) && patientData.length > 0 && patientData[0].tipo_primario !== undefined) {
         //   // Si `patientData` es un array y contiene `tipo_primario`
         //   this.primario = patientData[0].tipo_primario;
-        //   console.log("Valor de this.primario:", this.primario); // Verificación
         //   resolve(patientData); // Retorna los datos del paciente
         // } else {
         //   console.error("Estructura de patientData inesperada o vacía:", patientData);
@@ -107,7 +112,6 @@ async getPatientData(): Promise<any> {
       //     const tipoPrimario = patientData[0]?.tipo_primario;
       //     if (tipoPrimario !== undefined) {
       //       this.primario = tipoPrimario;
-      //       console.log("Valor de this.primario:", this.primario);
       //       resolve(patientData);
       //     } else {
       //       console.error("El campo 'tipo_primario' no está definido en los datos del paciente.");
@@ -121,7 +125,6 @@ async getPatientData(): Promise<any> {
       // },
 
       //   this.primario = patientData.tipo_primario; // Asigna tipo_primario a this.primario
-      //   console.log("Valor de this.primario:", this.primario); // Verificación
       //   resolve(patientData); // Retorna los datos del paciente
       // },
       // (error) => {
@@ -161,7 +164,6 @@ async getPatientData(): Promise<any> {
 
   getEnableInfo() {
     const datos = [this.isenabledBPI,this.isenabledQLQ,this.isenabledSymp,this.isenabledMC, this.isenabledQLQbr,this.isenabledSympmama, this.isenabledEstetica, this.isenabledFeedback, this.isenabledModulo];   // CAMBIO 20: índice 8
-    console.log("datos", datos);
     return datos;
   }
 
@@ -260,23 +262,9 @@ async getPatientData(): Promise<any> {
     this.escribirControl(mensaje);
   }
 
-  // CAMBIO 21: hay aviso "!" solo si ESTE paciente tiene algún cuestionario abierto.
-  // El Mini-Cog no cuenta: todavía no se guarda, así que nunca se cerraría.
-  loadQuestBadge(){
-    const tiene = (id: CuestionarioId) => this.grupoSrvc.tieneCuestionario(this.tipo_primario, id);
-    return this.isenabledBPI
-      || (this.isenabledQLQ && tiene('qlq'))
-      || (this.isenabledSymp && tiene('sintomas'))
-      || (this.isenabledSympmama && tiene('sintomasmama'))
-      || (this.isenabledQLQbr && tiene('qlqbr'))
-      || (this.isenabledEstetica && tiene('estetica'))
-      || (this.isenabledModulo && !!this.grupoSrvc.moduloEortc(this.tipo_primario))
-      || this.isenabledFeedback;
-  }
-
   //Sacamos la fecha de inicio de tratamiento
   getQuestData(){
-    return new Promise <any>((resolve) =>{
+    return new Promise <any>((resolve, reject) =>{
       //Información de Fecha de inicio o 'Baseline Date'
       this.patientSrvc.getPatient(this.id).subscribe(data => {
         if (data !== undefined){
@@ -351,8 +339,8 @@ async getPatientData(): Promise<any> {
 
           const dates = this.fechas();
           resolve(dates);
-        });
-    }); 
+        }, reject);
+    }, reject);
   });
   }
 
@@ -406,283 +394,97 @@ async getPatientData(): Promise<any> {
       return this.periodos;
     }
     
-    enable() {
-      return new Promise<any>((resolve) => {
-        if (!this.periodos || this.periodos.length < 7) {
-          console.error('No hay suficientes periodos definidos:', this.periodos);
-          resolve(null);
-          return;
-        }
-    
-        const today = moment().startOf('day');   // CAMBIO 21: la fecha de hoy, no la del arranque de la app
-    
-        // CAMBIO 21: fuera de todo periodo, cerrado (antes se quedaba el valor anterior)
-        this.isenabledBPI = this.isenabledQLQ = this.isenabledSymp = this.isenabledMC = false;
-        this.isenabledQLQbr = this.isenabledSympmama = this.isenabledEstetica = this.isenabledModulo = false;
-
-        // Cada periodo va desde su fecha hasta la siguiente. El último (12 meses) no tiene siguiente:
-        // queda abierto hasta que el paciente lo complete (CAMBIO 21; antes no se abría nunca).
-        for (let i = 0; i < this.periodos.length; i++) {
-          const inicio = moment(this.periodos[i], 'DD-MM-YYYY');
-          const fin = i + 1 < this.periodos.length ? moment(this.periodos[i + 1], 'DD-MM-YYYY') : null;
-
-          if (!today.isValid() || !inicio.isValid() || (fin && !fin.isValid())) {
-            console.error(`Fechas inválidas para el periodo ${i + 1}`);
-            continue;
-          }
-
-          if (today.isSameOrAfter(inicio, 'day') && (!fin || today.isBefore(fin, 'day'))) {
-            this.isenabledBPI = this.numBPI <= i;
-            this.isenabledQLQ = this.numQLQ <= i;
-            this.isenabledSymp = this.numSymp <= i;
-            this.isenabledSympmama = this.numSympmama <= i;   // CAMBIO 21: antes miraba numSymp
-            this.isenabledMC = this.numMC <= i;
-            this.isenabledEstetica = this.numEstetica <= i;
-            this.isenabledQLQbr = this.numQLQbr <= i;
-            this.isenabledModulo = this.numModulo <= i;   // CAMBIO 20: mismos periodos que el QLQ-C30
-            break;
-          }
-        }
-
-        // Devuelve el estado habilitado/deshabilitado
-        const datos = [this.isenabledBPI, this.isenabledQLQ, this.isenabledSymp, this.isenabledMC, this.isenabledQLQbr, this.isenabledSympmama, this.isenabledEstetica, this.isenabledFeedback, this.isenabledModulo];
-        resolve(datos);
-      });
+    // CAMBIO 22: abre lo que toca hoy según el calendario (reglas en shared/calendario.ts).
+    async enable(): Promise<any> {
+      const hoy = moment().startOf('day');
+      const toca = (hechos: number, campo: string | null) => estaAbierto(this.periodos, hoy, hechos || 0, campo ? (this.fechasHechas[campo] || []) : []);
+      this.isenabledBPI = toca(this.numBPI, 'fecha_bpi');
+      this.isenabledQLQ = toca(this.numQLQ, 'fecha_qlq');
+      this.isenabledSymp = toca(this.numSymp, 'fecha_sintomas');
+      this.isenabledSympmama = toca(this.numSympmama, 'fecha_sintomas_mama');
+      this.isenabledMC = toca(this.numMC, null);
+      this.isenabledQLQbr = toca(this.numQLQbr, 'fecha_qlqbr');
+      this.isenabledEstetica = toca(this.numEstetica, 'fecha_estetica');
+      const mod = this.grupoSrvc.moduloEortc(this.tipo_primario);
+      this.isenabledModulo = !!mod && toca(this.numModulo, 'fecha_' + mod.toLowerCase());
     }
-    
-  //Teniendo en cuenta las fechas, des/habilita el cuestionario
-  // enable() {
-  //   return new Promise <any>((resolve) =>{
-  //     
-  //     const today = moment(this.todayDate, 'DD-MM-YYYY');
-  //     if ((moment(this.todayDate,'DD-MM-YYYY') >= moment(this.periodos[0],'DD-MM-YYYY')) && (moment(this.todayDate,'DD-MM-YYYY') < moment(this.periodos[1],'DD-MM-YYYY'))){
-  //       //Periodo 1
-  //       //BPI
-  //       if(this.numBPI === 0){
-  //         this.isenabledBPI=true;
-  //       }else{
-  //         this.isenabledBPI=false;
-  //       }
-  //       //QLQ
-  //       if(this.numQLQ === 0){
-  //         this.isenabledQLQ=true;
-  //       }else{
-  //         this.isenabledQLQ=false;
-  //       }
-  //       //Symptoms
-  //       if(this.numSymp === 0){
-  //         this.isenabledSymp=true;
-  //       }else{
-  //         this.isenabledSymp=false;
-  //       }
-  //       //Mini-Cog
-  //       if(this.numMC === 0){
-  //         this.isenabledMC=true;
-  //       }else{
-  //         this.isenabledMC=false;
-  //       }
-  //       //QLQ_BR23 MAMA
-  //       if((this.numQLQbr === 0) && (this.patient.tipo_primario === 8)){
-  //         this.isenabledQLQbr=true;
-  //       }else{
-  //         this.isenabledQLQbr=false;
-  //       }
-  //     } else if ((moment(this.todayDate,'DD-MM-YYYY') >= moment(this.periodos[1],'DD-MM-YYYY')) && (moment(this.todayDate,'DD-MM-YYYY') < moment(this.periodos[2],'DD-MM-YYYY'))){
-  //       //Periodo 2
-  //       //BPI
-  //       if(this.numBPI <= 1){
-  //         this.isenabledBPI=true;
-  //       }else{
-  //         this.isenabledBPI=false;
-  //       }
-  //       //QLQ
-  //       if(this.numQLQ <= 1){
-  //         this.isenabledQLQ=true;
-  //       }else{
-  //         this.isenabledQLQ=false;
-  //       }
-  //       //Symptoms
-  //       if(this.numSymp <= 1){
-  //         this.isenabledSymp=true;
-  //       }else{
-  //         this.isenabledSymp=false;
-  //       }
-  //       //Mini-Cog
-  //       if(this.numMC <= 1){
-  //         this.isenabledMC=true;
-  //       }else{
-  //         this.isenabledMC=false;
-  //       }
-  //       //QLQ-BR23 MAMA
-  //       if((this.numQLQbr <= 1) && (this.primario === 8)){
-  //         this.isenabledQLQbr=true;
-  //       }else{
-  //         this.isenabledQLQbr=false;
-  //       }
-  //     }else if ((moment(this.todayDate,'DD-MM-YYYY') >= moment(this.periodos[2],'DD-MM-YYYY')) && (moment(this.todayDate,'DD-MM-YYYY') < moment(this.periodos[3],'DD-MM-YYYY'))){
-  //       //Periodo 3
-  //       //BPI
-  //       if(this.numBPI <= 2){
-  //         this.isenabledBPI=true;
-  //       }else{
-  //         this.isenabledBPI=false;
-  //       }
-  //       //QLQ
-  //       if(this.numQLQ <= 2){
-  //         this.isenabledQLQ=true;
-  //       }else{
-  //         this.isenabledQLQ=false;
-  //       }
-  //       //Symptoms
-  //       if(this.numSymp <= 2){
-  //         this.isenabledSymp=true;
-  //       }else{
-  //         this.isenabledSymp=false;
-  //       }
-  //       //Mini-Cog
-  //       if(this.numMC <= 2){
-  //         this.isenabledMC=true;
-  //       }else{
-  //         this.isenabledMC=false;
-  //       }
-  //       //QLQ-BR23 MAMA
-  //       if((this.numQLQbr <= 2) && (this.primario === 8)){
-  //         this.isenabledQLQbr=true;
-  //       }else{
-  //         this.isenabledQLQbr=false;
-  //       }
-  //     }else if ((moment(this.todayDate,'DD-MM-YYYY') >= moment(this.periodos[3],'DD-MM-YYYY')) && (moment(this.todayDate,'DD-MM-YYYY') < moment(this.periodos[4],'DD-MM-YYYY'))){
-  //       //Periodo 4
-  //       //BPI
-  //       if(this.numBPI <= 3){
-  //         this.isenabledBPI=true;
-  //       }else{
-  //         this.isenabledBPI=false;
-  //       }
-  //       //QLQ
-  //       if(this.numQLQ <= 3){
-  //         this.isenabledQLQ=true;
-  //       }else{
-  //         this.isenabledQLQ=false;
-  //       }
-  //       //Symptoms
-  //       if(this.numSymp <= 3){
-  //         this.isenabledSymp=true;
-  //       }else{
-  //         this.isenabledSymp=false;
-  //       }
-  //       //Mini-Cog
-  //       if(this.numMC <= 3){
-  //         this.isenabledMC=true;
-  //       }else{
-  //         this.isenabledMC=false;
-  //       }
-  //       //QLQ-BR23
-  //       if((this.numQLQbr <= 3)&& (this.primario === 8)){
-  //         this.isenabledQLQbr=true;
-  //       }else{
-  //         this.isenabledQLQbr=false;
-  //       }
-  //     }else if ((moment(this.todayDate,'DD-MM-YYYY') >= moment(this.periodos[4],'DD-MM-YYYY')) && (moment(this.todayDate,'DD-MM-YYYY') < moment(this.periodos[5],'DD-MM-YYYY'))){
-  //       //Periodo 5
-  //       //BPI
-  //       if(this.numBPI <= 4){
-  //         this.isenabledBPI=true;
-  //       }else{
-  //         this.isenabledBPI=false;
-  //       }
-  //       //QLQ
-  //       if(this.numQLQ <= 4){
-  //         this.isenabledQLQ=true;
-  //       }else{
-  //         this.isenabledQLQ=false;
-  //       }
-  //       //Symptoms
-  //       if(this.numSymp <= 4){
-  //         this.isenabledSymp=true;
-  //       }else{
-  //         this.isenabledSymp=false;
-  //       }
-  //       //Mini-Cog
-  //       if(this.numMC <= 4){
-  //         this.isenabledMC=true;
-  //       }else{
-  //         this.isenabledMC=false;
-  //       }
-  //       //QLQ-BR23
-  //       if((this.numQLQbr <= 4) && (this.primario === 8)){
-  //         this.isenabledQLQbr=true;
-  //       }else{
-  //         this.isenabledQLQbr=false;
-  //       }
-  //     }else if ((moment(this.todayDate,'DD-MM-YYYY') >= moment(this.periodos[5],'DD-MM-YYYY')) && (moment(this.todayDate,'DD-MM-YYYY') < moment(this.periodos[6],'DD-MM-YYYY'))){
-  //       //Periodo 6
-  //       //BPI
-  //       if(this.numBPI <= 5){
-  //         this.isenabledBPI=true;
-  //       }else{
-  //         this.isenabledBPI=false;
-  //       }
-  //       //QLQ
-  //       if(this.numQLQ <= 5){
-  //         this.isenabledQLQ=true;
-  //       }else{
-  //         this.isenabledQLQ=false;
-  //       }
-  //       //Symptoms
-  //       if(this.numSymp <= 5){
-  //         this.isenabledSymp=true;
-  //       }else{
-  //         this.isenabledSymp=false;
-  //       }
-  //       //Mini-Cog
-  //       if(this.numMC <= 5){
-  //         this.isenabledMC=true;
-  //       }else{
-  //         this.isenabledMC=false;
-  //       }
-  //       //QLQ-BR23
-  //       if((this.numQLQbr <= 5) && (this.primario === 8)){
-  //         this.isenabledQLQbr=true;
-  //       }else{
-  //         this.isenabledQLQbr=false;
-  //       }
-  //     } else if ((moment(this.todayDate,'DD-MM-YYYY') >= moment(this.periodos[6],'DD-MM-YYYY'))){
-  //       //Periodo 7
-  //       //BPI
-  //       if(this.numBPI <= 6){
-  //         this.isenabledBPI=true;
-  //       }else{
-  //         this.isenabledBPI=false;
-  //       }
-  //       //QLQ
-  //       if(this.numQLQ <= 6){
-  //         this.isenabledQLQ=true;
-  //       }else{
-  //         this.isenabledQLQ=false;
-  //       }
-  //       //Symptoms
-  //       if(this.numSymp <= 6){
-  //         this.isenabledSymp=true;
-  //       }else{
-  //         this.isenabledSymp=false;
-  //       }
-  //       //Mini-Cog
-  //       if(this.numMC <= 6){
-  //         this.isenabledMC=true;
-  //       }else{
-  //         this.isenabledMC=false;
-  //       }
-  //       //QLQ-BR23
-  //       if((this.numQLQbr <= 6) && (this.primario === 8)){
-  //         this.isenabledQLQbr=true;
-  //       }else{
-  //         this.isenabledQLQbr=false;
-  //       }
-  //     }
-  //     const datos = [this.isenabledBPI,this.isenabledQLQ,this.isenabledSymp,this.isenabledMC,this.isenabledQLQbr];
-  //     resolve(datos);
-  //   });
-  // }
+
+    // Fechas en que ya hizo cada cuestionario. Si falla, se sigue solo con los contadores.
+    private fechasHechas: { [campo: string]: string[] } = {};
+    private async cargarFechas(): Promise<void> {
+      const mod = this.grupoSrvc.moduloEortc(this.tipo_primario);
+      const campos = ['fecha_bpi', 'fecha_qlq', 'fecha_sintomas', 'fecha_sintomas_mama', 'fecha_qlqbr', 'fecha_estetica']
+        .concat(mod ? ['fecha_' + mod.toLowerCase()] : []);
+      this.fechasHechas = {};
+      try {
+        const filas = await this.dataSrvc.exportCampos(this.id, campos).toPromise();
+        (filas || []).forEach(fila => campos.forEach(c => {
+          if (fila[c]) { (this.fechasHechas[c] = this.fechasHechas[c] || []).push(fila[c]); }
+        }));
+        if (mod) {   // el módulo se cuenta por sus propios registros, no con el contador compartido
+          this.numModulo = (this.fechasHechas['fecha_' + mod.toLowerCase()] || []).length;
+        }
+      } catch (err) {
+        console.error('No se pudieron leer las fechas de los cuestionarios');
+      }
+    }
+
+    // ---------- Estado para las pantallas ----------
+    tarjetas: TarjetaCuestionario[] = [];
+    indices: number[] = [];
+    tarjetas$ = new BehaviorSubject<TarjetaCuestionario[]>([]);
+
+    get pendientes(): TarjetaCuestionario[] {
+      return this.tarjetas.filter(t => t.abierto && t.cuenta);
+    }
+
+    // Lee todo de REDCap y prepara las tarjetas. Lo usan Inicio, Encuestas y el final de cada cuestionario.
+    // Si ya hay una lectura en marcha, espera y vuelve a leer: así nunca se queda con datos viejos.
+    private enMarcha: Promise<void> = Promise.resolve();
+    actualizar(): Promise<void> {
+      this.enMarcha = this.enMarcha.catch(() => {}).then(() => this.hacerActualizar());
+      return this.enMarcha;
+    }
+
+    private async hacerActualizar(): Promise<void> {
+      await this.getStorage();
+      await this.getPatientData();
+      await this.getQuestData();
+      await this.cargarFechas();
+      await this.enable();
+      await this.getEnableState();
+      this.prepararTarjetas();
+    }
+
+    private prepararTarjetas(): void {
+      const hoy = moment().startOf('day');
+      const num = this.getNumQuest();
+      const abiertos = this.getEnableInfo();
+      this.indices = num.map((n, k) => indiceRelevante(this.periodos, hoy, n, abiertos[k] && !this.manual));
+      const tiene = (id: CuestionarioId) => this.grupoSrvc.tieneCuestionario(this.tipo_primario, id);
+      const mod = this.grupoSrvc.moduloEortc(this.tipo_primario);
+      const def: any[] = [
+        { k: 0, numero: 1, titulo: 'Cuestionario de dolor', nombre: 'Brief Pain Inventory', sigla: 'BPI', minutos: 3, ruta: '/bpi', ve: true },
+        { k: 1, numero: 2, titulo: 'Cuestionario de calidad de vida', sigla: 'QLQ-C30', minutos: 4, ruta: '/qlq', ve: tiene('qlq') },
+        { k: 8, numero: 9, titulo: mod ? MODULOS_EORTC[mod].nombre : '', sigla: '', minutos: 4, ruta: '/eortc', ve: !!mod },
+        { k: 2, numero: 3, titulo: 'Cuestionario de síntomas', sigla: 'CTCAE', minutos: 2, ruta: '/symptoms', ve: tiene('sintomas') },
+        { k: 5, numero: 6, titulo: 'Cuestionario de síntomas', sigla: 'CTCAE', minutos: 2, ruta: '/symptomsmama', ve: tiene('sintomasmama') },
+        { k: 4, numero: 5, titulo: 'Calidad de vida: mama', sigla: 'QLQ-BR23', minutos: 4, ruta: '/qlqbr', ve: tiene('qlqbr') },
+        { k: 6, numero: 7, titulo: 'Valoración estética', sigla: '', minutos: 4, ruta: '/estetica', ve: tiene('estetica') },
+        // El Mini-Cog no cuenta como pendiente: todavía no se guarda, así que nunca se cerraría
+        { k: 3, numero: 4, titulo: 'Cuestionario de memoria', sigla: 'Mini-Cog', minutos: 3, ruta: '/mini-cog', ve: true, cuenta: false },
+        { k: 7, numero: 8, titulo: 'Su opinión sobre la aplicación', sigla: '', minutos: 3, ruta: '/feedback', ve: true, equipo: true }
+      ];
+      this.tarjetas = def.filter(d => d.ve).map(d => {
+        const i = this.indices[d.k];
+        const proxima = !d.equipo && i < this.periodos.length && !abiertos[d.k] ? this.periodos[i] : '';
+        return {
+          numero: d.numero, titulo: d.titulo, nombre: d.nombre || 'Cuestionario', sigla: d.sigla, minutos: d.minutos, ruta: d.ruta,
+          abierto: abiertos[d.k], cuenta: d.cuenta !== false, proxima,
+          texto: proxima ? 'A partir del ' + proxima : (d.equipo ? 'Su equipo se lo abrirá' : 'No quedan más fechas previstas')
+        };
+      });
+      this.tarjetas$.next(this.tarjetas);
+    }
 
 }

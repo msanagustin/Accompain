@@ -29,3 +29,6 @@ ion-col{
 hr{
     color: black
 }
+/* CAMBIO 22: contraste y letra */
+ion-item-divider { --background: #1f6391; --color: #fff; font-size: 19px; min-height: 48px; }
+ion-row { font-size: 18px; }

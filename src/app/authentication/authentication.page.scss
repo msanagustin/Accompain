@@ -1,225 +1,43 @@
-.auth-header {
-	//height: 80px;
-	ion-row {
-		height: 70px;
-	}
-	ion-col {
-		height: 70px;
-	}
-}
+.login { --background: linear-gradient(180deg, #ffffff 0, #ffffff 250px, #e3eef6 560px); }
+.logos { display: flex; align-items: center; justify-content: space-between; gap: 14px; padding: 14px 18px 6px;
+  img { height: 38px; width: auto; max-width: 42%; object-fit: contain; } .upm { height: 46px; } }
+:host-context(.plt-ios) .cabecera-logos { padding-top: calc(env(safe-area-inset-top, 47px) + 8px); }   /* CAMBIO 14.2 */
+.logo-app { display: block; width: 78%; max-width: 340px; margin: 12px auto 16px; }
+.contenido { padding: 0 18px 32px; max-width: 520px; margin: 0 auto; }
 
-.logo-hospital {
-	height: 65px;
-	position: absolute;
-	text-align: center;
-}
+.panel { background: #fff; border-radius: 24px; padding: 22px 20px; margin-bottom: 16px; box-shadow: 0 10px 30px rgba(18, 48, 58, .10); }
+h1 { font-size: 26px; font-weight: 800; color: #12303a; margin: 0 0 14px; }
+label { display: block; font-size: 18px; font-weight: 600; color: #12303a; margin: 0 0 6px; }
 
-.logo-upm {
-	height: 70px;
-	position: absolute;
-	text-align: center;
-	margin-right: 5%;
+.campo { display: flex; align-items: center; gap: 10px; min-height: 60px; padding: 0 6px 0 14px; margin-bottom: 16px; border: 2px solid #b9cfdf; border-radius: 16px; background: #f9fcfe;
+  > ion-icon { font-size: 24px; color: #43606f; flex: none; }
+  input { flex: 1; min-width: 0; min-height: 54px; border: 0; outline: 0; background: transparent; color: #12303a; font-size: 20px; font-family: inherit; }
+  &:focus-within { border-color: #1f6391; background: #fff; box-shadow: 0 0 0 4px rgba(31, 99, 145, .15); }
+  &.mal { border-color: #b00020; } }
+.ojo { display: flex; flex-direction: column; align-items: center; justify-content: center; min-width: 64px; min-height: 52px; background: transparent; color: #1f6391; font-size: 13px; font-weight: 600; ion-icon { font-size: 24px; } }
 
-  	right: 0px;
-  	// padding: 5px;
-}
+.boton-entrar { width: 100%; min-height: 62px; border-radius: 18px; background: #1f6391; color: #fff; font-size: 22px; font-weight: 800; box-shadow: 0 6px 16px rgba(31, 99, 145, .30); &:disabled { opacity: .6; } }
+.login-error { display: flex; align-items: center; gap: 8px; margin: 0 0 14px; padding: 12px 14px; border-radius: 14px; background: #fdecee; color: #8a0018; font-size: 18px; font-weight: 600; line-height: 1.35; ion-icon { font-size: 24px; flex: none; } }
+.nota { display: flex; gap: 10px; align-items: center; margin: 0 0 16px; padding: 14px 16px; border-radius: 16px; background: #fff3d6; color: #5a3b00; font-size: 18px; line-height: 1.4; ion-icon { font-size: 28px; flex: none; } }
 
-.logo-app {
-	display: block;
-	padding: 10px;
-  	margin-left: auto;
-  	margin-right: auto;
-  	width: 90%;
-}
+.rapido { text-align: center; }
+.boton-rapido { display: flex; align-items: center; gap: 18px; width: 100%; min-height: 104px; padding: 16px 20px; border-radius: 22px; text-align: left;
+  background: linear-gradient(135deg, #2874a6, #174d73); color: #fff; font-size: 26px; font-weight: 800; box-shadow: 0 8px 22px rgba(31, 99, 145, .35);
+  ion-icon { font-size: 58px; flex: none; } small { display: block; font-size: 17px; font-weight: 500; line-height: 1.3; margin-top: 2px; } &:disabled { opacity: .6; } }
+.rapido .login-error { margin: 14px 0 0; text-align: left; }
+.enlace { min-height: 52px; margin-top: 12px; padding: 0 12px; background: transparent; color: #1f6391; font-size: 18px; font-weight: 700; text-decoration: underline; }
 
-#boxLogin{
-	width: 90%;
-	height: 70%;
-    margin: auto;
-	background-color: #D4E6F1;
-	padding:10px;
-	border-radius: 10px;
-	margin-top: 15px;
-}
+.ayuda { background: #fff; border-radius: 20px; margin-bottom: 16px; overflow: hidden; box-shadow: 0 6px 18px rgba(18, 48, 58, .07); }
+.ayuda-titulo, .ayuda-cabecera { display: flex; align-items: center; gap: 12px; width: 100%; min-height: 62px; padding: 12px 18px; background: transparent; color: #12303a; text-align: left; font-size: 19px; font-weight: 700;
+  span { flex: 1; } ion-icon { font-size: 28px; color: #1f6391; flex: none; } }
+.flecha { transition: transform .2s; &.abierta { transform: rotate(180deg); } }
+.ayuda-lista { padding: 0 12px 12px; }
+.ayuda-tarjeta { border-radius: 16px; background: #f1f6fa; margin-bottom: 10px; overflow: hidden; &.activa { background: #e3eff8; } }
+.ayuda-cabecera { font-size: 18px; font-weight: 600; }
+ol { margin: 0; padding: 0 18px 16px; list-style: none; counter-reset: paso;
+  li { counter-increment: paso; display: flex; gap: 12px; padding: 8px 0; color: #12303a; font-size: 18px; line-height: 1.4;
+    &::before { content: counter(paso); flex: none; width: 30px; height: 30px; border-radius: 50%; background: #1f6391; color: #fff; font-weight: 700; display: flex; align-items: center; justify-content: center; } } }
+.quitar { display: flex; align-items: center; gap: 12px; width: 100%; min-height: 56px; padding: 10px 18px; border-radius: 16px; background: #fff; border: 2px solid #d9b9bd; color: #8a0018; font-size: 18px; font-weight: 600; text-align: left; ion-icon { font-size: 26px; flex: none; } }
 
-ion-button {
-    --color: white;
-    text-align: center;
-    font-size: 16px;
-}
-
-p {
-	color: #B00020;
-	font-size: 18px;
-	padding: 10px;
-	text-align: center;
-}
-
-h3 {
-	font-weight: bold;
-}
-
-/* ===== CAMBIO 7: ayuda ===== */
-#boxAyuda {
-	width: 90%;
-	margin: 20px auto 40px auto;
-	text-align: center;
-}
-
-/* CAMBIO 8: ayuda discreta */
-.ayuda-enlace {
-	display: inline-block;
-	padding: 8px 4px;
-	font-size: 16px;
-	color: #12303A;
-	text-decoration: underline;
-	cursor: pointer;
-}
-
-/* CAMBIO 15.2: tarjetas de ayuda en una sola columna, todas del mismo ancho y estilo */
-.ayuda-lista {
-	display: flex;
-	flex-direction: column;
-	gap: 8px;
-	margin-top: 6px;
-}
-
-.ayuda-tarjeta {
-	width: 100%;
-	border: 1px solid #12303A;
-	border-radius: 12px;
-	background: #FFFFFF;
-	overflow: hidden;
-}
-
-.ayuda-cabecera {
-	display: block;
-	width: 100%;
-	min-height: 56px;      /* misma altura para todas las cabeceras */
-	padding: 8px 14px;
-	background: transparent;
-	color: #12303A;
-	border: none;
-	font-size: 16px;
-	font-weight: 600;
-	text-align: center;
-}
-
-.ayuda-tarjeta.activo .ayuda-cabecera {
-	background: #12303A;
-	color: #FFFFFF;
-}
-
-.ayuda-texto {
-	background: #FFFFFF;
-	padding: 16px;          /* CAMBIO 15.2: el borde lo pone ya la tarjeta */
-	text-align: left;
-	color: #000000;
-	font-size: 18px;
-	line-height: 1.5;
-}
-
-.ayuda-texto h4 {
-	margin: 0 0 8px 0;
-	font-size: 20px;
-	font-weight: 800;
-}
-
-.ayuda-texto li {
-	margin-bottom: 8px;
-}
-
-/* CAMBIO 15.2: botón de correo (sustituye a llamar/correo/horario), más pequeño y suave */
-.ayuda-correo {
-	display: flex;
-	align-items: center;
-	justify-content: center;
-	min-height: 36px;
-	padding: 6px 12px;
-	margin: 12px 0 0 0;
-	border: 1px solid #12303A;
-	border-radius: 10px;
-	background: transparent;
-	color: #12303A;
-	font-size: 14px;
-	font-weight: 600;
-	text-decoration: none;
-}
-
-/* ===== CAMBIO 11: huella / cara ===== */
-.biometria {
-	text-align: center;
-	margin-top: 0;   /* CAMBIO 13.2 */
-}
-
-.biometria ion-button {
-	--color: #12303A;
-	--border-color: #12303A;
-	--border-width: 2px;
-	/* CAMBIO 13.2: tamaño y letra los pone .boton-login, igual que "Acceder" */
-}
-
-.biometria-quitar {
-	display: inline-block;
-	padding: 8px;
-	font-size: 14px;
-	color: #12303A;
-	text-decoration: underline;
-	cursor: pointer;
-}
-
-/* ===== CAMBIO 12.3: correo de soporte ===== */
-.soporte-login {
-  text-align: center;
-  font-size: 13px;
-  padding: 12px 20px;
-  color: var(--ion-color-medium);
-  a { color: var(--ion-color-primary); }
-}
-
-/* ===== CAMBIO 13.1: error de login pequeño y sin hueco ===== */
-.login-error {
-  font-size: 13px;          /* más pequeño que antes, pero legible */
-  font-weight: bold;
-  color: var(--ion-color-danger);
-  margin: 6px 0 4px;        /* pegado al recuadro, sin tocarlo */
-  padding: 0;               /* anula el padding general de los <p> */
-  text-align: center;
-}
-
-/* ===== CAMBIO 13.2: botones de login iguales ===== */
-.boton-login {
-  --border-radius: 12px;
-  height: 44px;
-  font-size: 16px;
-  font-weight: 600;
-  margin-top: 12px;         /* separación pequeña entre campos y botones */
-}
-
-/* ===== CAMBIO 14.1: campos de login más bajos (SOLO iOS) =====
-   Se usa :host-context(.plt-ios) porque, con la encapsulación de Angular,
-   un selector ".plt-ios ..." escrito aquí no llega a la clase del <html>. */
-:host-context(.plt-ios) #boxLogin ion-item {
-  --min-height: 48px;
-  --padding-top: 0;
-  --padding-bottom: 0;
-}
-:host-context(.plt-ios) #boxLogin ion-item ion-label {
-  margin-top: 4px;
-  margin-bottom: 0;
-  font-size: 16px;
-}
-:host-context(.plt-ios) #boxLogin ion-item ion-input {
-  --padding-top: 0;
-  --padding-bottom: 4px;
-  min-height: 34px;
-}
-
-/* ===== CAMBIO 14.2: logos por debajo del notch / Dynamic Island (SOLO iOS) ===== */
-:host-context(.plt-ios) .cabecera-logos {
-  padding-top: env(safe-area-inset-top, 47px);
-}
-
-/* CAMBIO 21: etiqueta siempre visible y campo compacto */
-#boxLogin ion-item ion-label { margin-top: 6px; margin-bottom: 0; font-size: 20px; }   /* la etiqueta apilada se reduce al 75 % */
-#boxLogin ion-item ion-input { --padding-top: 4px; --padding-bottom: 8px; font-size: 18px; min-height: 40px; }
+.soporte { text-align: center; padding: 4px 8px 10px; p { margin: 0 0 10px; font-size: 18px; line-height: 1.4; color: #12303a; } .correo { font-size: 16px; color: #33505f; overflow-wrap: anywhere; } }
+.boton-soporte { display: inline-flex; align-items: center; justify-content: center; gap: 10px; min-height: 54px; padding: 0 22px; margin-bottom: 10px; border: 2px solid #1f6391; border-radius: 16px; background: #fff; color: #1f6391; font-size: 18px; font-weight: 700; text-decoration: none; ion-icon { font-size: 24px; } }

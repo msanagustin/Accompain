@@ -103,7 +103,7 @@ export class ResultsPage implements OnInit{
         labels: this.xEVA,
         datasets: [
           {
-            label: 'EVA',
+            label: 'Dolor (0 a 10)',
             data: this.yEVA,
             borderColor: 'rgba(75,192,192,1)',
             backgroundColor: 'rgba(75,192,192,0.4)',
@@ -145,9 +145,9 @@ export class ResultsPage implements OnInit{
   this.barChart = new Chart(this.barCanvas.nativeElement, {
     type: 'bar',
     data: {
-      labels: ['EVA', 'MED', 'SÍNTOMAS'],
+      labels: ['Dolor', 'Medicación', 'Síntomas'],
       datasets: [{
-        label: 'Nº Cuestionarios',
+        label: 'Veces',
         data: this.yQuest,
         backgroundColor: [
           'rgba(255, 99, 132, 0.2)',

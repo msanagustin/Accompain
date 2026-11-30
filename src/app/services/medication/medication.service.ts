@@ -34,7 +34,6 @@ export class MedicationService {
       })
     })
 
-    console.log('>> MedicationService')
   }
 
   async getStorage(){
@@ -86,7 +85,6 @@ export class MedicationService {
         data[0][key] = value;
       }
     }
-    console.log('[MEDICATION] Datos a enviar a REDCap:', data);
 
     // CAMBIO 9: esperar a REDCap antes de dar el envío por bueno
     const res: any = await this.dataSrvc.import(data).toPromise();

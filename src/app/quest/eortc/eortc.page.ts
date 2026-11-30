@@ -1,6 +1,7 @@
-import { Component, OnInit, ViewChild } from '@angular/core';
-import { Router } from '@angular/router';
-import { AlertController, IonContent, ToastController } from '@ionic/angular';
+import { Component, ElementRef, OnInit, ViewChild } from '@angular/core';
+import { AlertController, IonContent, NavController } from '@ionic/angular';
+import { DraftService } from 'src/app/services/draft/draft.service';
+import { FinEnvioService } from 'src/app/services/fin-envio/fin-envio.service';
 import { BloqueEortc, ESCALA_EORTC, ItemEortc, ModuloEortc, MODULOS_EORTC } from 'src/app/shared/eortc/modulos-eortc';
 import { EortcService } from 'src/app/services/eortc/eortc.service';
 import { QuestService } from 'src/app/services/quest/quest.service';
@@ -51,10 +52,12 @@ export class EortcPage implements OnInit {
   constructor(
     private eortcSrvc: EortcService,
     private questSrvc: QuestService,
-    private router: Router,
     private alertCntrl: AlertController,
-    private toastCntrl: ToastController,
-    private errorAlert: ErrorAlertService
+    private errorAlert: ErrorAlertService,
+    private draft: DraftService,          // CAMBIO 22
+    private fin: FinEnvioService,
+    private nav: NavController,
+    private host: ElementRef
   ) {}
 
   async ngOnInit() {
@@ -66,8 +69,41 @@ export class EortcPage implements OnInit {
     } catch (err) {
       console.error('EORTC: no se pudieron cargar los datos del paciente', err);
     }
+    await this.recuperar();
     this.recalcularPantallas();
     this.cargando = false;
+  }
+
+  // ---------- borrador (CAMBIO 22) ----------
+  private get clave(): string { return 'eortc_' + this.modulo.codigo; }
+
+  private async recuperar(): Promise<void> {
+    const b = this.modulo ? await this.draft.cargar(this.clave) : null;
+    if (!b) { return; }
+    const alert = await this.alertCntrl.create({
+      mode: 'ios', backdropDismiss: false, header: 'Lo dejó a medias', message: '¿Quiere seguir por donde iba?',
+      buttons: [{ text: 'Empezar de nuevo', role: 'nuevo' }, { text: 'Seguir', role: 'seguir' }]
+    });
+    await alert.present();
+    if ((await alert.onDidDismiss()).role === 'seguir') {
+      this.resp = b.resp || {};
+      this.sexoElegido = b.sexoElegido || '';
+      this.paso = b.paso || 0;
+    } else {
+      this.draft.borrar(this.clave);
+    }
+  }
+
+  private guardarBorrador(): void {
+    if (this.modulo && Object.keys(this.resp).length > 0) {
+      this.draft.guardar(this.clave, { resp: this.resp, sexoElegido: this.sexoElegido, paso: this.paso });
+    }
+  }
+
+  // Preguntas obligatorias sin contestar de la pantalla: se marcan y se lleva al paciente a la primera
+  marcarFaltan = false;
+  falta(b: BloqueEortc, i: ItemEortc): boolean {
+    return this.marcarFaltan && !this.opcional(b, i) && this.resp[this.campo(b, i)] === undefined;
   }
 
   // ---------- trackBy (por número de ítem EORTC / valor de la opción) ----------
@@ -186,6 +222,7 @@ export class EortcPage implements OnInit {
     } else {
       this.resp[c] = nuevo;
     }
+    this.guardarBorrador();
 
     // Solo la respuesta de estoma cambia qué bloques se muestran. En ese caso se guarda la
     // posición del scroll antes de recalcular y se restaura después.
@@ -211,11 +248,21 @@ export class EortcPage implements OnInit {
   }
 
   siguiente() {
+    if (this.bloqueActual && !this.bloqueCompleto(this.bloqueActual)) {
+      this.marcarFaltan = true;
+      setTimeout(() => {
+        const el = this.host.nativeElement.querySelector('.falta');
+        if (el) { el.scrollIntoView({ behavior: 'smooth', block: 'center' }); }
+      });
+      return;
+    }
+    this.marcarFaltan = false;
     if (this.esUltima) {
       this.enviar();
       return;
     }
     this.paso++;
+    this.guardarBorrador();
     this.actualizarActual();
     this.arriba();
   }
@@ -223,6 +270,7 @@ export class EortcPage implements OnInit {
   anterior() {
     if (this.paso > 0) {
       this.paso--;
+      this.marcarFaltan = false;
       this.actualizarActual();
       this.arriba();
     }
@@ -254,47 +302,39 @@ export class EortcPage implements OnInit {
     });
 
     this.enviando = true;
-    this.eortcSrvc.enviar(this.modulo.codigo, salida).then(() => {
+    this.eortcSrvc.enviar(this.modulo.codigo, salida).then(() => this.terminar(), err => {
       this.enviando = false;
-      this.questSrvc.blockQuest(9);
-      this.resp = {};
-      this.router.navigateByUrl('tabs/quest');
-      this.presentToast();
-    }).catch(err => {
-      this.enviando = false;
-      console.error('❌ Error al enviar EORTC:', err);
+      console.error('No se pudo enviar el cuestionario', err && err.status);
       // Se queda en el cuestionario con las respuestas intactas para poder reintentar
       this.errorAlert.envioFallido(() => this.enviar(), undefined, err);
     });
   }
 
-  leaveQuest(): void {
-    if (Object.keys(this.resp).length === 0) {
-      this.router.navigateByUrl('tabs/quest');
-    } else {
-      this.presentAlertConfirm();
+  // Ya está guardado en REDCap: pase lo que pase aquí, no se vuelve a ofrecer enviarlo
+  private async terminar(): Promise<void> {
+    try {
+      await this.draft.borrar(this.clave);
+      this.questSrvc.blockQuest(9);
+      await this.fin.mostrar(9);
+    } catch (err) {
+      this.nav.navigateBack('/tabs/quest');
     }
+    this.enviando = false;
+    this.resp = {};
   }
 
-  async presentToast() {
-    const toast = await this.toastCntrl.create({
-      message: 'Sus respuestas se han registrado correctamente.',
-      duration: 4000,
-      cssClass: 'toast-grande',
-      mode: 'ios',
-      color: 'success'
-    });
-    toast.present();
-  }
-
-  async presentAlertConfirm() {
+  async leaveQuest(): Promise<void> {
+    if (Object.keys(this.resp).length === 0) {
+      this.nav.navigateBack('/tabs/quest');
+      return;
+    }
     const alert = await this.alertCntrl.create({
-      header: 'Cerrar el cuestionario',
-      message: 'Si sale se perderán todos los datos. ¿Desea salir de todas formas?',
-      mode: 'ios',
+      mode: 'ios', header: '¿Quiere dejarlo para luego?', cssClass: 'alerta-vertical',
+      message: 'Sus respuestas se quedan guardadas en este móvil durante 2 días.',
       buttons: [
-        { text: 'Permanecer', role: 'cancel', cssClass: 'secondary' },
-        { text: 'Salir', handler: () => { this.router.navigateByUrl('tabs/quest'); } }
+        { text: 'Seguir contestando', role: 'cancel' },
+        { text: 'Guardar y salir', handler: () => { this.guardarBorrador(); this.nav.navigateBack('/tabs/quest'); } },
+        { text: 'Borrar y salir', role: 'destructive', handler: () => { this.draft.borrar(this.clave); this.nav.navigateBack('/tabs/quest'); } }
       ]
     });
     await alert.present();

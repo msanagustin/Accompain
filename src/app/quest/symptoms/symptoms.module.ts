@@ -8,8 +8,11 @@ import { SymptomsPageRoutingModule } from './symptoms-routing.module';
 
 import { SymptomsPage } from './symptoms.page';
 
+import { ComponentesModule } from 'src/app/components/componentes.module';   // CAMBIO 22
+
 @NgModule({
   imports: [
+    ComponentesModule,
     CommonModule,
     FormsModule,
     IonicModule,

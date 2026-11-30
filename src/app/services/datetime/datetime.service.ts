@@ -13,7 +13,6 @@ export class DatetimeService {
 
     constructor() {
         this.selectedDateBehaviorSubject = new BehaviorSubject<Date>(moment().toDate());
-        console.log('>> DatetimeService')
     }
 
     private _installDate: Date;

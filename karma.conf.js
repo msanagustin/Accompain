@@ -26,6 +26,7 @@ module.exports = function (config) {
     logLevel: config.LOG_INFO,
     autoWatch: true,
     browsers: ['Chrome'],
+    customLaunchers: { ChromeHeadlessSinSandbox: { base: 'ChromeHeadless', flags: ['--no-sandbox'] } },
     singleRun: false
   });
 };

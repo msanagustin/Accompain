@@ -6,6 +6,8 @@ import { AuthenticationService } from '../services/authentication/authentication
 import { StorageService } from '../services/storage/storage.service';
 import { BiometriaService } from '../services/biometria/biometria.service';   // CAMBIO 11
 import { AvisosService } from '../services/avisos/avisos.service';   // CAMBIO 14.3
+import { SoporteService } from '../services/soporte/soporte.service';   // CAMBIO 23
+import { SessionService } from '../services/session/session.service';   // CAMBIO 22
 import { RunnerService } from '../services/runner/runner.service';   // CAMBIO 16
 
 @Component({
@@ -21,6 +23,13 @@ export class AuthenticationPage implements OnInit {
   }
 
   validate_data: boolean;
+  // CAMBIO 22
+  verClave = false;
+  verFormulario = false;   // con acceso rápido, el formulario se abre solo si se pide
+  entrando = false;
+  mensajeRapido = '';
+  caducada = false;
+
   mensajeLogin = '';   // CAMBIO 15.3: mensaje de error del login ('' = ninguno)
   biometriaLista = false;      // CAMBIO 11: hay huella/cara y un usuario recordado
 
@@ -30,10 +39,10 @@ export class AuthenticationPage implements OnInit {
   menuAyuda = false;   // CAMBIO 8: el menú de ayuda empieza plegado
   // CAMBIO 15.2: tarjetas de ayuda, en este orden, una debajo de otra
   tarjetasAyuda = [
-    { clave: 'conexion',   etiqueta: 'Sin conexión' },
-    { clave: 'contrasena', etiqueta: 'Contraseña incorrecta' },
-    { clave: 'olvido',     etiqueta: 'Olvidé la contraseña' },
-    { clave: 'usuario',    etiqueta: 'No sé mi usuario' }
+    { clave: 'usuario',    etiqueta: 'No sé mi usuario', icono: 'person-outline' },
+    { clave: 'olvido',     etiqueta: 'He olvidado la contraseña', icono: 'key-outline' },
+    { clave: 'contrasena', etiqueta: 'Me dice que no es correcta', icono: 'close-circle-outline' },
+    { clave: 'conexion',   etiqueta: 'Me dice que no hay conexión', icono: 'wifi-outline' }
   ];
   ayudas: any = {
     conexion: {
@@ -90,6 +99,8 @@ export class AuthenticationPage implements OnInit {
     private alertCntrl: AlertController,       // CAMBIO 11
     private avisosSrvc: AvisosService,         // CAMBIO 14.3
     private runnerSrvc: RunnerService,         // CAMBIO 16
+    private sessionSrvc: SessionService,       // CAMBIO 22
+    public soporte: SoporteService,            // CAMBIO 23
     public loadingController: LoadingController
   ) {}
 
@@ -100,16 +111,43 @@ export class AuthenticationPage implements OnInit {
     const hay = await this.biometriaSrvc.disponible();
     const usuario = await this.biometriaSrvc.usuarioRecordado();
     this.biometriaLista = hay && usuario !== '';
+    try {
+      this.caducada = sessionStorage.getItem('sesion_caducada') === '1';
+      sessionStorage.removeItem('sesion_caducada');
+    } catch (e) {}
   }
 
   // Rueda: abrirRueda/cerrarRueda (cerrarRueda en todos los caminos, con try/finally)
   async login(){
+    if (this.entrando) {
+      return;   // evita entrar dos veces si se pulsa varias veces
+    }
+    this.entrando = true;
+    this.caducada = false;
+    try {
+      await this.hacerLogin();
+    } finally {
+      this.entrando = false;
+    }
+  }
+
+  private async hacerLogin() {
     this.validate_data = true;
     this.sinConexion = false;   // CAMBIO 7
     this.mensajeLogin = '';     // CAMBIO 15.3: se limpia en cada intento
 
-    var id = +(this.login_params.user);
+    const escrito = String(this.login_params.user || '').trim();
     const password = this.login_params.password;
+    if (!escrito || !password) {
+      this.mensajeLogin = 'Escriba su usuario y su contraseña.';
+      return;
+    }
+    if (!/^\d+$/.test(escrito)) {
+      this.mensajeLogin = 'El usuario es un número. Revíselo, por favor.';
+      return;
+    }
+    this.login_params.user = escrito;
+    var id = +escrito;
 
     try {
       //Icono de carga de datos
@@ -135,10 +173,7 @@ export class AuthenticationPage implements OnInit {
         await this.cerrarRueda();
         this.validate_data = false;
         this.mensajeLogin = 'Usuario o contraseña incorrectos.';   // CAMBIO 15.3
-        this.login_params = {
-          user: '',
-          password: ''
-        };
+        this.login_params.password = '';   // se conserva el usuario: no hay que escribirlo otra vez
         return;
       }
 
@@ -198,12 +233,15 @@ export class AuthenticationPage implements OnInit {
 
   // CAMBIO 11: abre la sesión (es exactamente lo que antes estaba dentro de login())
   private async abrirSesion(usuario: string): Promise<void> {
+    // CAMBIO 22: si la sesión anterior quedó abierta (se cerró la app sin salir), se registra su cierre
+    await this.sessionSrvc.cerrarSesionAnterior();
     await this.storage.setString('record_id', usuario); // Línea IMPORTANTE
     this.runnerSrvc.guardarUsuario(usuario);   // CAMBIO 16: sin esperar, nunca bloquea el login
     this.storage.setObject('scrHeight', window.innerHeight);
     this.storage.setObject('scrWidth', window.innerWidth);
     // CAMBIO 14.3: si se llegó aquí pulsando un aviso, se va a esa pantalla; si no, al menú como siempre
     this.avisosSrvc.sesionAbierta = true;
+    this.sessionSrvc.marcarActividad(true);
     const destino = this.avisosSrvc.destinoPendiente;
     if (destino) {
       this.avisosSrvc.destinoPendiente = null;
@@ -222,11 +260,11 @@ export class AuthenticationPage implements OnInit {
     }
     const alert = await this.alertCntrl.create({
       header: 'Entrar más rápido',
-      message: 'La próxima vez puede entrar con el desbloqueo de su móvil (huella, cara o código), sin escribir la contraseña. ¿Quiere activarlo?',
+      message: 'La próxima vez puede entrar con su huella, su cara o el código del móvil, sin escribir la contraseña. ¿Quiere activarlo?',
       mode: 'ios',
       buttons: [
         { text: 'Ahora no', role: 'cancel' },
-        { text: 'Activar', handler: () => { this.biometriaSrvc.activar(usuario); } }
+        { text: 'Sí, activarlo', handler: () => { this.biometriaSrvc.activar(usuario); } }
       ]
     });
     await alert.present();
@@ -239,17 +277,36 @@ export class AuthenticationPage implements OnInit {
       this.biometriaLista = false;
       return;
     }
+    this.mensajeRapido = '';
     const ok = await this.biometriaSrvc.verificar();
-    if (ok) {
-      await this.abrirSesion(usuario);
+    if (!ok) {
+      this.mensajeRapido = 'No se ha podido comprobar. Inténtelo otra vez o entre con su usuario y contraseña.';
+      return;
     }
-    // Si no ha ido bien, simplemente se queda en el login para escribir la contraseña
+    this.entrando = true;
+    try {
+      await this.abrirSesion(usuario);
+    } finally {
+      this.entrando = false;
+    }
   }
 
   // CAMBIO 11: enlace "Dejar de usar acceso rápido"
   async dejarBiometria(): Promise<void> {
-    await this.biometriaSrvc.desactivar();
-    this.biometriaLista = false;
+    const alert = await this.alertCntrl.create({
+      mode: 'ios',
+      header: 'Dejar de usar el acceso rápido',
+      message: 'La próxima vez tendrá que escribir su usuario y su contraseña.',
+      buttons: [
+        { text: 'No, mantenerlo', role: 'cancel' },
+        { text: 'Sí, quitarlo', handler: async () => {
+          await this.biometriaSrvc.desactivar();
+          this.biometriaLista = false;
+          this.menuAyuda = false;
+        } }
+      ]
+    });
+    await alert.present();
   }
 
 }

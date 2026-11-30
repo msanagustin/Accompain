@@ -1,7 +1,7 @@
-<ion-header [translucent]="true">
+<ion-header>
   <ion-toolbar class="ppal-toolbar">
     <ion-buttons slot="start" class="close-buttons">
-      <ion-back-button text="" icon="arrow-back" color='light' defaultHref="../home"></ion-back-button>
+      <ion-back-button text="" aria-label="Volver" icon="arrow-back" color='light' defaultHref="../home"></ion-back-button>
     </ion-buttons>
     <ion-title>Perfil</ion-title>
   </ion-toolbar>
@@ -10,6 +10,8 @@
 
 
 <ion-content>
+  <app-tamano-letra></app-tamano-letra>
+
 
   <ion-item-divider>
     <ion-label>
@@ -31,12 +33,12 @@
 
       <ion-row>
         <ion-col class="profile-att" style="font-weight: bold;" size=5>Sexo</ion-col>
-        <ion-col size=7>{{ patient.sexo }}</ion-col>
+        <ion-col size=7>{{ patient.sexo === 'M' ? 'Mujer' : (patient.sexo === 'H' ? 'Hombre' : 'Sin datos') }}</ion-col>
       </ion-row>
 
       <ion-row>
         <ion-col class="profile-att" style="font-weight: bold;" size=5>Fecha de nacimiento</ion-col>
-        <ion-col size=7>{{ patient.nacimiento}}</ion-col>
+        <ion-col size=7>{{ patient.nacimiento || 'Sin datos' }}</ion-col>
       </ion-row>
 
       <!-- <ion-row>
@@ -56,12 +58,12 @@
     <ion-grid>
       <ion-row>
         <ion-col class="profile-att" style="font-weight: bold;" size=5>Tratamiento</ion-col>
-        <ion-col size=7>{{treatment.tratamiento}}</ion-col>
+        <ion-col size=7>{{ treatment?.tratamiento || 'Sin datos' }}</ion-col>
       </ion-row>
 
       <ion-row>
         <ion-col class="profile-att" style="font-weight: bold;" size=5>Fecha de inicio del tratamiento</ion-col>
-        <ion-col>{{treatment.fecha_tratamiento}}</ion-col>
+        <ion-col>{{ treatment?.fecha_tratamiento || 'Sin datos' }}</ion-col>
       </ion-row>
     </ion-grid>
   </ion-item>

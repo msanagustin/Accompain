@@ -8,6 +8,7 @@ import { QuestService } from 'src/app/services/quest/quest.service';
 import { PatientService } from 'src/app/services/patient/patient.service';
 import { Patient } from 'src/app/redcap_interfaces/patient';
 import { StorageService } from 'src/app/services/storage/storage.service';
+import { SoporteService } from 'src/app/services/soporte/soporte.service';   // CAMBIO 23
 import { GrupoCancerService } from 'src/app/services/grupo-cancer/grupo-cancer.service';   // CAMBIO 17
 import { INFO_CANCER, INFO_POR_TIPO, InfoCancer } from 'src/app/const/info-cancer';      // CAMBIO 17
 
@@ -40,7 +41,8 @@ export class InformationPage implements OnInit {
     private questSrvc: QuestService,
     private patientSrvc: PatientService,
     private storage: StorageService,
-    private grupoSrvc: GrupoCancerService   // CAMBIO 17
+    private grupoSrvc: GrupoCancerService,   // CAMBIO 17
+    public soporte: SoporteService   // CAMBIO 23
   ) {}
 
   // CAMBIO 17: número de diapositiva "x/total" sin escribirlo a mano.
@@ -58,7 +60,6 @@ export class InformationPage implements OnInit {
   //     this.questSrvc.getPatientData().then((data) => {
   //       // Asignar el valor de tipoPrimario dinámicamente desde los datos del paciente
   //       this.tipoPrimario = Array.isArray(data) ? data[0].tipo_primario : data.tipo_primario;
-  //       console.log("tipoPrimario:", this.tipoPrimario);
   //     });
   //   });
   // }

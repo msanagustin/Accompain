@@ -34,7 +34,6 @@ export class BpiService {
       })
     })
 
-    console.log('>> BpiService')
   }
 
   async getStorage(){

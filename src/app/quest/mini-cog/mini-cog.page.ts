@@ -90,7 +90,6 @@ export class MiniCogPage implements OnInit {
   }
   
   reproducirAudio() {
-    console.log(this.numero);
     const palabrasAudio = new Audio(`assets/audio/P${this.numero + 1}.mp3`);
   
     // Intenta reproducir el audio
@@ -167,7 +166,6 @@ export class MiniCogPage implements OnInit {
   iniciarTemporizador() {
     const tiempoLimite = 180000; // 3 minutos en milisegundos
     this.temporizador = setTimeout(() => {
-      console.log("El tiempo ha expirado.");
       this.alertaTiempo();
     }, tiempoLimite);
   }

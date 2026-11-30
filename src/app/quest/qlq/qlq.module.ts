@@ -8,8 +8,11 @@ import { QlqPageRoutingModule } from './qlq-routing.module';
 
 import { QlqPage } from './qlq.page';
 
+import { ComponentesModule } from 'src/app/components/componentes.module';   // CAMBIO 22
+
 @NgModule({
   imports: [
+    ComponentesModule,
     CommonModule,
     FormsModule,
     IonicModule,

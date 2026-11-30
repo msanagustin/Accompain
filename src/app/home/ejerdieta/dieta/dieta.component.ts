@@ -23,7 +23,6 @@ export class DietaComponent implements OnInit {
       this.questSrvc.getPatientData().then((data) => {
         // Asignar el valor de tipoPrimario dinámicamente desde los datos del paciente
         this.tipoPrimario = Array.isArray(data) ? data[0].tipo_primario : data.tipo_primario;
-        console.log("tipoPrimario:", this.tipoPrimario);
         this.nombreCancer = this.grupoSrvc.nombreCancer(this.tipoPrimario);
       });
     });

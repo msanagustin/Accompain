@@ -16,7 +16,10 @@ import { Router } from '@angular/router';
 import { AlertController, LoadingController } from '@ionic/angular';
 import { AuthenticationService } from '../services/authentication/authentication.service';
 import { DataService } from '../services/data/data.service';
-import { Sesion } from '../redcap_interfaces/sesion';
+import { SessionService } from '../services/session/session.service';
+import { DraftService } from '../services/draft/draft.service';
+import { QuestService } from '../services/quest/quest.service';
+import { AvisosService } from '../services/avisos/avisos.service';
 import { RunnerService } from '../services/runner/runner.service';   // CAMBIO 16
 import { GrupoCancerService } from '../services/grupo-cancer/grupo-cancer.service';   // CAMBIO 17.3
 
@@ -57,9 +60,13 @@ export class HomePage implements OnInit {
     private alertCntrl: AlertController,
     private loadingController: LoadingController,
     private runnerSrvc: RunnerService,   // CAMBIO 16
-    private grupoSrvc: GrupoCancerService   // CAMBIO 17.3
+    private grupoSrvc: GrupoCancerService,   // CAMBIO 17.3
+    private sessionSrvc: SessionService,   // CAMBIO 22
+    private draftSrvc: DraftService,
+    public questSrvc: QuestService,
+    private avisosSrvc: AvisosService
   ) {
-    this.segmentModel = "medicacion";
+    this.segmentModel = "eva";
     this.medicines = MEDICINES;
     this.todayDate = moment().format("DD-MM-YYYY");
   }
@@ -76,7 +83,7 @@ export class HomePage implements OnInit {
             this.num_registers= +(data2[0].num_registros);
           }
           // CAMBIO 12.1: se lee el último acceso ANTES de registrar el actual
-          this.cargarUltimoAcceso().then(() => this.postRegister(0));
+          this.cargarUltimoAcceso().then(() => this.postRegister());
         })
       })
   }
@@ -97,13 +104,25 @@ export class HomePage implements OnInit {
                               .format('DD/MM/YYYY HH:mm');
       }
     } catch (e) {
-      console.log('No se pudo cargar el último acceso', e);   // nunca bloquea la app
     }
   }
 
+  // CAMBIO 22: cada vez que se ve Inicio se actualiza lo que hay pendiente
+  cargadoPendientes = false;
   ionViewWillEnter() {
     this.getMed(null);
     this.getEva(null);
+    this.cargarPendientes();
+  }
+
+  async cargarPendientes(): Promise<void> {
+    try {
+      await this.questSrvc.actualizar();
+      this.cargadoPendientes = true;
+      this.avisosSrvc.reprogramar(this.questSrvc.periodos, this.questSrvc.indices, this.questSrvc.tipo_primario, this.questSrvc.getEnableInfo());
+    } catch (err) {
+      console.error('No se pudieron cargar los cuestionarios pendientes');
+    }
   }
 
   async getStorage(){
@@ -111,87 +130,22 @@ export class HomePage implements OnInit {
     this.id = +data;
 }
 
-async postRegister(action: number): Promise<void>{
-
-  var start: string;
-  var end: string
-    
-  if (action == 0){
-    start = moment().format("YYYY-MM-DD HH:mm:ss");
-    end = "";
-
-    var data: Sesion[] = [];
-
-    const elem: Sesion = {
+  // Registra el inicio de sesión
+  postRegister(): void {
+    const n = this.num_registers + 1;
+    this.dataSrvc.import([{
       record_id: this.id,
-      redcap_repeat_instrument: "seguimiento_inicio_de_sesin",
-      redcap_repeat_instance: this.num_registers+1,
-  
-      registro_accion: action,
-      fecha_inicio_sesion: start,
-      fecha_cerrar_sesion: end,
+      redcap_repeat_instrument: 'seguimiento_inicio_de_sesin',
+      redcap_repeat_instance: n,
+      registro_accion: 0,
+      fecha_inicio_sesion: moment().format('YYYY-MM-DD HH:mm:ss'),
+      fecha_cerrar_sesion: '',
       seguimiento_inicio_de_sesin_complete: 2
-    };
-    
-    data.push(elem);
-    
-    this.dataSrvc.import(data).subscribe((res) => {
-  
-      var data_register = [
-        {
-          record_id: this.id,
-          num_registros: this.num_registers+1
-        }
-      ];
-  
-      this.num_registers++;
-      
-      this.dataSrvc.import(data_register).subscribe((res) => {
-      })
-  
-    })
-  }else if (action == 1){
-    start = "";
-    end = moment().format("YYYY-MM-DD HH:mm:ss");
-
-    var data: Sesion[] = [];
-
-    const elem: Sesion = {
-      record_id: this.id,
-      redcap_repeat_instrument: "seguimiento_inicio_de_sesin",
-      redcap_repeat_instance: this.num_registers+1,
-  
-      registro_accion: action,
-      fecha_inicio_sesion: start,
-      fecha_cerrar_sesion: end,
-      seguimiento_inicio_de_sesin_complete: 2
-    };
-    
-    data.push(elem);
-    
-    this.dataSrvc.import(data).subscribe((res) => {
-  
-      var data_register = [
-        {
-          record_id: this.id,
-          num_registros: this.num_registers+1
-        }
-      ];
-  
-      this.num_registers++;
-      
-      this.dataSrvc.import(data_register).subscribe(async (res) => {
-        await this.cerrarRueda();
-        await this.runnerSrvc.borrarUsuario();   // CAMBIO 16: el segundo plano deja de consultar
-        await this.storage.clear();
-        // CAMBIO 21: se recarga la app entera. Los servicios guardan en memoria el paciente y sus contadores:
-        // sin recargar, quien entrase después podía guardar sus respuestas en la ficha del anterior.
-        window.location.replace('/');
-      }, () => this.cerrarRueda())   // si falla, la rueda no se queda abierta
-  
-    }, () => this.cerrarRueda())
+    }]).subscribe(() => {
+      this.num_registers = n;
+      this.dataSrvc.import([{ record_id: this.id, num_registros: n }]).subscribe(() => {}, () => {});
+    }, () => console.error('No se pudo registrar el inicio de sesión'));
   }
-}
 
   getPatient(event){
     this.patientSrvc.getPatient(this.id).subscribe(data => {
@@ -310,27 +264,27 @@ async postRegister(action: number): Promise<void>{
   }
 
   async presentLeaveAlert() {
+    const hayBorrador = await this.draftSrvc.hayAlguno();   // al salir se borra todo lo guardado en el móvil
     const alert = await this.alertCntrl.create({
-      cssClass: 'my-custom-class',
       header: 'Cerrar sesión',
-      message: '¿Desea finalizar la sesión?',
-      mode:'ios',
+      message: hayBorrador ? 'Tiene un cuestionario a medias. Si sale, se borrarán esas respuestas.' : '¿Quiere salir de la aplicación?',
+      mode: 'ios',
       buttons: [
-        {
-          text: 'Permanecer',
-          role: 'cancel',
-          cssClass: 'secondary',
-        }, {
-          text: 'Salir',
-          handler: () => {
-            this.abrirRueda('Cerrando sesión..');
-            this.postRegister(1);
-          }
-        }
+        { text: 'Quedarme', role: 'cancel' },
+        { text: 'Salir', handler: () => { this.salir(); } }
       ]
     });
-
     await alert.present();
+  }
+
+  // CAMBIO 22: funciona también sin conexión (el cierre se registra en el siguiente inicio de sesión)
+  private async salir(): Promise<void> {
+    await this.abrirRueda('Cerrando sesión…');
+    await this.runnerSrvc.borrarUsuario();   // CAMBIO 16: el segundo plano deja de consultar
+    await this.sessionSrvc.salir(this.id);
+    await this.cerrarRueda();
+    // CAMBIO 21: se recarga la app entera, para que no quede en memoria nada de este paciente
+    window.location.replace('/');
   }
 
   // ===== Rueda de carga: se guarda la referencia y se cierra siempre con cerrarRueda() =====

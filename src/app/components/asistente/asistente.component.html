@@ -1,0 +1,68 @@
+<ion-header>
+  <ion-toolbar class="ppal-toolbar">
+    <ion-buttons slot="start" class="close-buttons">
+      <button type="button" class="volver" aria-label="Salir del cuestionario" (click)="salir.emit()"><ion-icon name="close"></ion-icon></button>
+    </ion-buttons>
+    <ion-title>{{ titulo }}</ion-title>
+  </ion-toolbar>
+  <div class="avance" *ngIf="paso">
+    <div class="barra" role="progressbar" [attr.aria-valuenow]="(progreso * 100) | number:'1.0-0'" aria-valuemin="0" aria-valuemax="100" aria-label="Progreso">
+      <div [style.width.%]="progreso * 100"></div>
+    </div>
+    <span>{{ enResumen ? 'Último paso' : paso.rotulo + ' de ' + principales }}</span>
+  </div>
+</ion-header>
+
+<ion-content>
+  <div class="cuerpo" *ngIf="paso">
+    <ng-container *ngIf="!enResumen">
+      <h1 #cabecera tabindex="-1">{{ paso.texto }}</h1>
+      <p class="ayuda" *ngIf="paso.ayuda">{{ paso.ayuda }}</p>
+
+      <div class="opciones" *ngIf="paso.tipo === 'opciones'" role="radiogroup" [attr.aria-label]="paso.texto">
+        <button type="button" role="radio" class="opcion" *ngFor="let o of paso.opciones"
+          [class.elegida]="respuestas[paso.campo] === o.redcap_value" [attr.aria-checked]="respuestas[paso.campo] === o.redcap_value"
+          (click)="elegir(o.redcap_value)">
+          <ion-icon [name]="respuestas[paso.campo] === o.redcap_value ? 'checkmark-circle' : 'ellipse-outline'" aria-hidden="true"></ion-icon>
+          <span>{{ o.option }}</span>
+        </button>
+      </div>
+
+      <div class="numeros" *ngIf="paso.tipo === 'numeros'" role="radiogroup" [attr.aria-label]="paso.texto">
+        <button type="button" role="radio" *ngFor="let o of paso.opciones"
+          [class.elegido]="respuestas[paso.campo] === o.redcap_value" [attr.aria-checked]="respuestas[paso.campo] === o.redcap_value"
+          (click)="elegir(o.redcap_value)">{{ o.option }}</button>
+      </div>
+
+      <ion-textarea *ngIf="paso.tipo === 'texto'" class="texto" rows="2" autoGrow="true" placeholder="Escriba aquí"
+        [attr.aria-label]="paso.texto" [value]="respuestas[paso.campo] || ''" (ionChange)="escribir($event.detail.value)"></ion-textarea>
+    </ng-container>
+
+    <!-- BPI: mapa del cuerpo. Va siempre en la página (oculto) porque se pinta sobre sus círculos -->
+    <div [hidden]="paso.tipo !== 'cuerpo'"><ng-content></ng-content></div>
+
+    <ng-container *ngIf="enResumen">
+      <h1 #cabecera tabindex="-1">{{ faltan.length === 0 ? 'Ya ha terminado' : (faltan.length === 1 ? 'Queda 1 pregunta sin contestar' : 'Quedan ' + faltan.length + ' preguntas sin contestar') }}</h1>
+      <p class="ayuda" *ngIf="faltan.length === 0">Pulse "Enviar" para que su equipo médico reciba las respuestas. Si quiere cambiar algo, pulse "Atrás".</p>
+      <p class="ayuda" *ngIf="faltan.length > 0">{{ permiteVacias ? 'Puede contestar ahora, pulsando encima, o enviarlo así.' : 'Pulse encima para contestar.' }}</p>
+      <button type="button" class="falta" *ngFor="let f of faltan" (click)="ir(f.i)">
+        <span><b>{{ f.p.rotulo }}</b><br>{{ f.p.texto }}</span>
+        <ion-icon name="chevron-forward" aria-hidden="true"></ion-icon>
+      </button>
+    </ng-container>
+
+    <p class="aviso" role="alert" *ngIf="aviso"><ion-icon name="alert-circle" aria-hidden="true"></ion-icon> {{ aviso }}</p>
+  </div>
+</ion-content>
+
+<ion-footer class="pie" *ngIf="paso">
+  <div class="botonera">
+    <ion-button mode="ios" fill="outline" size="large" [disabled]="indice === 0 || enviando" (click)="anterior()">Atrás</ion-button>
+    <ion-button mode="ios" size="large" class="principal" *ngIf="!enResumen" (click)="siguiente()">
+      {{ !contestado(paso) && permiteVacias ? 'Saltar' : 'Siguiente' }}
+    </ion-button>
+    <ion-button mode="ios" size="large" class="principal" *ngIf="enResumen" [disabled]="enviando || (faltan.length > 0 && !permiteVacias)" (click)="enviar.emit()">
+      <ion-spinner *ngIf="enviando" name="crescent"></ion-spinner>{{ enviando ? 'Enviando…' : 'Enviar' }}
+    </ion-button>
+  </div>
+</ion-footer>

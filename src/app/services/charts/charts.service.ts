@@ -22,7 +22,6 @@ export class ChartService {
 
   constructor(private http: HttpClient) {
     this.body_export = BODYEXPORT_REPORT;
-    console.log('>> ChartService')
   }
 
 

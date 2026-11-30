@@ -41,7 +41,6 @@
 //       return;
 //     }
 //     this.id = +data;
-//     console.log("ID cargado desde almacenamiento:", this.id);
 //   }
 //   // async getStorage(){
 //   //   const data = await this.storage.getString('record_id');
@@ -148,7 +147,6 @@ export class QlqbrService {
   //   for (var key in qlqbr_form) {
   //     data[0][key] = qlqbr_form[key];
   //   }
-  //   console.log('[DEBUG QLQBR] Datos que se van a enviar a RedCap:', JSON.stringify(data, null, 2));
 
 
   //   this.dataSrvc.import(data).subscribe((res) => {

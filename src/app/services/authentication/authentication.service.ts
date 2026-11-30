@@ -11,7 +11,6 @@ export class AuthenticationService {
   constructor(
     private dataSrvc: DataService
   ) {
-    console.log('>> AuthenticationService')
   }
 
   getUser(id: number): Observable<any>{

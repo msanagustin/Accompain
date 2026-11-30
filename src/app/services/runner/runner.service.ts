@@ -24,7 +24,6 @@ export class RunnerService {
         details: { id, url: environment.redcapUrl, token: environment.redcapToken }
       });
     } catch (e) {
-      console.log('Runner: no se pudo guardar el usuario', e);
     }
   }
 
@@ -36,7 +35,6 @@ export class RunnerService {
     try {
       await BackgroundRunner.dispatchEvent({ label: this.LABEL, event: 'borrarUsuario', details: {} });
     } catch (e) {
-      console.log('Runner: no se pudo borrar el usuario', e);
     }
   }
 }

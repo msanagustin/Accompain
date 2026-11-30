@@ -64,7 +64,6 @@ export class MedicationComponent implements OnInit {
       this.medication_list = data;
       this.medication = data; // ✅ SOLUCIÓN
       this.units = this.generateRange(1, 5);
-      console.log(this.medication);
     });
   }
 

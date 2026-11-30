@@ -8,12 +8,45 @@ const CAMPOS = [
   ['control_bpi', 'BPI'], ['control_qlq', 'QLQ-C30'], ['control_sintomas', 'Síntomas'],
   ['control_mini_cog', 'Mini-Cog'], ['control_qlqbr', 'QLQ-BR23'],
   ['control_sintomasmama', 'Síntomas'], ['control_estetica', 'Valoración estética'],
-  ['control_feedback', 'Feedback']
+  ['control_feedback', 'Feedback'], ['control_modulo', 'Cuestionario específico']
 ];
 
 function leer(clave) {
   const r = CapacitorKV.get(clave);
   return r && r.value ? r.value : '';
+}
+
+async function consultar(url, token, id, formulario) {
+  const params = {
+    token: token, content: 'record', format: 'json', type: 'flat',
+    rawOrLabel: 'raw', returnFormat: 'json',
+    records: JSON.stringify(Number(id)), forms: formulario
+  };
+  const body = Object.keys(params)
+    .map(k => encodeURIComponent(k) + '=' + encodeURIComponent(params[k]))
+    .join('&');
+  const resp = await fetch(url, {
+    method: 'POST',
+    headers: { 'Content-Type': 'application/x-www-form-urlencoded' },
+    body: body
+  });
+  return resp.json();
+}
+
+// CAMBIO 22: avisa si hay más mensajes sin leer que la última vez. Texto neutro, sin contenido.
+async function comprobarMensajes(url, token, id) {
+  const filas = await consultar(url, token, id, 'mensajes');
+  const sinLeer = (Array.isArray(filas) ? filas : []).filter(m => m.mensaje_leido === '0').length;
+  const previo = leer('mensajes_previo');
+  CapacitorKV.set('mensajes_previo', String(sinLeer));
+  if (previo !== '' && sinLeer > Number(previo)) {
+    CapacitorNotifications.schedule([{
+      id: 5001,
+      title: 'Accompain',
+      body: 'Tiene un mensaje nuevo. Entre en la aplicación para leerlo.',
+      scheduleAt: new Date(Date.now() + 5000)
+    }]);
+  }
 }
 
 // La app guarda aquí el número de paciente (y dónde consultar) al iniciar sesión
@@ -33,6 +66,7 @@ addEventListener('borrarUsuario', (resolve, reject) => {
     CapacitorKV.remove('redcap_url');
     CapacitorKV.remove('redcap_token');
     CapacitorKV.remove('estado_previo');
+    CapacitorKV.remove('mensajes_previo');
     resolve();
   } catch (e) { reject(e); }
 });
@@ -44,28 +78,16 @@ addEventListener('comprobarCuestionarios', async (resolve, reject) => {
     const token = leer('redcap_token');
     if (!id || !url || !token) { resolve(); return; }      // nadie ha iniciado sesión
 
-    const params = {
-      token: token, content: 'record', format: 'json', type: 'flat',
-      rawOrLabel: 'raw', returnFormat: 'json',
-      records: JSON.stringify(Number(id)), forms: 'control_cuestionarios'
-    };
-    const body = Object.keys(params)
-      .map(k => encodeURIComponent(k) + '=' + encodeURIComponent(params[k]))
-      .join('&');
-
-    const resp = await fetch(url, {
-      method: 'POST',
-      headers: { 'Content-Type': 'application/x-www-form-urlencoded' },
-      body: body
-    });
-    const datos = await resp.json();
+    const datos = await consultar(url, token, id, 'control_cuestionarios');
     const fila = Array.isArray(datos) ? datos[0] : null;
     if (!fila) { console.log('Runner: sin datos de control'); resolve(); return; }
+
+    try { await comprobarMensajes(url, token, id); } catch (e) { console.error('Runner: mensajes'); }
 
     // Solo cuenta si el médico ha activado el control manual (igual que quest.service.ts)
     const manual = fila.control_manual !== undefined && fila.control_manual !== '' && fila.control_manual !== '0';
     const abiertos = {};
-    CAMPOS.forEach(([campo]) => { abiertos[campo] = manual && fila[campo] === '1'; });
+    CAMPOS.forEach(([campo]) => { abiertos[campo] = (manual || campo === 'control_feedback') && fila[campo] === '1'; });
 
     const previoRaw = leer('estado_previo');
     const previo = previoRaw ? JSON.parse(previoRaw) : null;

@@ -1,7 +1,7 @@
-<ion-header [translucent]="true">
+<ion-header>
   <ion-toolbar class="ppal-toolbar">
     <ion-buttons slot="start" class="close-buttons">
-      <ion-back-button text="" icon="arrow-back" color='light' defaultHref="./home"></ion-back-button>
+      <ion-back-button text="" aria-label="Volver" icon="arrow-back" color='light' defaultHref="./home"></ion-back-button>
     </ion-buttons>
     <ion-title>Información médica</ion-title>
   </ion-toolbar>
@@ -214,7 +214,7 @@
         <ion-chip><ion-label>{{ num(10) }}</ion-label></ion-chip>
         <img src="assets/img/serviciotecnico.jpeg" alt="Imagen de servicio técnico" style="width:350px;height:350px;">
         <h3 class="titulo-centrado"><b>Contacto ayuda técnica Accompain:</b></h3>
-        <a href="mailto:inc_accompain.hrc@salud.madrid.org">inc_accompain.hrc@salud.madrid.org</a>
+        <a role="button" tabindex="0" class="enlace-correo" (click)="soporte.escribir()">inc_accompain.hrc@salud.madrid.org</a>
         <br>
         <br>
         <!-- CAMBIO 12.2 -->

@@ -1,28 +1,9 @@
-<ion-header [translucent]="true">
-  <ion-toolbar class="ppal-toolbar">
-    <ion-title>Historia de dolor</ion-title>
-    <ion-buttons slot="start" class="close-buttons" (click)="leaveQuest()">
-      <ion-icon class="back-icon" name="arrow-back"></ion-icon>
-    </ion-buttons>
-  </ion-toolbar>
-</ion-header>
-
-<ion-content>
-  <ion-text *ngFor="let bpi of bpi_questions">
-    <h4>Pregunta {{bpi.id}}:</h4>
-    <p>{{bpi.question}}</p>
-    
-    <!-- Preguntas 1,3-30 -->
-    <ion-select *ngIf="bpi.id !== 2" mode="ios" placeholder="{{bpi.label}}" interface="popover"
-    [(ngModel)]="bpi_form[bpi.redcap_value]" name="{{bpi.redcap_value}}">
-      <ion-select-option *ngFor="let answer of bpi.answers" [value]="answer.redcap_value">
-        {{answer.option}}
-      </ion-select-option>
-    </ion-select>
-    
-    <!-- Pregunta 2 -->
-    <ion-item *ngIf="bpi.id === 2" lines="none">
-      <svg class="svg" viewBox="0 0 431 412">
+<app-asistente [titulo]="titulo" [preguntas]="preguntas" [respuestas]="respuestas" [permiteVacias]="permiteVacias"
+  [enviando]="enviando" [indice]="indice" [cuerpoCompleto]="body_form.length > 0 || sinDolor"
+  (cambio)="alCambiar($event)" (enviar)="enviar()" (salir)="salir()">
+  <ion-button mode="ios" expand="block" size="large" class="ampliar" (click)="openBodyModal()">
+    <ion-icon slot="start" name="expand-outline"></ion-icon>Ampliar el cuerpo</ion-button>
+  <svg class="svg" viewBox="0 0 431 412">
         <defs>
           <pattern id="massImage" patternUnits="userSpaceOnUse" width="431" height="412">
             <image href="../../assets/img/painmap_male_411.png" x="0" y="0" width="431" height="412" />
@@ -41,19 +22,11 @@
           ></circle>
         </g>
       </svg>
-    </ion-item>
-    <ion-button *ngIf="bpi.id === 2" mode="ios" style="font-weight: bold;" class="send-button" color="secondary" expand="block" size="large" (click)="openBodyModal()">AMPLIAR CUERPO</ion-button>
-  </ion-text>
-
-  <!-- ================== -->
-
-  <ion-list>
-    <ion-row>
-      <ion-col>
-        <ion-button mode="ios" style="font-weight: bold;" class="send-button" expand="block" size="large"
-        (click)="postBpiForm()">ENVIAR CUESTIONARIO</ion-button>
-      </ion-col>
-    </ion-row>
-  </ion-list>
-
-</ion-content>
+  <ul class="zonas" *ngIf="body_form.length > 0">
+    <li *ngFor="let z of body_form"><span>{{ z.name }}</span> <b>{{ z.pain }} de 5</b></li>
+  </ul>
+  <button type="button" class="sin-dolor" [class.elegida]="sinDolor" [attr.aria-pressed]="sinDolor" (click)="marcarSinDolor()">
+    <ion-icon [name]="sinDolor ? 'checkmark-circle' : 'ellipse-outline'" aria-hidden="true"></ion-icon>
+    <span>No tengo dolor en ninguna zona</span>
+  </button>
+</app-asistente>

@@ -29,7 +29,6 @@ export class EvaService {
         }
       })
     })
-    console.log('>> EvaService')
   }
 
   async getStorage(){

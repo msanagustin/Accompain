@@ -26,7 +26,6 @@ export class PatientService {
   ) {
     this.treatment = {};
     this.treated_parts = [];
-    console.log('>> PatientService')
   }
 
   getPatient(id: number): Observable<Patient> {
@@ -71,7 +70,6 @@ export class PatientService {
 
     return this.dataSrvc.export(record, forms, fields).pipe(
       tap((response) => {
-        console.log("Respuesta completa de getPatient:", response);
   })
  );
 }

@@ -1,69 +1,8 @@
-ion-text {
-    font-family: 'Poppins', sans-serif;
-}
-
-h5 {
-    //font-weight: bold;
-    font-style: italic;
-    margin-top: 20px;
-    margin-right: 3%;
-    margin-left: 3%;
-    color: red
-}
-
-h4 {
-    font-weight: bold;
-    margin-top: 20px;
-    margin-right: 3%;
-    margin-left: 3%;
-}
-
-p {
-    margin-top: 10px;
-    margin-right: 3%;
-    margin-left: 3%;
-    font-size: 120%;
-}
-
-
-ion-select {
-    margin-top: 10px;
-    margin-right: 4%;
-    margin-left: 4%;
-
-    background-color: #ebebeb44;
-}
-
-ion-item {
-    margin-top: 10px;
-    margin-right: 5%;
-    margin-left: 5%;
-}
-
-.image-map{
-    display: block;
-    margin-left: auto;
-    margin-right: auto;
-}
-
-ion-col{
-  margin: auto;
-}
-
-ion-range {
-  padding: inherit;
-  margin-left: 20px;
-  margin-right: 20px;
-}
-
-.legend-table {
-    margin-left: 20px;
-    margin-right: 20px;
-}
-
-.legend-table-header{
-    font-size: 15px;
-    text-align: center;
-    
-    border-radius: 4px;
-}
+.svg { width: 100%; height: auto; }
+.ampliar { min-height: 52px; font-weight: 700; margin-bottom: 8px; }
+.zonas { list-style: none; padding: 0; margin: 12px 0;
+  li { display: flex; justify-content: space-between; gap: 12px; padding: 12px 14px; margin-bottom: 8px; border-radius: 12px; background: #eef4f9; color: #12303a; font-size: 18px; } }
+.sin-dolor { display: flex; align-items: center; gap: 14px; width: 100%; min-height: 62px; padding: 12px 16px; margin-top: 8px;
+  border: 2px solid #b9cfdf; border-radius: 16px; background: #fff; color: #12303a; font-size: 20px; text-align: left;
+  ion-icon { font-size: 28px; flex: none; color: #5c7d94; }
+  &.elegida { border-color: #1f6391; background: #e3eff8; font-weight: 700; ion-icon { color: #1f6391; } } }

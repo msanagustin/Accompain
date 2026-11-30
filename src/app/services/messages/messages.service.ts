@@ -22,7 +22,6 @@ export class MessagesService {
     private dataSrvc: DataService,
     private storage: StorageService
   ) {
-    console.log('>> MessageService')
   }
 
   async getStorage(){

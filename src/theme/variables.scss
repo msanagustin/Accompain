@@ -7,12 +7,12 @@
   --accompain-verde-ejercicio: #2a9d8f;
 
   /** primary **/
-  --ion-color-primary: #3880ff;
-  --ion-color-primary-rgb: 56, 128, 255;
+  --ion-color-primary: #1f6391;
+  --ion-color-primary-rgb: 31, 99, 145;
   --ion-color-primary-contrast: #ffffff;
   --ion-color-primary-contrast-rgb: 255, 255, 255;
-  --ion-color-primary-shade: #3171e0;
-  --ion-color-primary-tint: #4c8dff;
+  --ion-color-primary-shade: #1b577f;
+  --ion-color-primary-tint: #35739c;
 
   /** secondary **/
   --ion-color-secondary: #3dc2ff;
@@ -31,8 +31,8 @@
   --ion-color-tertiary-tint: #6370ff;
 
   /** success **/
-  --ion-color-success: #2dd36f;
-  --ion-color-success-rgb: 45, 211, 111;
+  --ion-color-success: #1e7e34;
+  --ion-color-success-rgb: 30, 126, 52;
   --ion-color-success-contrast: #ffffff;
   --ion-color-success-contrast-rgb: 255, 255, 255;
   --ion-color-success-shade: #28ba62;
@@ -47,8 +47,8 @@
   --ion-color-warning-tint: #ffca22;
 
   /** danger **/
-  --ion-color-danger: #eb445a;
-  --ion-color-danger-rgb: 235, 68, 90;
+  --ion-color-danger: #b00020;
+  --ion-color-danger-rgb: 176, 0, 32;
   --ion-color-danger-contrast: #ffffff;
   --ion-color-danger-contrast-rgb: 255, 255, 255;
   --ion-color-danger-shade: #cf3c4f;
@@ -63,8 +63,8 @@
   --ion-color-dark-tint: #383a3e;
 
   /** medium **/
-  --ion-color-medium: #92949c;
-  --ion-color-medium-rgb: 146, 148, 156;
+  --ion-color-medium: #5c6b75;
+  --ion-color-medium-rgb: 92, 107, 117;
   --ion-color-medium-contrast: #ffffff;
   --ion-color-medium-contrast-rgb: 255, 255, 255;
   --ion-color-medium-shade: #808289;
@@ -79,7 +79,8 @@
   --ion-color-light-tint: #f5f6f9;
 }
 
-@media (prefers-color-scheme: dark) {
+// CAMBIO 22: la app se diseñó en claro. Con el modo oscuro del móvil quedaba texto claro sobre fondo claro.
+@media not all {
   /*
    * Dark Colors
    * -------------------------------------------

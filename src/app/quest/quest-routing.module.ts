@@ -2,7 +2,6 @@ import { NgModule } from '@angular/core';
 import { RouterModule, Routes } from '@angular/router';
 import { QuestPage } from './quest.page';
 
-console.log("HOLA 1")
 
 const routes: Routes = [
   {
@@ -43,7 +42,6 @@ const routes: Routes = [
   }
 ];
 
-console.log("ADIOS 1")
 
 @NgModule({
   imports: [RouterModule.forChild(routes)],

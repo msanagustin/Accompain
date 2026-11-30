@@ -122,7 +122,7 @@ export class AvisosService {
   }
 
   // periodos:    las fechas 'dd/MM/yyyy' que calcula quest.service.ts (fechas())
-  // numQuest:    cuántas veces ha hecho cada cuestionario [BPI, QLQ, Síntomas, MiniCog, QLQ-BR23, Síntomas mama, Estética, Feedback, Módulo EORTC]
+  // numQuest:    (CAMBIO 22) posición de la apertura que le toca a cada cuestionario [BPI, QLQ, Síntomas, MiniCog, QLQ-BR23, Síntomas mama, Estética, Feedback, Módulo EORTC]
   // tipoPrimario: 8 = mama
   // abiertos:    (CAMBIO 15.4) qué cuestionarios están habilitados, mismo orden que numQuest (getEnableInfo())
   async reprogramar(periodos: string[], numQuest: number[], tipoPrimario: any, abiertos?: boolean[]): Promise<void> {
@@ -132,7 +132,6 @@ export class AvisosService {
 
     try {
       if (!(await this.tienePermiso())) {
-        console.warn('Avisos: sin permiso de notificaciones, no se programa nada');
         return;
       }
 
@@ -194,7 +193,6 @@ export class AvisosService {
           body: AVISOS.textoRecordatorio(nombresAdelantados),
           schedule: { at: momento.toDate() }
         });
-        console.log('Avisos: abiertos antes por el médico:', nombresAdelantados);
       }
 
       // 3) Se crean los avisos de cada fecha
@@ -227,11 +225,6 @@ export class AvisosService {
       if (lista.length > 0) {
         await LocalNotifications.schedule({ notifications: lista });
       }
-      console.log('Avisos programados:', lista.length);
-
-      // Para comprobar cuándo saltarán: se escribe cada uno en Logcat (filtra por "Aviso programado")
-      const prog = await LocalNotifications.getPending();
-      prog.notifications.forEach(n => console.log('Aviso programado:', n.id, n.schedule && n.schedule.at, '|', n.body));
     } catch (err) {
       // Un fallo en los avisos nunca debe afectar al resto de la app
       console.error('Avisos: error al programar', err);
@@ -252,7 +245,6 @@ export class AvisosService {
           schedule: { at: moment().add(AVISOS.minutosPrueba, 'minutes').toDate() }
         }]
       });
-      console.log('Aviso de prueba programado');
     } catch (err) {
       console.error('Avisos: error en el aviso de prueba', err);
     }

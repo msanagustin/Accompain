@@ -1,121 +1,61 @@
-<ion-header [translucent]="true">
+<ion-header>
   <ion-toolbar class="ppal-toolbar">
-    <ion-title>Menú principal</ion-title>
-    <ion-buttons slot="end" class="toolbar-buttons" (click)="logout()">
-      <ion-icon class="logout-icon" name="log-out-outline"></ion-icon>
-    </ion-buttons>
+    <ion-title>Inicio</ion-title>
+    <ion-buttons slot="start"><button type="button" class="icono" aria-label="Mi perfil" [routerLink]="['/profile']"><ion-icon name="person-circle-outline"></ion-icon></button></ion-buttons>
+    <ion-buttons slot="end"><button type="button" class="icono salir" aria-label="Cerrar sesión" (click)="logout()"><ion-icon name="log-out-outline"></ion-icon><span>Salir</span></button></ion-buttons>
   </ion-toolbar>
 </ion-header>
 
-<ion-content [scrollY]="false" [fullscreen]="true">
-
-  <ion-refresher slot="fixed" (ionRefresh)="[getPatient($event), getEva($event), getMed($event)]">
+<ion-content>
+  <ion-refresher slot="fixed" (ionRefresh)="[getPatient($event), getEva($event), getMed($event), cargarPendientes()]">
     <ion-refresher-content></ion-refresher-content>
   </ion-refresher>
 
-  <!-- ✅ Saludo + botón de perfil + imagen alineados -->
-  <ion-item lines="none">
-    <!-- Contenedor con saludo + botón de perfil -->
-    <ion-grid class="home-info" style="display: flex; align-items: center;">
-      <ion-row style="align-items: center;">
-        <ion-col size="auto" style="display: flex; align-items: center;">
-          <div>
-            <div class="home-name">Hola {{patient.nombre}}</div>
-            <div class="home-date"><b>Fecha de hoy: &nbsp;</b>{{todayDate}}</div>
-            <div class="home-ultimo-acceso" *ngIf="ultimoAcceso">Último acceso: {{ultimoAcceso}}</div>   <!-- CAMBIO 12.1 -->
-          </div>
-          <!-- Botón redondo con icono de perfil -->
-          <ion-button fill="solid" shape="round" class="profile-button" [routerLink]="['/profile']">
-            <ion-icon name="person-outline"></ion-icon>
-          </ion-button>
-        </ion-col>
-      </ion-row>
-    </ion-grid>
-  
-    <!-- Logo a la derecha como antes -->
-    <ion-thumbnail slot="end">
-      <img src="assets/img/logo2.jpeg" alt="Logo Accompain" style="width:65px;height:65px;">
-    </ion-thumbnail>
-  </ion-item>
+  <div class="pagina">
+    <div class="saludo">
+      <div>
+        <h1>Hola<ng-container *ngIf="patient?.nombre">, {{ patient.nombre }}</ng-container></h1>
+        <p class="acceso" *ngIf="ultimoAcceso">Último acceso: {{ ultimoAcceso }}</p>   <!-- CAMBIO 12.1 -->
+      </div>
+      <img src="assets/img/logo2.jpeg" alt="">
+    </div>
 
-  <ion-grid>
+    <!-- CAMBIO 22: lo primero, qué tiene que hacer hoy -->
+    <button type="button" class="hoy" [class.nada]="questSrvc.pendientes.length === 0" *ngIf="cargadoPendientes" [routerLink]="['/tabs/quest']">
+      <ion-icon [name]="questSrvc.pendientes.length > 0 ? 'clipboard-outline' : 'checkmark-circle'" aria-hidden="true"></ion-icon>
+      <span *ngIf="questSrvc.pendientes.length === 0">Hoy no tiene cuestionarios pendientes</span>
+      <span *ngIf="questSrvc.pendientes.length > 0">
+        {{ questSrvc.pendientes.length === 1 ? 'Hoy tiene 1 cuestionario' : 'Hoy tiene ' + questSrvc.pendientes.length + ' cuestionarios' }}
+        <small>Pulse aquí para empezar</small></span>
+      <ion-icon class="flecha" name="chevron-forward" aria-hidden="true"></ion-icon>
+    </button>
 
-    <!-- CAMBIO 17.3 / 18.2: una sola fila para todos; la configuración (grupos-cancer.ts) decide si hay Dieta y Ejercicio -->
-    <ion-row>
-      <ion-col [size]="tarjetas.includes('dieta_ejercicio') ? 6 : 12">
-        <ion-card class="information-card" [routerLink]="['information']">
-          <ion-card-content>
-            <ion-icon size="large" name="bag-add-outline"></ion-icon>
-            <ion-card-title>Información</ion-card-title>
-          </ion-card-content>
-        </ion-card>
-      </ion-col>
-    
-      <ion-col size="6" *ngIf="tarjetas.includes('dieta_ejercicio')">
-        <ion-card class="ejerdieta-card" [routerLink]="['ejerdieta']">
-          <ion-card-content>
-            <ion-icon size="large" name="fitness-outline"></ion-icon>
-            <ion-card-title>Dieta y Ejercicio</ion-card-title>
-          </ion-card-content>
-        </ion-card>
-      </ion-col>
-    </ion-row>
-  <!-- Tarjetas -->
-    <ion-row>
-      <ion-col size="12">
-        <ion-card class="diary-card" [routerLink]="['diary']">
-          <ion-card-content>
-            <ion-icon size="large" name="add-circle-outline"></ion-icon>
-            <ion-card-title>Diario de dolor</ion-card-title>
-          </ion-card-content>
-        </ion-card>
-      </ion-col>
-    </ion-row>
+    <button type="button" class="baldosa diario" [routerLink]="['diary']">
+      <ion-icon name="add-circle-outline" aria-hidden="true"></ion-icon>
+      <span>Anotar mi dolor o medicación<small>Diario de dolor</small></span>
+    </button>
 
-  </ion-grid>
+    <!-- CAMBIO 17.3 / 18.2: la configuración (grupos-cancer.ts) decide si hay Dieta y Ejercicio -->
+    <div class="pareja">
+      <button type="button" class="baldosa info" [routerLink]="['information']">
+        <ion-icon name="book-outline" aria-hidden="true"></ion-icon><span>Información</span></button>
+      <button type="button" class="baldosa dieta" *ngIf="tarjetas.includes('dieta_ejercicio')" [routerLink]="['ejerdieta']">
+        <ion-icon name="fitness-outline" aria-hidden="true"></ion-icon><span>Dieta y ejercicio</span></button>
+    </div>
 
-  <ion-segment mode="ios" scrollable="true" [(ngModel)]="segmentModel" size="12">
-    <ion-segment-button value="eva">
-      <ion-label style="font-weight: bold; font-size: 110%;">Nivel de dolor</ion-label>
-    </ion-segment-button>
-    <ion-segment-button value="medicacion">
-      <ion-label style="font-weight: bold; font-size: 110%;">Rescates</ion-label>
-    </ion-segment-button>
-  </ion-segment>
+    <h2>Mis últimos registros</h2>
+    <div class="selector" role="tablist">
+      <button type="button" role="tab" [class.elegido]="segmentModel === 'eva'" [attr.aria-selected]="segmentModel === 'eva'" (click)="segmentModel = 'eva'">Dolor</button>
+      <button type="button" role="tab" [class.elegido]="segmentModel === 'medicacion'" [attr.aria-selected]="segmentModel === 'medicacion'" (click)="segmentModel = 'medicacion'">Medicación</button>
+    </div>
 
-
-<div class="scrollable-table">
-  <ion-grid class="results-table" *ngIf="segmentModel === 'eva'">
-    <ion-row class="results-table-header">
-      <ion-col size="6" style="font-weight: bold; font-size: 100%;">Fecha</ion-col>
-      <ion-col size="6" style="font-weight: bold; font-size: 100%;">Nivel de dolor</ion-col>
-    </ion-row>
-    <ion-row class="table-body" *ngFor="let eva_entry of last_eva_forms">
-      <ion-col size="6">{{eva_entry.fecha_eva}}</ion-col>
-      <ion-col size="6">{{eva_entry.eva}}</ion-col>
-    </ion-row>
-    <ion-row *ngIf="last_eva_forms && last_eva_forms.length == 0">
-      <ion-item id="mensaje" class="ion-text-wrap" lines="none">Aún no existen registros de dolor (EVA)</ion-item>
-    </ion-row>
-  </ion-grid>
-</div>
-
-<div class="scrollable-table">
-  <ion-grid class="results-table" *ngIf="segmentModel === 'medicacion'">
-    <ion-row class="results-table-header">
-      <ion-col size="4" style="font-weight: bold; font-size: 100%;">Fecha</ion-col>
-      <ion-col size="5" style="font-weight: bold; font-size: 100%;">Medicamento</ion-col>
-      <ion-col size="3" style="font-weight: bold; font-size: 100%;">Uds.</ion-col>
-    </ion-row>
-    <ion-row class="table-body" *ngFor="let med_entry of last_medication_forms">
-      <ion-col size="4">{{med_entry.fecha_med}}</ion-col>
-      <ion-col size="5">{{med_entry.name}}</ion-col>
-      <ion-col size="3">{{med_entry.units}}</ion-col>
-    </ion-row>
-    <ion-row *ngIf="last_medication_forms && last_medication_forms.length == 0">
-      <ion-item id="mensaje2" class="ion-text-wrap" lines="none">Aún no existen registros de medicación de rescate</ion-item>
-    </ion-row>
-  </ion-grid>
-</div>
-
+    <ul class="registros" *ngIf="segmentModel === 'eva'">
+      <li *ngFor="let e of last_eva_forms | slice:0:10"><span>{{ e.fecha_eva }}</span><b>{{ e.eva }} de 10</b></li>
+      <li class="sin" *ngIf="last_eva_forms.length === 0">Aún no ha anotado su nivel de dolor.</li>
+    </ul>
+    <ul class="registros" *ngIf="segmentModel === 'medicacion'">
+      <li *ngFor="let m of last_medication_forms | slice:0:10"><span>{{ m.fecha_med }}<br><b>{{ m.name }}</b></span><b>{{ m.units }} ud.</b></li>
+      <li class="sin" *ngIf="last_medication_forms.length === 0">Aún no ha anotado medicación de rescate.</li>
+    </ul>
+  </div>
 </ion-content>

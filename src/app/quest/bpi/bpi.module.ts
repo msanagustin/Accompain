@@ -10,8 +10,11 @@ import { BpiPage } from './bpi.page';
 import { SharedModule } from 'src/app/shared/shared.module';
 import { BodyImageComponent } from './body-image/body-image.component';
 
+import { ComponentesModule } from 'src/app/components/componentes.module';   // CAMBIO 22
+
 @NgModule({
   imports: [
+    ComponentesModule,
     CommonModule,
     FormsModule,
     ReactiveFormsModule,

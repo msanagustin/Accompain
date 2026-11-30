@@ -2,10 +2,11 @@ import { Injectable } from '@angular/core';
 import { Capacitor } from '@capacitor/core';
 import { BiometricAuth } from '@aparajita/capacitor-biometric-auth';
 
+import { StorageService } from '../storage/storage.service';
+
 // CAMBIO 11: entrar con huella o cara.
 // Solo se guarda el NÚMERO DE USUARIO. La contraseña nunca se guarda.
-// Se guarda en localStorage (no en StorageService) porque al cerrar sesión
-// home.page.ts hace storage.clear(), y eso borraría el usuario recordado.
+// Al cerrar sesión se conserva (session.service.ts): es una preferencia del móvil.
 @Injectable({
   providedIn: 'root'
 })
@@ -13,7 +14,7 @@ export class BiometriaService {
 
   private readonly CLAVE = 'biometria_usuario';
 
-  constructor() {}
+  constructor(private storage: StorageService) {}
 
   // ¿Este móvil tiene huella, cara o al menos PIN/patrón? (si no tiene ninguno, no se ofrece)
   async disponible(): Promise<boolean> {
@@ -29,10 +30,20 @@ export class BiometriaService {
     }
   }
 
-  // Número de usuario recordado ('' si no hay)
+  // Número de usuario recordado ('' si no hay).
+  // CAMBIO 23: se guarda en la base de datos nativa de la app. Antes solo en localStorage, que iOS puede
+  // vaciar cuando quiera; si quedaba ahí de una versión anterior, se recupera.
   async usuarioRecordado(): Promise<string> {
     try {
-      return localStorage.getItem(this.CLAVE) || '';
+      const v = await this.storage.getString(this.CLAVE);
+      if (typeof v === 'string' && v !== '') {
+        return v;
+      }
+      const antiguo = localStorage.getItem(this.CLAVE) || '';
+      if (antiguo) {
+        await this.activar(antiguo);
+      }
+      return antiguo;
     } catch (err) {
       return '';
     }
@@ -40,12 +51,14 @@ export class BiometriaService {
 
   async activar(usuario: string): Promise<void> {
     try {
-      localStorage.setItem(this.CLAVE, usuario);
+      await this.storage.setString(this.CLAVE, usuario);
+      localStorage.removeItem(this.CLAVE);
     } catch (err) {}
   }
 
   async desactivar(): Promise<void> {
     try {
+      await this.storage.removeItem(this.CLAVE);
       localStorage.removeItem(this.CLAVE);
     } catch (err) {}
   }

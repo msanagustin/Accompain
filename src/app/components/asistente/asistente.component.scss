@@ -1,0 +1,34 @@
+:host { display: contents; }
+
+.avance { background: #ffffff; padding: 10px 16px 8px; border-bottom: 1px solid #dfe8ef;
+  span { font-size: 16px; font-weight: 600; color: #12303a; } }
+.barra { height: 10px; background: #dfe8ef; border-radius: 6px; overflow: hidden; margin-bottom: 6px;
+  div { height: 100%; background: #1e7e34; border-radius: 6px; transition: width .25s; } }
+
+.cuerpo { padding: 20px 18px 28px; max-width: 640px; margin: 0 auto; }
+h1 { font-size: 23px; line-height: 1.35; font-weight: 700; color: #12303a; margin: 0 0 18px; outline: none; }
+.ayuda { font-size: 18px; line-height: 1.45; color: #333; margin: -6px 0 18px; }
+
+.opcion { display: flex; align-items: center; gap: 14px; width: 100%; min-height: 62px; padding: 12px 16px; margin-bottom: 12px;
+  border: 2px solid #b9cfdf; border-radius: 16px; background: #ffffff; color: #12303a; font-size: 20px; text-align: left; line-height: 1.3;
+  ion-icon { font-size: 28px; flex: none; color: #5c7d94; }
+  &.elegida { border-color: #1f6391; background: #e3eff8; font-weight: 700; ion-icon { color: #1f6391; } } }
+
+.numeros { display: grid; grid-template-columns: repeat(4, 1fr); gap: 12px;
+  button { min-height: 64px; border: 2px solid #b9cfdf; border-radius: 16px; background: #fff; color: #12303a; font-size: 24px; font-weight: 700; }
+  button.elegido { background: #1f6391; border-color: #1f6391; color: #fff; } }
+
+.texto { border: 2px solid #b9cfdf; border-radius: 16px; background: #fff; color: #12303a; --padding-start: 14px; --padding-end: 14px; --placeholder-opacity: .75; font-size: 20px; }
+
+.falta { display: flex; align-items: center; justify-content: space-between; gap: 12px; width: 100%; padding: 14px 16px; margin-bottom: 12px;
+  border: 2px solid #c77700; border-radius: 16px; background: #fff8ec; color: #12303a; font-size: 18px; text-align: left; line-height: 1.35;
+  ion-icon { font-size: 26px; flex: none; } }
+
+.aviso { display: flex; align-items: center; gap: 8px; margin: 14px 0 0; padding: 12px 14px; border-radius: 12px; background: #fff3d6; color: #5a3b00; font-size: 18px; font-weight: 600;
+  ion-icon { font-size: 24px; flex: none; } }
+
+.pie { background: #fff; border-top: 1px solid #dfe8ef; }
+.botonera { display: flex; gap: 12px; padding: 10px 16px calc(10px + env(safe-area-inset-bottom)); max-width: 640px; margin: 0 auto;
+  ion-button { flex: 1; min-height: 56px; margin: 0; font-weight: 700; font-size: 19px; }
+  .principal { flex: 1.6; }
+  ion-spinner { margin-right: 8px; } }

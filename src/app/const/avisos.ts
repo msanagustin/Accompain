@@ -24,6 +24,6 @@ export const AVISOS = {
 
   // Para probar: pon true y, al abrir la app en el emulador, llegará un aviso
   // pasados 'minutosPrueba' minutos. Déjalo en false para publicar.
-  modoPrueba: true,
+  modoPrueba: false,
   minutosPrueba: 1
 };

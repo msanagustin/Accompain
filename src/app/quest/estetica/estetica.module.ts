@@ -8,8 +8,11 @@ import { EsteticaPageRoutingModule } from './estetica-routing.module';
 
 import { EsteticaPage } from './estetica.page';
 
+import { ComponentesModule } from 'src/app/components/componentes.module';   // CAMBIO 22
+
 @NgModule({
   imports: [
+    ComponentesModule,
     CommonModule,
     FormsModule,
     IonicModule,

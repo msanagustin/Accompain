@@ -1,4 +1,4 @@
-<ion-header [translucent]="true">
+<ion-header>
   <ion-toolbar class="ppal-toolbar">
     <ion-title>
       Resultados
@@ -17,7 +17,7 @@
  
     <ion-card>
       <ion-card-header class="ion-text-center" style="font-weight: bold; font-size: 130%;">
-        Nivel de dolor (EVA) en los últimos 30 días
+        Mi dolor en los últimos 30 días
       </ion-card-header>
       <ion-card-content>
         <canvas #lineCanvas [hidden]="noData || errorDatos" style="position: relative; height:30vh; width:40vw"></canvas>
@@ -29,7 +29,7 @@
 
     <ion-card>
       <ion-card-header class="ion-text-center" style="font-weight: bold; font-size: 130%;">
-        Cuestionarios respondidos
+        Lo que he anotado
       </ion-card-header>
       <ion-card-content>
         <canvas #barCanvas style="position: relative; height:30vh; width:40vw"></canvas>

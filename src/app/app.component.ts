@@ -7,6 +7,8 @@ import { StorageService } from './services/storage/storage.service';
 
 import { Location } from '@angular/common';
 import { Router } from '@angular/router';
+import { SessionService } from './services/session/session.service';   // CAMBIO 22
+import { LetraService } from './services/letra/letra.service';
 import { AvisosService } from './services/avisos/avisos.service';   // CAMBIO 10
 
 
@@ -27,10 +29,13 @@ export class AppComponent {
     private alertController: AlertController,
     private router: Router,
     private location: Location,
-    private avisosSrvc: AvisosService)   // CAMBIO 10
+    private avisosSrvc: AvisosService,   // CAMBIO 10
+    private sessionSrvc: SessionService,   // CAMBIO 22
+    private letraSrvc: LetraService)
    {
     this.initializeApp();
-    this.storage.init();
+    this.letraSrvc.iniciar();
+    this.storage.init().then(() => this.sessionSrvc.iniciarVigilancia());
     //this.backButtonEvent();
    }
 
@@ -43,7 +48,6 @@ export class AppComponent {
   
       this.platform.backButton.subscribeWithPriority(9999, () => {
         const url = this.router.url;
-        console.log('🔙 Botón atrás presionado - URL actual:', url);
   
         // Si estás en cualquier sitio excepto tabs/home
         if (url !== '/tabs/home') {

@@ -42,7 +42,6 @@ export class FeedbackService {
   // getFeedbackStatus(): string {
   //   this.patientSrvc.getControlQuest(this.id).subscribe(data => {
   //     if (data.length != 0){
-  //       console.log("data", data);
   //       this.feedback_status = data[0].feedback;
   //     }
   //   });

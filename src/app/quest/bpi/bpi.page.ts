@@ -1,80 +1,78 @@
-// import { FormControl, FormGroup } from '@angular/forms';
-import { Component, ElementRef, OnInit, QueryList, Renderer2, ViewChildren } from '@angular/core';
-import { AlertController, ModalController, ToastController } from '@ionic/angular';
-import { Router } from '@angular/router';
-import { DatetimeService } from './../../services/datetime/datetime.service';
-
-import { QuestService } from 'src/app/services/quest/quest.service';
+import { Component, ElementRef, Injector, QueryList, Renderer2, ViewChildren } from '@angular/core';
+import { ModalController } from '@ionic/angular';
+import { Observable } from 'rxjs';
 import { BpiService } from './../../services/bpi/bpi.service';
-import { Bpi } from 'src/app/redcap_interfaces/bpi';
 import { BodyForm } from 'src/app/interfaces/body-form';
 import { BodyImageComponent } from './body-image/body-image.component';
-import { ErrorAlertService } from 'src/app/services/error-alert/error-alert.service';
+import { CuestionarioBase } from 'src/app/shared/cuestionario/cuestionario-base';
 
-
+// CAMBIO 22: una pregunta por pantalla (lo común está en CuestionarioBase). Aquí queda solo el mapa del cuerpo.
 @Component({
   selector: 'app-bpi',
   templateUrl: './bpi.page.html',
   styleUrls: ['./bpi.page.scss'],
 })
-export class BpiPage implements OnInit {
+export class BpiPage extends CuestionarioBase {
+
+  clave = 'bpi';
+  numero = 1;
+  titulo = 'Historia de dolor';
+  campoFecha = 'fecha_bpi';
 
   @ViewChildren('body_part') body_part: QueryList<ElementRef>;
   private colorPalette: string[] = ['white','#60cd34','#327219','#e7bf42','#c5602d','red'];
 
-  bpi_questions;
-  bpi_form: Bpi = {}; //Objecto final con el cuestionario bpi
-
-  body_parts: BodyForm[];
-  body_form: BodyForm[]; //Array con las partes que se han pinchado en la imagen  
-  
+  body_parts: BodyForm[] = [];
+  body_form: BodyForm[] = [];   // zonas que se han marcado
+  // Quien no tiene dolor en ninguna zona puede decirlo (antes no podía enviar el cuestionario)
+  sinDolor = false;
   private selected_part;
 
-  enviando = false;   // CAMBIO 9
-
-  constructor(
-    private alertCntrl: AlertController,
-    private toastCntrl: ToastController,
-    private bpiSrvc: BpiService,
-    private questSrvc: QuestService,
-    private dateTimeSrvc: DatetimeService,
-    private router: Router,
-    private renderer: Renderer2,
-    private modalCtrl: ModalController,
-    private errorAlert: ErrorAlertService   // CAMBIO 9
-  ) {
-    this.body_form = [];
+  constructor(inj: Injector, private bpiSrvc: BpiService, private renderer: Renderer2, private modalCtrl: ModalController) {
+    super(inj);
   }
 
-  ngOnInit() {
-    this.bpiSrvc.getBpiQuestions().subscribe(data => {
-      this.bpi_questions = data
+  protected obtenerPreguntas(): Observable<any> {
+    return this.bpiSrvc.getBpiQuestions();
+  }
 
-      this.body_parts = JSON.parse(JSON.stringify(data[1]['body_parts']));
-      this.body_parts.forEach(item => {
-        item.selected = false;
-        item.pain = 0;
-      });
+  protected preparar(preguntas: any[]): void {
+    const mapa = preguntas.find(q => q.body_parts);
+    mapa.tipo = 'cuerpo';
+    this.body_parts = JSON.parse(JSON.stringify(mapa.body_parts));
+    this.body_parts.forEach(p => { p.selected = false; p.pain = 0; });
+  }
+
+  protected publicar(datos: any): Promise<void> {
+    return this.bpiSrvc.postBpiForm(datos, this.body_form);
+  }
+
+  protected extraBorrador(): any {
+    return { zonas: this.body_form.map(z => ({ id: z.id, pain: z.pain })), sinDolor: this.sinDolor };
+  }
+
+  protected hayExtra(): boolean {
+    return this.body_form.length > 0 || this.sinDolor;
+  }
+
+  protected restaurarExtra(extra: any): void {
+    if (!extra) { return; }
+    this.sinDolor = !!extra.sinDolor;
+    (extra.zonas || []).forEach((z: any) => {
+      const p = this.body_parts.find(x => x.id === z.id);
+      if (p) { p.selected = true; p.pain = z.pain; this.body_form.push(p); }
     });
+    setTimeout(() => this.rendererInit(), 300);
   }
 
-  ionViewWillEnter() {
-    this.rendererInit();
-  }
-	
-  ionViewDidEnter(){
-    this.bpi_form.dolor_maximo = -1;
-    this.bpi_form.dolor_minimo = -1;
-    this.bpi_form.dolor_medio = -1;
-    this.bpi_form.dolor_actual = -1;
-    this.bpi_form.alivio_medicacion = -1;
-    this.bpi_form.interferencia_actividad = -1;
-    this.bpi_form.interferencia_estado_animo = -1;
-    this.bpi_form.interferencia_caminar = -1;
-    this.bpi_form.interferencia_trabajo = -1;
-    this.bpi_form.interferencia_relaciones = -1;
-    this.bpi_form.interferencia_sueno = -1;
-    this.bpi_form.interferencia_diversion = -1;
+  marcarSinDolor(): void {
+    this.sinDolor = !this.sinDolor;
+    if (this.sinDolor) {
+      this.body_parts.forEach(p => { p.selected = false; p.pain = 0; });
+      this.body_form = [];
+      this.rendererInit();
+    }
+    this.alCambiar(this.indice);
   }
 
   rendererInit(){
@@ -109,6 +107,8 @@ export class BpiPage implements OnInit {
           this.body_parts[selected_part_index].pain = Number(value)
           this.renderer.setStyle(this.selected_part,'opacity','1');
           this.body_form.push(this.body_parts[selected_part_index])
+          this.sinDolor = false;
+          this.alCambiar(this.indice);
         }
       })
     } else {
@@ -116,52 +116,8 @@ export class BpiPage implements OnInit {
       this.body_parts[selected_part_index].pain = 0
       this.renderer.setStyle(this.selected_part,'opacity','0');
       this.body_form = this.body_form.filter(e => e.id != selected_part_id);
+      this.alCambiar(this.indice);
     }
-  }
-
-  // Cuestionario de bpi
-  postBpiForm(): void {
-
-    const date2 = this.dateTimeSrvc.getFechaRedcap();   // CAMBIO 21
-    this.bpi_form.fecha_bpi = date2;
-
-    var i = 0;
-    for(var key in this.bpi_form){
-      if(key.startsWith('alivio') || key.startsWith('interferencia') || key.startsWith('dolor')){
-        if (this.bpi_form[key] >= 0 && this.bpi_form[key] <= 10){
-          i++;
-        }
-      }
-
-    }
-    if (this.body_form.length > 0){
-      i++;
-    }
-    if(i < 14 || this.body_form.length == 0){
-      var emptyFields = 14 - i;
-      this.presentEmptyAlert(emptyFields);
-    } else {      
-      this.enviarFormulario();
-    }
-	}
-
-  // CAMBIO 9: confirmar con REDCap antes de dar el envío por bueno
-  enviarFormulario(): void {
-    if (this.enviando) { return; }
-    this.enviando = true;
-
-    this.bpiSrvc.postBpiForm(this.bpi_form, this.body_form).then(() => {
-      this.enviando = false;
-      this.questSrvc.blockQuest(1);
-      this.bpi_form = {};
-      this.body_form = [];
-      this.router.navigateByUrl('tabs/quest');
-      this.presentToast();
-    }).catch(err => {
-      this.enviando = false;
-      console.error('Error al enviar BPI:', err);
-      this.errorAlert.envioFallido(() => this.enviarFormulario(), undefined, err);
-    });
   }
 
   async presentPainAlert(index: number): Promise<string | null> {
@@ -234,75 +190,13 @@ export class BpiPage implements OnInit {
     await modal.present();
 
     modal.onDidDismiss().then((result) => {
-      if (result !== undefined) {
+      if (result && result.data) {
         this.body_form = result.data.body_form_spot;
         this.body_parts = result.data.body_parts_spot;
+        this.sinDolor = this.sinDolor && this.body_form.length === 0;
         this.rendererInit();
+        this.alCambiar(this.indice);
       }
     });
   }
-
-  leaveQuest(): void{ 
-    var i = 0;
-    var c = 0
-    for(var key in this.bpi_form){
-      if(this.bpi_form[key] == 0){
-        c++;
-      }
-      i++;
-    }
-    
-    if(i == 12 && c == 12 && this.body_form.length == 0){
-      this.router.navigateByUrl('tabs/quest')
-    } else {
-      this.presentLeaveAlert().then(data => {});
-    }
-  }
-
-  async presentEmptyAlert(num) {
-    const alert = await this.alertCntrl.create({
-      cssClass: 'my-custom-class',
-      header: 'Campos incompletos',
-      message: 'Hay '+num+' campos vacíos',
-      mode:'ios',
-      buttons: ['Vale']
-    });
-    await alert.present();
-  }
-
-  async presentToast() {
-    const toast = await this.toastCntrl.create({
-      message: 'Sus respuestas se han registrado correctamente.',
-      duration: 4000,
-      cssClass: 'toast-grande',
-      mode: 'ios',
-      color: "success"
-    });
-    toast.present();
-  }
-
-  async presentLeaveAlert() {
-    const alert = await this.alertCntrl.create({
-      cssClass: 'my-custom-class',
-      header: 'Cerrar el cuestionario',
-      message: 'Si sale se perderán todos los datos. ¿Desea salir de todas formas?',
-      mode:'ios',
-      buttons: [
-        {
-          text: 'Permanecer',
-          role: 'cancel',
-          cssClass: 'secondary',
-        }, {
-          text: 'Salir',
-          handler: () => {
-            this.router.navigateByUrl('tabs/quest');
-            this.body_form = [];
-          }
-        }
-      ]
-    });
-    await alert.present();
-  }
-
-  
 }

@@ -26,7 +26,6 @@ export class DataService {
     this.body_export = BODYEXPORT;
     this.body_import = BODYIMPORT;
 
-    console.log('>> DataService')
   }
   
 
@@ -55,6 +54,18 @@ export class DataService {
     body.append('records', JSON.stringify(record));
     body.append('forms', 'seguimiento_inicio_de_sesin');
     return this.http.post<any>(this.url, body.toString(), this.httpOptions);
+  }
+
+  // CAMBIO 22: lee solo unos campos de un paciente, con el instrumento y el número de cada repetición
+  exportCampos(record: number, campos: string[]): Observable<any[]> {
+    if (!record) {
+      return of([]);
+    }
+    const body = new URLSearchParams(this.body_export.toString());
+    body.delete('forms');
+    body.set('records', String(record));
+    body.set('fields', ['record_id', ...campos].join(','));
+    return this.http.post<any[]>(this.url, body.toString(), this.httpOptions);
   }
 
   // ===============================================================================================

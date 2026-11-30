@@ -102,12 +102,10 @@ export class SymptomsmamaService {
         } 
       }
     }
-    console.log('[SYMPTOMSMAMA] Datos que se van a importar a REDCap:', data);
 
 
     // CAMBIO 9: esperar a REDCap antes de dar el envío por bueno
     const res: any = await this.dataSrvc.import(data).toPromise();
-    console.log('[SYMPTOMSMAMA] Respuesta de import del cuestionario:', res);
     if (res && res.error) {
       throw new Error(res.error);
     }
