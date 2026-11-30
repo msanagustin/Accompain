@@ -7,6 +7,10 @@ const routes: Routes = [
   {
     path: '',
     component: InformationPage
+  },
+  {
+    path: ':tema',   // CAMBIO 26: cada tema tiene su pantalla
+    component: InformationPage
   }
 ];
 

@@ -1,95 +1,123 @@
-import { Component, OnInit } from '@angular/core';
-import { ModalController } from '@ionic/angular';
-import SwiperCore, { Autoplay, Keyboard, Pagination, Scrollbar, Zoom } from 'swiper';
+import { Component, OnInit, ViewChild } from '@angular/core';
+import { ActivatedRoute, Router } from '@angular/router';
+import { IonContent, ModalController } from '@ionic/angular';
 import { ModalLegalComponent } from './modal-legal/modal-legal.component';
 import { ModalPrivacidadComponent } from './modal-privacidad/modal-privacidad.component';   // CAMBIO 12.2
-import { QuestService } from 'src/app/services/quest/quest.service';
-
 import { PatientService } from 'src/app/services/patient/patient.service';
 import { Patient } from 'src/app/redcap_interfaces/patient';
 import { StorageService } from 'src/app/services/storage/storage.service';
 import { SoporteService } from 'src/app/services/soporte/soporte.service';   // CAMBIO 23
 import { GrupoCancerService } from 'src/app/services/grupo-cancer/grupo-cancer.service';   // CAMBIO 17
 import { INFO_CANCER, INFO_POR_TIPO, InfoCancer } from 'src/app/const/info-cancer';      // CAMBIO 17
+import { EMOCIONES, TEMAS_INFO, TemaInfo } from 'src/app/const/info-temas';
 
-
-
-SwiperCore.use([Autoplay, Keyboard, Pagination, Scrollbar, Zoom]);
-
+// CAMBIO 26: índice de temas (sin parámetro) y pantalla de cada tema (:tema)
 @Component({
   selector: 'app-information',
   templateUrl: './information.page.html',
   styleUrls: ['./information.page.scss'],
 })
 export class InformationPage implements OnInit {
-  tipoPrimario: number = 0;
-  public patient: Patient = {};
-  private id: number;
 
-  // CAMBIO 17: contenido según el grupo de cáncer (const/grupos-cancer.ts y const/info-cancer.ts)
-  grupo: string;
-  // CAMBIO 19: infoA = diapositiva 2 (la del grupo, o si no hay, la del tipo);
-  // infoB = diapositiva 3 (la del tipo, solo si existen las dos)
+  // Último paciente leído, para no esperar a REDCap en cada tema
+  private static ultimo: { id: number, patient: Patient } = null;
+
+  @ViewChild(IonContent) contenido: IonContent;
+
+  temaId: string = null;
+  patient: Patient = null;
+  cargando = true;
+  error = false;
+
+  // CAMBIO 19: infoA = información del grupo (o, si no hay, la del tipo); infoB = la del tipo, solo si existen las dos
   infoA: InfoCancer | null = null;
   infoB: InfoCancer | null = null;
   nombreCancer = 'cáncer';
-  totalDiapositivas = 8;
 
+  readonly emociones = EMOCIONES;
+  readonly temasDolor = TEMAS_INFO.filter(t => t.grupo === 'dolor');
+  readonly temasApp = TEMAS_INFO.filter(t => t.grupo === 'app');
 
   constructor(
     private modalCtrl: ModalController,
-    private questSrvc: QuestService,
     private patientSrvc: PatientService,
     private storage: StorageService,
     private grupoSrvc: GrupoCancerService,   // CAMBIO 17
+    private ruta: ActivatedRoute,
+    private router: Router,
     public soporte: SoporteService   // CAMBIO 23
   ) {}
 
-  // CAMBIO 17: número de diapositiva "x/total" sin escribirlo a mano.
-  // Posiciones base: bienvenida=1, info del grupo=2, info del tipo=3, emociones=4, EVA=5,
-  // medicación=6, seguimiento=7, resultados=8, mensajes=9, contacto=10.
-  // Si falta la 2 o la 3, las siguientes se renumeran.
-  num(pos: number): string {
-    const n = pos - (pos > 2 && !this.infoA ? 1 : 0) - (pos > 3 && !this.infoB ? 1 : 0);   // CAMBIO 19
-    return `${n}/${this.totalDiapositivas}`;
-  }
-  
-
-  // ngOnInit() { 
-  //   this.questSrvc.getStorage().then(() => {
-  //     this.questSrvc.getPatientData().then((data) => {
-  //       // Asignar el valor de tipoPrimario dinámicamente desde los datos del paciente
-  //       this.tipoPrimario = Array.isArray(data) ? data[0].tipo_primario : data.tipo_primario;
-  //     });
-  //   });
-  // }
   ngOnInit() {
-    Promise.resolve(this.storage.getString('record_id')).then(id => {
-      this.id = +id;
-      this.patientSrvc.getPatient(this.id).subscribe(data => {
-        this.patient = data[0];
-        this.tipoPrimario = data[0].tipo_primario;
-        // CAMBIO 17
-        this.grupo = this.grupoSrvc.grupoDe(this.tipoPrimario);
-        const infoGrupo = INFO_CANCER[this.grupoSrvc.configDe(this.tipoPrimario).info] || null;
-        const infoTipo = INFO_POR_TIPO[Number(this.tipoPrimario)] || null;
-        // CAMBIO 19: diapositiva 2: la del grupo si existe, y si no la del tipo. Diapositiva 3: la del tipo solo si hay las dos.
-        this.infoA = infoGrupo || infoTipo;
-        this.infoB = (infoGrupo && infoTipo) ? infoTipo : null;
-        // nombre para los títulos: el del tipo si existe, si no el del grupo, si no 'cáncer'
-        this.nombreCancer = this.grupoSrvc.nombreCancer(this.tipoPrimario);   // misma función que Dieta y Ejercicio
-        this.totalDiapositivas = 10 - (this.infoA ? 0 : 1) - (this.infoB ? 0 : 1);
-      });
-    });
-    
+    this.temaId = this.ruta.snapshot.paramMap.get('tema');
+    this.cargar();
   }
-  
+
+  async cargar(): Promise<void> {
+    this.error = false;
+    this.cargando = true;
+    try {
+      const id = Number(await this.storage.getString('record_id'));
+      let ultimo = InformationPage.ultimo;
+      if (!ultimo || ultimo.id !== id || !this.temaId) {
+        const data = await this.patientSrvc.getPatient(id).toPromise();
+        if (!data || !data[0]) { throw new Error('sin datos'); }
+        ultimo = InformationPage.ultimo = { id, patient: data[0] };
+      }
+      this.patient = ultimo.patient;
+      const tipo = this.patient.tipo_primario;
+      const infoGrupo = INFO_CANCER[this.grupoSrvc.configDe(tipo).info] || null;
+      const infoTipo = INFO_POR_TIPO[Number(tipo)] || null;
+      this.infoA = infoGrupo || infoTipo;
+      this.infoB = (infoGrupo && infoTipo) ? infoTipo : null;
+      this.nombreCancer = this.grupoSrvc.nombreCancer(tipo);   // misma función que Dieta y Ejercicio
+    } catch (err) {
+      this.error = true;
+      console.error('No se pudo cargar la información del paciente');
+    }
+    this.cargando = false;
+  }
+
+  // Tema abierto
+  get info(): InfoCancer | null {
+    return this.temaId === 'enfermedad' ? this.infoA : this.temaId === 'tipo' ? this.infoB : null;
+  }
+  get tema(): TemaInfo | undefined {
+    return TEMAS_INFO.find(t => t.id === this.temaId);
+  }
+  get orden(): { id: string, titulo: string }[] {
+    return [
+      ...(this.infoA ? [{ id: 'enfermedad', titulo: this.corto(this.infoA) }] : []),
+      ...(this.infoB ? [{ id: 'tipo', titulo: this.corto(this.infoB) }] : []),
+      { id: 'emociones', titulo: 'Las emociones' },
+      ...TEMAS_INFO.map(t => ({ id: t.id, titulo: t.titulo }))
+    ];
+  }
+  get siguiente(): { id: string, titulo: string } | undefined {
+    const o = this.orden;
+    const i = o.findIndex(t => t.id === this.temaId);
+    return i >= 0 ? o[i + 1] : undefined;
+  }
+
+  // "Cáncer de mama: Lo que necesitas saber" -> "Cáncer de mama"
+  corto(i: InfoCancer): string {
+    return i.titulo.split(':')[0];
+  }
+  conCancer(texto: string): string {
+    return texto.replace('{cancer}', this.nombreCancer);
+  }
+
+  abrir(id: string): void {
+    this.router.navigate(['/tabs/home/information', id]);
+  }
+  // Se cambia en la misma pantalla: la flecha de volver siempre lleva a la lista de temas
+  irSiguiente(): void {
+    this.temaId = this.siguiente.id;
+    this.contenido.scrollToTop(0);
+  }
 
   async openModalInfo() {
-
-    const modal = await this.modalCtrl.create({
-      component: ModalLegalComponent,
-    });
+    const modal = await this.modalCtrl.create({ component: ModalLegalComponent });
     return await modal.present();
   }
 

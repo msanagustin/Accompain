@@ -21,5 +21,13 @@ describe('Asistente (una pregunta por pantalla)', () => {
     a.indice = 1; a.elegir(2); expect(a.pasos.map(p => p.campo)).toContain('c');
     a.elegir(1); expect(a.pasos.map(p => p.campo)).not.toContain('c');
   });
+  it('separa la explicación de la escala sin cambiar palabras', () => {
+    const answers = Array.from({ length: 11 }, (_, i) => ({ option: String(i), redcap_value: i }));
+    a.preguntas = [{ id: 1, question: 'Su SUEÑO (0=No infiere; 10=Infiere por completo):', redcap_value: 's', answers },
+      { id: 2, question: 'Picor (en la piel)', redcap_value: 'p', answers }];
+    a.recalcular();
+    expect([a.pasos[0].texto, a.pasos[0].escala]).toEqual(['Su SUEÑO:', '0 = No infiere; 10 = Infiere por completo']);
+    expect([a.pasos[1].texto, a.pasos[1].escala]).toEqual(['Picor (en la piel)', undefined]);
+  });
   it('dice cuáles faltan', () => { a.elegir(0); expect(a.faltan.map(f => f.p.campo)).toEqual(['b']); });
 });

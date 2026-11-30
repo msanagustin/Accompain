@@ -17,6 +17,7 @@
   <div class="cuerpo" *ngIf="paso">
     <ng-container *ngIf="!enResumen">
       <h1 #cabecera tabindex="-1">{{ paso.texto }}</h1>
+      <p class="escala" *ngIf="paso.escala">{{ paso.escala }}</p>
       <p class="ayuda" *ngIf="paso.ayuda">{{ paso.ayuda }}</p>
 
       <div class="opciones" *ngIf="paso.tipo === 'opciones'" role="radiogroup" [attr.aria-label]="paso.texto">
@@ -28,7 +29,7 @@
         </button>
       </div>
 
-      <div class="numeros" *ngIf="paso.tipo === 'numeros'" role="radiogroup" [attr.aria-label]="paso.texto">
+      <div class="numeros" *ngIf="paso.tipo === 'numeros'" role="radiogroup" [attr.aria-label]="paso.escala ? paso.texto + ' ' + paso.escala : paso.texto">
         <button type="button" role="radio" *ngFor="let o of paso.opciones"
           [class.elegido]="respuestas[paso.campo] === o.redcap_value" [attr.aria-checked]="respuestas[paso.campo] === o.redcap_value"
           (click)="elegir(o.redcap_value)">{{ o.option }}</button>

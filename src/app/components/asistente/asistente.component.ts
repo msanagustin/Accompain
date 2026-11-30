@@ -7,6 +7,7 @@ export interface PasoAsistente {
   rotulo: string;
   texto: string;
   ayuda?: string;
+  escala?: string;   // qué significan el 0 y el 10
   opciones?: { option: string, redcap_value: any }[];
 }
 
@@ -94,7 +95,15 @@ export class AsistenteComponent implements OnChanges {
     } else if (op.length > 5 && op.every((o: any) => /^\d+$/.test(String(o.option).trim()))) {
       tipo = 'numeros';
     }
-    return { tipo, rotulo, campo: q.redcap_value, texto: q.question, ayuda: q.ayuda, opciones: op };
+    // CAMBIO 27: "(0=…; 10=…)" se muestra aparte, en pequeño. Las palabras son las mismas.
+    let texto = q.question;
+    let escala: string;
+    const m = tipo === 'numeros' && /^([\s\S]*?)\s*\((0\s*=[^)]*)\)\s*([:.]?)\s*$/.exec(texto);
+    if (m) {
+      texto = m[1] + m[3];
+      escala = m[2].replace(/\s*=\s*/g, ' = ');
+    }
+    return { tipo, rotulo, campo: q.redcap_value, texto, escala, ayuda: q.ayuda, opciones: op };
   }
 
   elegir(valor: any): void {

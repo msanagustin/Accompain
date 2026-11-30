@@ -1,232 +1,29 @@
-/* ===== CAMBIO 18.1: paleta azul de la sección Información (antes rosa/morado de mama) =====
-   El tema (variables.scss) no tiene este azul, por eso se definen aquí, solo para esta página. */
-:host {
-  --info-azul: #5390b8;          /* azul de la app: títulos grandes */
-  --info-azul-oscuro: #2f6a94;   /* más oscuro: negrita y subtítulos (más contraste para texto pequeño) */
-  --info-azul-claro: #a9c8dc;    /* líneas separadoras suaves */
-}
+.pagina { padding: 16px 16px 36px; max-width: 640px; margin: 0 auto; color: #12303a; }
+.foto { display: block; width: 100%; height: 190px; object-fit: cover; border-radius: 20px; margin-bottom: 16px;
+  &.dibujo, &.escala { object-fit: contain; }
+  &.escala { height: auto; border-radius: 0; } }
+h1 { font-size: 26px; font-weight: 800; line-height: 1.25; margin: 0 0 10px; color: #12303a; }
+h2 { font-size: 21px; font-weight: 800; line-height: 1.3; margin: 26px 0 12px; color: #12303a; }
+.entrada { font-size: 19px; line-height: 1.5; margin: 0 0 8px; }
 
-/* Líneas <hr> de las diapositivas: mismo grosor por defecto, solo cambia el color */
-hr {
-  border-color: var(--info-azul-claro);
-}
+.fila { display: flex; align-items: center; gap: 14px; width: 100%; min-height: 76px; padding: 14px 16px; margin-bottom: 10px; border-radius: 20px; color: #12303a; font-size: 19px; font-weight: 700; line-height: 1.25; text-align: left;
+  ion-icon { font-size: 32px; flex: none; color: #1b4f72; } span { flex: 1; } .flecha { font-size: 24px; }
+  small { display: block; margin-top: 3px; font-size: 16px; font-weight: 500; color: #33505f; } }
+.verde { background: #d1f2eb; } .azul { background: #cfe6f6; } .lila { background: #efe6f7; }
 
-.swiper-slide {
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  justify-content: center;
-  text-align: center;
-  padding: 20px;
-}
+.boton { display: flex; align-items: center; justify-content: center; gap: 10px; width: 100%; min-height: 58px; padding: 10px 16px; border-radius: 16px; background: #1f6391; color: #fff; font-size: 19px; font-weight: 700; ion-icon { font-size: 24px; } }
+.correo { text-align: center; font-size: 16px; margin: 8px 0 18px; color: #33505f; overflow-wrap: anywhere; }
+.legales button { display: block; width: 100%; min-height: 52px; margin-bottom: 10px; border: 2px solid #b9cfdf; border-radius: 16px; background: #fff; color: #1f6391; font-size: 18px; font-weight: 600; }
+.aviso { text-align: center; padding: 18px 16px; margin: 12px 0; border-radius: 18px; background: #f3f7fa; p { font-size: 18px; line-height: 1.4; margin: 0 0 14px; } }
 
-/* Espaciado para títulos dentro del Swiper */
-.swiper-slide h2 {
-  margin-top: 1rem;
-  font-size: 1.8em;
-  font-weight: bold;
-  color: var(--info-azul); /* CAMBIO 18.1: antes #d33f6a (rosa) */
-}
-
-/* Ajuste de las imágenes dentro del Swiper */
-.swiper-slide img {
-  max-height: 250px;
-  max-width: 80%;
-  margin: 15px auto;
-  border-radius: 10px;
-  box-shadow: 2px 4px 8px rgba(0, 0, 0, 0.1);
-}
-
-/* Estilo para los párrafos generales */
-p {
-  font-size: 1.1em;
-  line-height: 1.6;
-  color: #333;
-  text-align: left;
-  padding: 0 20px;
-}
-
-/* Negrita destacada (CAMBIO 18.1: azul oscuro; antes #d33f6a rosa).
-   Solo la negrita dentro de párrafos: así no pisa el color de .title/.subtitle (que también son <strong>) */
-p b,
-p strong {
-  color: var(--info-azul-oscuro);
-}
-
-/* Información sobre el cáncer */
-.cancer-info {
-  font-family: 'Arial', sans-serif;
-  color: #333;
-  line-height: 1.6;
-  text-align: left;
-  padding: 20px;
-}
-
-/* Título principal */
-.title {
-  font-size: 1.6em;
-  text-align: center;
-  color: var(--info-azul); /* CAMBIO 18.1: antes #d33f6a (rosa) */
-  font-weight: bold;
-  margin-bottom: 10px;
-}
-
-/* Subtítulos */
-.subtitle {
-  font-size: 1.3em;
-  color: var(--info-azul-oscuro); /* CAMBIO 18.1: antes #6a1b9a (morado) */
-  font-weight: bold;
-  margin-top: 20px;
-}
-
-/* Línea divisoria */
-.divider {
-  margin: 20px 0;
-  border-bottom: 2px solid var(--info-azul-claro); /* CAMBIO 18.1: antes #d33f6a (rosa) */
-  width: 80%;
-  align-self: center;
-}
-/* Efecto hover para el botón de información legal */
-ion-button[color="secondary"]:hover {
-  transform: scale(1.05);
-}
-
-/* QUITAR COLOR DE FONDO DE LOS NÚMEROS DE PÁGINA */
-ion-chip {
-  background-color: transparent !important; /* Fondo transparente */
-  color: #333 !important; /* Color del texto neutro */
-  font-weight: bold;
-  font-size: 1.1em;
-  padding: 5px 10px;
-  border-radius: 20px;
-  margin-bottom: 10px;
-  border: 1px solid #ccc; /* Línea sutil para mejor visibilidad */
-}
-
-/* Ajuste en hover para los números de página */
-ion-chip:hover {
-  background-color: rgba(0, 0, 0, 0.05) !important; /* Sutil cambio en hover */
-}
-
-.scroll-hint {
-  text-align: center;
-  margin: 8px 0 14px;
-  font-size: 14px;
-  color: #666;
-  font-family: 'Poppins', sans-serif;
-
-  ion-icon {
-    font-size: 18px;
-    vertical-align: middle;
-    margin-right: 5px;
-    color: #666;
-  }
-}
-
-/* ===== Márgenes comunes de TODAS las diapositivas (incluida #plantillaInfo, para todos los tipos) =====
-   Nota: la regla .swiper-slide de arriba no llega a aplicarse (esos div los crea el componente Swiper y la
-   encapsulación de Angular no los alcanza). Por eso el margen se pone en .slide, que es nuestro.
-   Un solo margen horizontal para títulos y cuerpo, más la zona segura (notch / bordes redondeados). */
-:host {
-  --info-margen: 20px;
-  --info-titulo: var(--info-azul);   /* color ÚNICO de todos los títulos y subtítulos de las slides */
-  --espacio-imagen-titulo: 18px;     /* separación ÚNICA entre la imagen de cada slide y lo que va debajo */
-}
-
-.slide {
-  box-sizing: border-box;
-  width: 100%;
-  padding-left: calc(var(--info-margen) + env(safe-area-inset-left, 0px));
-  padding-right: calc(var(--info-margen) + env(safe-area-inset-right, 0px));
-  padding-bottom: env(safe-area-inset-bottom, 0px);
-}
-
-/* El margen ya lo da .slide: el cuerpo y los bloques interiores no añaden otro distinto */
-.slide p,
-.slide .cancer-info,
-.slide .emotion-info {
-  padding-left: 0;
-  padding-right: 0;
-}
-
-/* Títulos: alineados con el cuerpo, sin tocar los bordes y bajando de línea si son largos */
-.slide h1,
-.slide h2,
-.slide h3,
-.slide .title,
-.slide .subtitle {
-  display: block;
-  box-sizing: border-box;
-  max-width: 100%;
-  margin-left: 0;
-  margin-right: 0;
-  padding: 0;
-  white-space: normal;
-  overflow-wrap: break-word;
-  word-break: normal;
-  -webkit-hyphens: none;   /* sin guiones automáticos ("necesi-/tas") */
-  hyphens: none;
-  line-height: 1.25;
-  text-align: left;        /* alineados con el cuerpo */
-  color: var(--info-titulo);
-  font-weight: 700;
-}
-
-/* Única excepción: título de la última slide ("Contacto ayuda técnica Accompain:"), centrado */
-.slide .titulo-centrado {
-  text-align: center;
-}
-
-/* La negrita interna de un título (p. ej. <h3><b>…</b></h3>) toma el mismo color */
-.slide h1 b,
-.slide h2 b,
-.slide h3 b {
-  color: inherit;
-}
-
-/* Tamaños que se reducen en pantallas pequeñas sin pasar del tamaño actual */
-.slide h2 { font-size: clamp(1.35rem, 6vw, 1.8em); }
-.slide .title { font-size: clamp(1.25rem, 5.5vw, 1.6em); }
-.slide .subtitle { font-size: clamp(1.1rem, 4.8vw, 1.3em); }
-
-/* Al ser ahora bloques, el primer <br> que les sigue sobraría (dejaría un hueco extra) */
-.slide .title + br,
-.slide .subtitle + br {
-  display: none;
-}
-
-/* Las imágenes tienen 350px fijos en el HTML: en pantallas estrechas no deben salirse ni deformarse */
-.slide img {
-  max-width: 100%;
-  object-fit: contain;
-  /* bloque centrado y con el MISMO hueco debajo en todas las slides.
-     !important porque algunas imágenes traen margin en línea (style="margin: 0 auto") */
-  display: block;
-  margin-left: auto !important;
-  margin-right: auto !important;
-  margin-top: 0;
-  margin-bottom: var(--espacio-imagen-titulo) !important;
-}
-
-/* Lo que sigue a la imagen (normalmente el título) no suma su propio margen superior:
-   así el hueco es exactamente --espacio-imagen-titulo en todas las slides */
-.slide img + * {
-  margin-top: 0 !important;
-}
-
-/* ===== Botones de la última slide: mismos estilos para los dos, solo cambia el relleno ===== */
-.slide .boton-info {
-  display: block;
-  width: 100%;
-  height: 52px;
-  margin: 0 0 12px 0;       /* misma separación entre ellos en todas las pantallas */
-  --border-radius: 12px;
-  --padding-start: 12px;
-  --padding-end: 12px;
-  font-size: 16px;
-  font-weight: bold;
-  text-transform: none;
-  white-space: normal;
-}
-
-.enlace-correo { color: #1f6391; text-decoration: underline; font-size: 18px; }
+/* Lectura: letra grande y renglones separados */
+.lectura {
+  p { font-size: 20px; line-height: 1.6; margin: 0 0 14px; color: #12303a; overflow-wrap: break-word; }
+  section { border-top: 1px solid #cfdde7; margin-top: 22px; }
+  section h2 { margin-top: 18px; color: #1f6391; }
+  .recuerde { border: 0; padding: 4px 18px; border-radius: 18px; background: #e7f4ea; h2 { color: #14532d; } }
+  .boton { margin-top: 22px; } }
+.final { margin-top: 30px; }
+.siguiente { display: flex; align-items: center; gap: 12px; width: 100%; min-height: 72px; padding: 12px 18px; border: 2px solid #1f6391; border-radius: 18px; background: #fff; color: #1f6391; font-size: 19px; font-weight: 700; line-height: 1.3; text-align: left;
+  span { flex: 1; } small { display: block; font-size: 16px; font-weight: 500; } ion-icon { font-size: 26px; flex: none; } }
+.volver { width: 100%; min-height: 52px; margin-top: 8px; background: transparent; color: #1f6391; font-size: 18px; font-weight: 600; text-decoration: underline; }
