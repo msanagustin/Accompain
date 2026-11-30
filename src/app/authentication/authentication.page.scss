@@ -1,37 +1,44 @@
-.login { --background: linear-gradient(180deg, #ffffff 0, #ffffff 250px, #e3eef6 560px); }
+/* CAMBIO 29: portada azul con las manos de Accompain; lo demás, plano sobre blanco */
+:host { --marca: #124a84; }
+.login { --background: #fff; }
 .logos { display: flex; align-items: center; justify-content: space-between; gap: 14px; padding: 14px 18px 6px;
   img { height: 38px; width: auto; min-width: 0; max-width: 42%; flex: 0 1 auto; object-fit: contain; } .upm { height: 46px; flex: none; } }
 :host-context(.plt-ios) .cabecera-logos { padding-top: calc(env(safe-area-inset-top, 47px) + 8px); }   /* CAMBIO 14.2 */
-.logo-app { display: block; width: 78%; max-width: 340px; margin: 12px auto 16px; }
-.contenido { padding: 0 18px 32px; max-width: 520px; margin: 0 auto; }
+.portada { position: relative; flex: none; height: clamp(168px, 47vw, 236px); margin-top: 8px; background: var(--marca); overflow: hidden; }
+.portada .nombre { position: absolute; left: 24px; bottom: 74px; width: 43vw; max-width: 230px; }
+.portada .manos { position: absolute; right: -8px; top: 14px; width: 47vw; max-width: 250px; animation: dibujar 1.1s ease-out both; }
+@keyframes dibujar { from { clip-path: inset(0 100% 0 0); } to { clip-path: inset(0); } }
+@media (prefers-reduced-motion: reduce) { .portada .manos { animation: none; } }
+.contenido { position: relative; box-sizing: border-box; padding: 30px 24px 32px; margin-top: -44px; border-top-right-radius: 64px; background: #fff; }
+.contenido > * { width: 100%; max-width: 480px; margin-left: auto; margin-right: auto; }
 
-.panel { background: #fff; border-radius: 24px; padding: 22px 20px; margin-bottom: 16px; box-shadow: 0 10px 30px rgba(18, 48, 58, .10); }
+.panel { margin-bottom: 18px; }
 label { display: block; font-size: 18px; font-weight: 600; color: #12303a; margin: 0 0 6px; }
 
-.campo { display: flex; align-items: center; gap: 10px; min-height: 60px; padding: 0 6px 0 14px; margin-bottom: 16px; border: 2px solid #b9cfdf; border-radius: 16px; background: #f9fcfe;
+.campo { display: flex; align-items: center; gap: 10px; min-height: 60px; padding: 0 6px 0 14px; margin-bottom: 16px; border: 2px solid #9db8cb; border-radius: 8px; background: #fff;
   > ion-icon { font-size: 24px; color: #43606f; flex: none; }
   input { flex: 1; min-width: 0; min-height: 54px; border: 0; outline: 0; background: transparent; color: #12303a; font-size: 20px; font-family: inherit; }
-  &:focus-within { border-color: #1f6391; background: #fff; box-shadow: 0 0 0 4px rgba(31, 99, 145, .15); }
+  &:focus-within { border-color: var(--marca); box-shadow: 0 0 0 3px rgba(18, 74, 132, .18); }
   &.mal { border-color: #b00020; } }
 .ojo { display: flex; flex-direction: column; align-items: center; justify-content: center; min-width: 64px; min-height: 52px; background: transparent; color: #1f6391; font-size: 13px; font-weight: 600; ion-icon { font-size: 24px; } }
 
-.boton-entrar { width: 100%; min-height: 62px; border-radius: 18px; background: #1f6391; color: #fff; font-size: 22px; font-weight: 800; box-shadow: 0 6px 16px rgba(31, 99, 145, .30); &:disabled { opacity: .6; } }
+.boton-entrar { width: 100%; min-height: 64px; margin-top: 4px; border-radius: 6px; background: var(--marca); color: #fff; font-size: 22px; font-weight: 700; &:disabled { opacity: .6; } }
 .login-error { display: flex; align-items: center; gap: 8px; margin: 0 0 14px; padding: 12px 14px; border-radius: 14px; background: #fdecee; color: #8a0018; font-size: 18px; font-weight: 600; line-height: 1.35; ion-icon { font-size: 24px; flex: none; } }
 .nota { display: flex; gap: 10px; align-items: center; margin: 0 0 16px; padding: 14px 16px; border-radius: 16px; background: #fff3d6; color: #5a3b00; font-size: 18px; line-height: 1.4; ion-icon { font-size: 28px; flex: none; } }
 
 .rapido { text-align: center; }
-.boton-rapido { display: flex; align-items: center; gap: 16px; width: 100%; min-height: 84px; padding: 12px 18px; border-radius: 6px; text-align: left;
-  background: #1e548a; color: #fff; font-size: 22px; font-weight: 600;
+.boton-rapido { display: flex; align-items: center; gap: 16px; width: 100%; min-height: 96px; padding: 14px 18px; border-radius: 6px; text-align: left;
+  background: var(--marca); color: #fff; font-size: 22px; font-weight: 600;
   ion-icon { font-size: 40px; flex: none; } small { display: block; font-size: 17px; font-weight: 400; line-height: 1.35; } &:disabled { opacity: .6; } }
 .rapido .login-error { margin: 14px 0 0; text-align: left; }
 .enlace { min-height: 52px; margin-top: 12px; padding: 0 12px; background: transparent; color: #1f6391; font-size: 18px; font-weight: 700; text-decoration: underline; }
 
-.ayuda { background: #fff; border-radius: 20px; margin-bottom: 16px; overflow: hidden; box-shadow: 0 6px 18px rgba(18, 48, 58, .07); }
+.ayuda { border-top: 1px solid #cfdde7; border-bottom: 1px solid #cfdde7; }
 .ayuda-titulo, .ayuda-cabecera { display: flex; align-items: center; gap: 12px; width: 100%; min-height: 62px; padding: 12px 18px; background: transparent; color: #12303a; text-align: left; font-size: 19px; font-weight: 700;
   span { flex: 1; } ion-icon { font-size: 28px; color: #1f6391; flex: none; } }
 .flecha { transition: transform .2s; &.abierta { transform: rotate(180deg); } }
-.ayuda-lista { padding: 0 12px 12px; }
-.ayuda-tarjeta { border-radius: 16px; background: #f1f6fa; margin-bottom: 10px; overflow: hidden; &.activa { background: #e3eff8; } }
+.ayuda-lista { padding: 0 0 12px; }
+.ayuda-tarjeta { border-radius: 8px; background: #f1f6fa; margin-bottom: 10px; overflow: hidden; &.activa { background: #e3eff8; } }
 .ayuda-cabecera { font-size: 18px; font-weight: 600; }
 ol { margin: 0; padding: 0 18px 16px; list-style: none; counter-reset: paso;
   li { counter-increment: paso; display: flex; gap: 12px; padding: 8px 0; color: #12303a; font-size: 18px; line-height: 1.4;
@@ -39,15 +46,15 @@ ol { margin: 0; padding: 0 18px 16px; list-style: none; counter-reset: paso;
 .quitar { display: flex; align-items: center; gap: 12px; width: 100%; min-height: 56px; padding: 10px 18px; border-radius: 16px; background: #fff; border: 2px solid #d9b9bd; color: #8a0018; font-size: 18px; font-weight: 600; text-align: left; ion-icon { font-size: 26px; flex: none; } }
 
 .pantalla { display: flex; flex-direction: column; min-height: 100%; }
-.pantalla .contenido { flex: 1; display: flex; flex-direction: column; width: 100%; padding-bottom: calc(14px + env(safe-area-inset-bottom)); }
+.pantalla .contenido { flex: 1; display: flex; flex-direction: column; width: 100%; max-width: none; padding-bottom: calc(14px + env(safe-area-inset-bottom)); }
 /* Soporte: al final de la pantalla y discreto */
-.soporte { margin-top: auto; padding-top: 36px; text-align: center;
+.soporte { margin-top: auto; padding-top: 28px; text-align: center;
   p { margin: 0 0 8px; font-size: 15px; line-height: 1.35; color: #12303a; }
   .correo { margin: 0; font-size: 14px; color: #33505f; overflow-wrap: anywhere; } }
-.boton-soporte { display: inline-flex; align-items: center; justify-content: center; gap: 8px; min-height: 46px; padding: 0 16px; margin-bottom: 6px; border: 1.5px solid #1f6391; border-radius: 13px; background: #fff; color: #1f6391; font-size: 16px; font-weight: 600; ion-icon { font-size: 20px; } }
+.boton-soporte { display: inline-flex; align-items: center; justify-content: center; gap: 8px; min-height: 46px; padding: 0 16px; margin-bottom: 6px; border: 1.5px solid var(--marca); border-radius: 6px; background: #fff; color: var(--marca); font-size: 16px; font-weight: 600; ion-icon { font-size: 20px; } }
 
 /* "¿Necesita ayuda para entrar?" en una sola línea (con la letra ampliada puede bajar, para que no se corte) */
-.ayuda-titulo { padding: 12px 14px; gap: 8px; font-size: clamp(15px, 4.2vw, 19px); span { white-space: nowrap; } ion-icon { font-size: 26px; } }
+.ayuda-titulo { padding: 12px 2px; gap: 8px; font-size: clamp(15px, 4.2vw, 19px); span { white-space: nowrap; } ion-icon { font-size: 26px; } }
 @media (max-width: 359px) { .ayuda-titulo > ion-icon:first-child { display: none; } }
 :host-context(.letra-grande) .ayuda-titulo span, :host-context(.letra-muy-grande) .ayuda-titulo span { white-space: normal; }
 .linea { display: block; }
