@@ -39,8 +39,8 @@ export const TEMAS_INFO: TemaInfo[] = [
   ], boton: 'Ir al Diario del dolor', ruta: '/tabs/home/diary' },
   { id: 'seguimiento', grupo: 'app', icono: 'clipboard-outline', titulo: 'Seguimiento', resumen: 'Para qué sirven los cuestionarios', imagen: 'assets/img/cuestionarios.jpeg', parrafos: [
     'La realización periódica de cuestionarios sobre su estilo de vida y su estado de salud permite obtener información esencial para <b>mejorar su calidad de vida</b>.',
-    'Estos formularios se encuentran en la página <b>"Encuestas"</b> y están programados en fechas específicas. Deben ser completados en su debido momento.'
-  ], boton: 'Ir a Encuestas', ruta: '/tabs/quest' },
+    'Estos formularios se encuentran en la página <b>"Cuestionarios"</b> y están programados en fechas específicas. Deben ser completados en su debido momento.'
+  ], boton: 'Ir a Cuestionarios', ruta: '/tabs/quest' },
   { id: 'resultados', grupo: 'app', icono: 'stats-chart-outline', titulo: 'Resultados', resumen: 'Ver su evolución', imagen: 'assets/img/resultados.jpeg', parrafos: [
     'Durante el tratamiento, es importante conocer la evolución de los resultados. De esta manera se puede <b>visualizar de forma fácil y sencilla la mejoría</b> a lo largo del tiempo.',
     'Este apartado se encuentra en la página <b>"Resultados"</b>. Permite visualizar la evolución del nivel del dolor y el número de cuestionarios respondidos.'

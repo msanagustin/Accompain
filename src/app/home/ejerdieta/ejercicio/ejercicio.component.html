@@ -1,427 +1,49 @@
-<!-- <ion-header>
+<ion-header>
   <ion-toolbar class="ppal-toolbar">
-      <ion-buttons slot="start" class="close-buttons">
-          <ion-back-button text="" aria-label="Volver" icon="arrow-back" color="light" defaultHref="./home"></ion-back-button>
-      </ion-buttons>
-      <ion-title>Información de la alimentación</ion-title>
+    <ion-buttons slot="start" class="close-buttons">
+      <ion-back-button text="" aria-label="Volver" icon="arrow-back" color="light" defaultHref="/tabs/home/ejerdieta"></ion-back-button>
+    </ion-buttons>
+    <ion-title>Ejercicio</ion-title>
   </ion-toolbar>
 </ion-header>
 
-<ion-content class="content">
-  <ion-card>
-      <ion-card-header>
-          <ion-card-title>
-            <ion-icon name="fitness-outline"></ion-icon> Nutrición en Pacientes con Cáncer de Mama
-          </ion-card-title>
-      </ion-card-header>
-      <ion-card-content>
-          <p>Una alimentación equilibrada ayuda a mejorar la calidad de vida y la tolerancia a los tratamientos.</p>
-      </ion-card-content>
-  </ion-card>
+<ion-content>
+  <div class="ac-pagina ac-lectura">
+    <h1>Ejercicio físico para pacientes con {{ nombreCancer }}</h1>
+    <p>Una rutina de ejercicio físico mejora notablemente la calidad de vida durante y después del tratamiento.</p>
+    <p><strong>Reduce la fatiga crónica:</strong> aumenta la energía general y vitalidad.</p>
+    <p><strong>Mantiene la masa muscular:</strong> previene la pérdida muscular asociada al tratamiento.</p>
+    <p><strong>Mejora física y mental:</strong> fortalece el cuerpo y reduce la ansiedad.</p>
+    <p><strong>Fortalece el sistema inmune:</strong> mejora la respuesta del organismo.</p>
+    <p><strong>Mejora el sueño y el ánimo:</strong> ayuda a descansar mejor y sentirse más positiva.</p>
 
-  <ion-card>
-      <ion-card-header>
-          <ion-card-title>
-              <ion-icon name="restaurant-outline"></ion-icon> Recomendaciones Generales de Alimentación
-          </ion-card-title>
-      </ion-card-header>
-      <ion-card-content>
-          <ion-list>
-              <ion-item>
-                  <ion-icon name="fish-outline" slot="start"></ion-icon>
-                  <ion-label><strong>Dieta Mediterránea:</strong> Rica en verduras, frutas y grasas saludables. Consumo moderado de carnes blancas y lácteos.</ion-label>
-              </ion-item>
-              <ion-item>
-                  <ion-icon name="alarm-outline" slot="start"></ion-icon>
-                  <ion-label><strong>Horarios de comida:</strong> Comer cada 2-3 horas e incluir 5-6 comidas al día en porciones pequeñas.</ion-label>
-              </ion-item>
-              <ion-item>
-                  <ion-icon name="water-outline" slot="start"></ion-icon>
-                  <ion-label><strong>Hidratación:</strong> Beber al menos 2 litros de agua diarios.	Evitar refrescos azucarados </ion-label>
-              </ion-item>
-              <ion-item>
-                  <ion-icon name="warning-outline" slot="start"></ion-icon>
-                  <ion-label><strong>Evitar:</strong> Alcohol, ultraprocesados y grasas trans.</ion-label>
-              </ion-item>
-          </ion-list>
-      </ion-card-content>
-  </ion-card>
+    <section>
+      <h2>Tipos de Ejercicio Recomendado</h2>
+      <p><strong>Resistencia:</strong> Caminar, nadar, bailar o bicicleta. 30 min / 5 días por semana en intensidad moderada.</p>
+      <p><strong>Fuerza:</strong> Ejercicios con gomas o autocarga 2 veces/semana, dejando días de descanso.</p>
+      <p><strong>Estiramientos:</strong> Siempre al finalizar la rutina, nunca antes.</p>
+    </section>
 
-  <ion-card>
-      <ion-card-header>
-          <ion-card-title>
-              <ion-icon name="medical-outline"></ion-icon> Nutrición en Diferentes Etapas del Tratamiento
-          </ion-card-title>
-      </ion-card-header>
-      <ion-card-content>
-          <ion-list>
-              <ion-item>
-                <ion-icon name="leaf-outline" slot="start"></ion-icon>
-                  <ion-label><strong>Antes del tratamiento:</strong> Dieta rica en proteínas y nutrientes.</ion-label>
-              </ion-item>
-              <ion-item>
-                <ion-icon name="medkit-outline" slot="start"></ion-icon>
-                <ion-label>
-                    <strong>Durante el tratamiento:</strong> Adaptar la dieta según efectos secundarios.
-                    <br>
-                    <ion-icon name="chevron-forward-outline"></ion-icon> Si sufre pérdida de apetito: comer porciones pequeñas y frecuentes. 
-                    <br>
-                    <ion-icon name="chevron-forward-outline"></ion-icon> Si hay náuseas y vómitos evitar olores fuertes y comidas muy calientes. 
-                    <br>
-                    <ion-icon name="chevron-forward-outline"></ion-icon> Aumentar hidratación y consumir alimentos suaves para la diarrea. 
-                    <br>
-                    <ion-icon name="chevron-forward-outline"></ion-icon> Más fibra y actividad física para el estreñimiento. 
-                    <br>
-                    <ion-icon name="chevron-forward-outline"></ion-icon> Incluir alimentos ricos en calorías saludables si hay pérdida de peso.
-                </ion-label>
-            </ion-item>
-            
-              <ion-item>
-                  <ion-icon name="heart-outline" slot="start"></ion-icon>
-                  <ion-label><strong>Después del tratamiento:</strong> Priorizar antioxidantes y alimentos frescos.</ion-label>
-              </ion-item>
-          </ion-list>
-      </ion-card-content>
-  </ion-card>
+    <section>
+      <h2>¿Cómo debe ser una sesión?</h2>
+      <p><strong>Calentamiento (5-10 min):</strong> Caminar suave + movilidad articular (cuello, hombros, caderas…).</p>
+      <p><strong>Parte principal (20-30 min):</strong> Combinación de ejercicios de resistencia y fuerza.</p>
+      <p><strong>Vuelta a la calma (5-10 min):</strong> Estiramientos suaves: cuello, brazos, espalda, piernas.</p>
+    </section>
 
-  <ion-card>
-      <ion-card-header>
-          <ion-card-title>
-              <ion-icon name="help-circle-outline"></ion-icon> Preguntas Frecuentes
-          </ion-card-title>
-      </ion-card-header>
-      <ion-card-content>
-          <ion-list>
-              <ion-item>
-                  <ion-icon name="flask-outline" slot="start"></ion-icon>
-                  <ion-label><strong>¿Los alimentos curan el cáncer?</strong> No, pero una buena dieta mejora la calidad de vida.</ion-label>
-              </ion-item>
-              <ion-item>
-                  <ion-icon name="cafe-outline" slot="start"></ion-icon>
-                  <ion-label><strong>¿Puedo consumir lácteos?</strong> Sí, salvo intolerancia. Yogur natural recomendado.</ion-label>
-              </ion-item>
-              <ion-item>
-                  <ion-icon name="nutrition-outline" slot="start"></ion-icon>
-                  <ion-label><strong>¿Es mejor una dieta vegana?</strong> No hay evidencia concluyente, pero más vegetales es positivo.</ion-label>
-              </ion-item>
-          </ion-list>
-      </ion-card-content>
-  </ion-card>
-</ion-content> -->
+    <section>
+      <h2>Consejos Útiles</h2>
+      <p><strong>Postura adecuada:</strong> Abdomen activo, espalda recta y rodillas ligeramente flexionadas.</p>
+      <p><strong>Hidratación:</strong> Beber agua con frecuencia durante el ejercicio.</p>
+      <p><strong>Escucha tu cuerpo:</strong> No hacer ejercicios con dolor y descansar si hay fatiga.</p>
+      <p><strong>Empieza poco a poco:</strong> Sesiones cortas de 15 minutos también cuentan.</p>
+    </section>
 
-
-
-<!-- <ion-header>
-    <ion-toolbar class="ppal-toolbar">
-        <ion-buttons slot="start" class="close-buttons">
-            <ion-back-button text="" aria-label="Volver" icon="arrow-back" color="light" defaultHref="./home"></ion-back-button>
-        </ion-buttons>
-        <ion-title>Información de la alimentación</ion-title>
-    </ion-toolbar>
-  </ion-header>
-  
-  <ion-content class="content">
-    <ion-card>
-        <ion-card-header>
-            <ion-card-title>
-              <ion-icon name="fitness-outline"></ion-icon> Nutrición en Pacientes con Cáncer de Mama
-            </ion-card-title>
-        </ion-card-header>
-        <ion-card-content>
-            <p>Una alimentación equilibrada ayuda a mejorar la calidad de vida y la tolerancia a los tratamientos.</p>
-        </ion-card-content>
-    </ion-card>
-  
-    <ion-card>
-        <ion-card-header>
-            <ion-card-title>
-                <ion-icon name="restaurant-outline"></ion-icon> Recomendaciones Generales de Alimentación
-            </ion-card-title>
-        </ion-card-header>
-        <ion-card-content>
-            <ion-list>
-                <ion-item>
-                    <ion-icon name="fish-outline" slot="start"></ion-icon>
-                    <ion-label style="white-space: normal; text-wrap: wrap;">
-                        <strong>Dieta Mediterránea:</strong> Rica en verduras, frutas y grasas saludables. Consumo moderado de carnes blancas y lácteos.
-                    </ion-label>
-                </ion-item>
-                <ion-item>
-                    <ion-icon name="alarm-outline" slot="start"></ion-icon>
-                    <ion-label style="white-space: normal; text-wrap: wrap;">
-                        <strong>Horarios de comida:</strong> Comer cada 2-3 horas e incluir 5-6 comidas al día en porciones pequeñas.
-                    </ion-label>
-                </ion-item>
-                <ion-item>
-                    <ion-icon name="water-outline" slot="start"></ion-icon>
-                    <ion-label style="white-space: normal; text-wrap: wrap;">
-                        <strong>Hidratación:</strong> Beber al menos 2 litros de agua diarios. Evitar refrescos azucarados.
-                    </ion-label>
-                </ion-item>
-                <ion-item>
-                    <ion-icon name="warning-outline" slot="start"></ion-icon>
-                    <ion-label style="white-space: normal; text-wrap: wrap;">
-                        <strong>Evitar:</strong> Alcohol, ultraprocesados y grasas trans.
-                    </ion-label>
-                </ion-item>
-            </ion-list>
-        </ion-card-content>
-    </ion-card>
-  
-    <ion-card>
-        <ion-card-header>
-            <ion-card-title>
-                <ion-icon name="medical-outline"></ion-icon> Nutrición en Diferentes Etapas del Tratamiento
-            </ion-card-title>
-        </ion-card-header>
-        <ion-card-content>
-            <ion-list>
-                <ion-item>
-                    <ion-icon name="leaf-outline" slot="start"></ion-icon>
-                    <ion-label style="white-space: normal; text-wrap: wrap;">
-                        <strong>Antes del tratamiento:</strong> Dieta rica en proteínas y nutrientes.
-                    </ion-label>
-                </ion-item>
-                <ion-item>
-                    <ion-icon name="medkit-outline" slot="start"></ion-icon>
-                    <ion-label style="white-space: normal; text-wrap: wrap;">
-                        <strong>Durante el tratamiento:</strong> Adaptar la dieta según efectos secundarios.
-                        <br>
-                        <ion-icon name="chevron-forward-outline"></ion-icon> Si sufre pérdida de apetito: comer porciones pequeñas y frecuentes. 
-                        <br>
-                        <ion-icon name="chevron-forward-outline"></ion-icon> Si hay náuseas y vómitos evitar olores fuertes y comidas muy calientes. 
-                        <br>
-                        <ion-icon name="chevron-forward-outline"></ion-icon> Aumentar hidratación y consumir alimentos suaves para la diarrea. 
-                        <br>
-                        <ion-icon name="chevron-forward-outline"></ion-icon> Más fibra y actividad física para el estreñimiento. 
-                        <br>
-                        <ion-icon name="chevron-forward-outline"></ion-icon> Incluir alimentos ricos en calorías saludables si hay pérdida de peso.
-                    </ion-label>
-                </ion-item>
-                <ion-item>
-                    <ion-icon name="heart-outline" slot="start"></ion-icon>
-                    <ion-label style="white-space: normal; text-wrap: wrap;">
-                        <strong>Después del tratamiento:</strong> Priorizar antioxidantes y alimentos frescos.
-                    </ion-label>
-                </ion-item>
-            </ion-list>
-        </ion-card-content>
-    </ion-card>
-  
-    <ion-card>
-        <ion-card-header>
-            <ion-card-title>
-                <ion-icon name="help-circle-outline"></ion-icon> Preguntas Frecuentes
-            </ion-card-title>
-        </ion-card-header>
-        <ion-card-content>
-            <ion-list>
-                <ion-item>
-                    <ion-icon name="flask-outline" slot="start"></ion-icon>
-                    <ion-label style="white-space: normal; text-wrap: wrap;">
-                        <strong>¿Los alimentos curan el cáncer?</strong> No, pero una buena dieta mejora la calidad de vida.
-                    </ion-label>
-                </ion-item>
-                <ion-item>
-                    <ion-icon name="cafe-outline" slot="start"></ion-icon>
-                    <ion-label style="white-space: normal; text-wrap: wrap;">
-                        <strong>¿Puedo consumir lácteos?</strong> Sí, salvo intolerancia. Yogur natural recomendado.
-                    </ion-label>
-                </ion-item>
-                <ion-item>
-                    <ion-icon name="nutrition-outline" slot="start"></ion-icon>
-                    <ion-label style="white-space: normal; text-wrap: wrap;">
-                        <strong>¿Es mejor una dieta vegana?</strong> No hay evidencia concluyente, pero más vegetales es positivo.
-                    </ion-label>
-                </ion-item>
-            </ion-list>
-        </ion-card-content>
-    </ion-card>
-  </ion-content>
-  
- -->
-
-
- <ion-header>
-  <ion-toolbar class="ppal-toolbar-ejercicio">
-    <div class="header-container">
-      <ion-buttons slot="start" class="close-buttons">
-        <ion-back-button text="" aria-label="Volver" icon="arrow-back" color="light" defaultHref="./home"></ion-back-button>
-      </ion-buttons>
-      <ion-title class="header-title">Ejercicio</ion-title>
-    </div>
-  </ion-toolbar>
-</ion-header>
-
-<ion-content class="content">
-
-  <ion-card>
-    <ion-card-header>
-      <ion-card-title>
-        <ion-icon name="walk-outline"></ion-icon> Ejercicio físico para pacientes con {{ nombreCancer }}
-      </ion-card-title>
-    </ion-card-header>
-    <ion-card-content>
-      <p>Una rutina de ejercicio físico mejora notablemente la calidad de vida durante y después del tratamiento.</p>
-      <ion-list>
-        <ion-item>
-          <ion-icon name="flash-outline" slot="start"></ion-icon>
-          <ion-label class="ion-text-wrap">
-            <strong>Reduce la fatiga crónica:</strong> aumenta la energía general y vitalidad.
-          </ion-label>
-        </ion-item>
-        <ion-item>
-          <ion-icon name="barbell-outline" slot="start"></ion-icon>
-          <ion-label class="ion-text-wrap">
-            <strong>Mantiene la masa muscular:</strong> previene la pérdida muscular asociada al tratamiento.
-          </ion-label>
-        </ion-item>
-        <ion-item>
-          <ion-icon name="body-outline" slot="start"></ion-icon>
-          <ion-label class="ion-text-wrap">
-            <strong>Mejora física y mental:</strong> fortalece el cuerpo y reduce la ansiedad.
-          </ion-label>
-        </ion-item>
-        <ion-item>
-          <ion-icon name="shield-checkmark-outline" slot="start"></ion-icon>
-          <ion-label class="ion-text-wrap">
-            <strong>Fortalece el sistema inmune:</strong> mejora la respuesta del organismo.
-          </ion-label>
-        </ion-item>
-        <ion-item>
-          <ion-icon name="moon-outline" slot="start"></ion-icon>
-          <ion-label class="ion-text-wrap">
-            <strong>Mejora el sueño y el ánimo:</strong> ayuda a descansar mejor y sentirse más positiva.
-          </ion-label>
-        </ion-item>
-      </ion-list>
-    </ion-card-content>
-  </ion-card>
-
-  <ion-card>
-    <ion-card-header>
-      <ion-card-title>
-        <ion-icon name="pulse-outline"></ion-icon> Tipos de Ejercicio Recomendado
-      </ion-card-title>
-    </ion-card-header>
-    <ion-card-content>
-      <ion-list>
-        <ion-item>
-          <ion-icon name="footsteps-outline" slot="start"></ion-icon>
-          <ion-label class="ion-text-wrap">
-            <strong>Resistencia:</strong> Caminar, nadar, bailar o bicicleta. 30 min / 5 días por semana en intensidad moderada.
-          </ion-label>
-        </ion-item>
-        <ion-item>
-          <ion-icon name="barbell-outline" slot="start"></ion-icon>
-          <ion-label class="ion-text-wrap">
-            <strong>Fuerza:</strong> Ejercicios con gomas o autocarga 2 veces/semana, dejando días de descanso.
-          </ion-label>
-        </ion-item>
-        <ion-item>
-          <ion-icon name="accessibility-outline" slot="start"></ion-icon>
-          <ion-label class="ion-text-wrap">
-            <strong>Estiramientos:</strong> Siempre al finalizar la rutina, nunca antes.
-          </ion-label>
-        </ion-item>
-      </ion-list>
-    </ion-card-content>
-  </ion-card>
-
-  <ion-card>
-    <ion-card-header>
-      <ion-card-title>
-        <ion-icon name="repeat-outline"></ion-icon> ¿Cómo debe ser una sesión?
-      </ion-card-title>
-    </ion-card-header>
-    <ion-card-content>
-      <ion-list>
-        <ion-item>
-          <ion-icon name="flame-outline" slot="start"></ion-icon>
-          <ion-label class="ion-text-wrap">
-            <strong>Calentamiento (5-10 min):</strong> Caminar suave + movilidad articular (cuello, hombros, caderas…).
-          </ion-label>
-        </ion-item>
-        <ion-item>
-          <ion-icon name="fitness-outline" slot="start"></ion-icon>
-          <ion-label class="ion-text-wrap">
-            <strong>Parte principal (20-30 min):</strong> Combinación de ejercicios de resistencia y fuerza.
-          </ion-label>
-        </ion-item>
-        <ion-item>
-          <ion-icon name="leaf-outline" slot="start"></ion-icon>
-          <ion-label class="ion-text-wrap">
-            <strong>Vuelta a la calma (5-10 min):</strong> Estiramientos suaves: cuello, brazos, espalda, piernas.
-          </ion-label>
-        </ion-item>
-      </ion-list>
-    </ion-card-content>
-  </ion-card>
-  
-
-  <ion-card>
-    <ion-card-header>
-      <ion-card-title>
-        <ion-icon name="checkmark-circle-outline"></ion-icon> Consejos Útiles
-      </ion-card-title>
-    </ion-card-header>
-    <ion-card-content>
-      <ion-list>
-        <ion-item>
-          <ion-icon name="body-outline" slot="start"></ion-icon>
-          <ion-label class="ion-text-wrap">
-            <strong>Postura adecuada:</strong> Abdomen activo, espalda recta y rodillas ligeramente flexionadas.
-          </ion-label>
-        </ion-item>
-        <ion-item>
-          <ion-icon name="water-outline" slot="start"></ion-icon>
-          <ion-label class="ion-text-wrap">
-            <strong>Hidratación:</strong> Beber agua con frecuencia durante el ejercicio.
-          </ion-label>
-        </ion-item>
-        <ion-item>
-          <ion-icon name="heart-outline" slot="start"></ion-icon>
-          <ion-label class="ion-text-wrap">
-            <strong>Escucha tu cuerpo:</strong> No hacer ejercicios con dolor y descansar si hay fatiga.
-          </ion-label>
-        </ion-item>
-        <ion-item>
-          <ion-icon name="alarm-outline" slot="start"></ion-icon>
-          <ion-label class="ion-text-wrap">
-            <strong>Empieza poco a poco:</strong> Sesiones cortas de 15 minutos también cuentan.
-          </ion-label>
-        </ion-item>
-      </ion-list>
-    </ion-card-content>
-  </ion-card>
-
-  <ion-card>
-    <ion-card-header>
-      <ion-card-title>
-        <ion-icon name="flame-outline"></ion-icon> Motivación y Hábitos
-      </ion-card-title>
-    </ion-card-header>
-    <ion-card-content>
-      <ion-list>
-        <ion-item>
-          <ion-icon name="calendar-outline" slot="start"></ion-icon>
-          <ion-label class="ion-text-wrap">
-            <strong>Planifica tu semana:</strong> Establece días y horarios fijos para moverte.
-          </ion-label>
-        </ion-item>
-        <ion-item>
-          <ion-icon name="people-outline" slot="start"></ion-icon>
-          <ion-label class="ion-text-wrap">
-            <strong>Busca apoyo:</strong> Camina con una amiga o familiar para motivarte.
-          </ion-label>
-        </ion-item>
-        <ion-item>
-          <ion-icon name="sparkles-outline" slot="start"></ion-icon>
-          <ion-label class="ion-text-wrap">
-            <strong>¡Celebra tus logros!</strong> Cada paso cuenta en tu bienestar y recuperación.
-          </ion-label>
-        </ion-item>
-      </ion-list>
-    </ion-card-content>
-  </ion-card>
+    <section>
+      <h2>Motivación y Hábitos</h2>
+      <p><strong>Planifica tu semana:</strong> Establece días y horarios fijos para moverte.</p>
+      <p><strong>Busca apoyo:</strong> Camina con una amiga o familiar para motivarte.</p>
+      <p><strong>¡Celebra tus logros!</strong> Cada paso cuenta en tu bienestar y recuperación.</p>
+    </section>
+  </div>
 </ion-content>

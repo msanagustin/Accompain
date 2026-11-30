@@ -5,7 +5,6 @@ import { MedicationComponent } from './medication/medication.component';
 
 //import { FeedbackComponent } from './feedback/feedback.component';
 
-import { FeedbackService } from 'src/app/services/feedback/feedback.service';
 
 @Component({
   selector: 'app-diary',
@@ -14,11 +13,8 @@ import { FeedbackService } from 'src/app/services/feedback/feedback.service';
 })
 export class DiaryPage  {
 
-  app_fd: string = '0';
-
   constructor(
-    private modalCntrl: ModalController,
-    private feedbackSrvc: FeedbackService) { }
+    private modalCntrl: ModalController) { }
 
   // ngOnInit() {
   //   this.app_fd=this.feedbackSrvc.getFeedbackStatus();

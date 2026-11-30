@@ -1,3 +1,4 @@
+import { ComponentesModule } from 'src/app/components/componentes.module';
 import { NgModule } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';
@@ -11,6 +12,7 @@ import { ModalPrivacidadComponent } from './modal-privacidad/modal-privacidad.co
 
 @NgModule({
   imports: [
+    ComponentesModule,
     CommonModule,
     FormsModule,
     IonicModule,

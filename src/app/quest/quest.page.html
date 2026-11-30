@@ -32,7 +32,7 @@
           <ion-card-title>{{ t.titulo }}</ion-card-title>
         </ion-card-header>
         <ion-card-content>
-          <p class="estado">Estado: <b [class.si]="t.abierto">{{ t.abierto ? 'Disponible' : 'Cerrado' }}</b></p>
+          <p class="estado">Estado: <b [class.si]="t.abierto">{{ t.abierto ? 'Disponible' : 'Aún no disponible' }}</b></p>
           <p class="detalle" *ngIf="t.sigla">{{ t.nombre }} ({{ t.sigla }})</p>
           <p class="detalle">{{ t.abierto ? 'Tiempo estimado: ' + t.minutos + ' minutos' : t.texto }}</p>
           <ion-button mode="ios" expand="block" [disabled]="!t.abierto" [routerLink]="t.ruta">Comenzar</ion-button>

@@ -1,99 +1,34 @@
 <ion-header>
   <ion-toolbar class="ppal-toolbar">
     <ion-buttons slot="start" class="close-buttons">
-      <ion-back-button text="" aria-label="Volver" icon="arrow-back" color='light' defaultHref="../home"></ion-back-button>
+      <ion-back-button text="" aria-label="Volver" icon="arrow-back" color='light' defaultHref="/tabs/home"></ion-back-button>
     </ion-buttons>
-    <ion-title>Perfil</ion-title>
+    <ion-title>Mi perfil</ion-title>
   </ion-toolbar>
-  
 </ion-header>
 
-
 <ion-content>
-  <app-tamano-letra></app-tamano-letra>
+  <div class="ac-pagina">
+    <section class="ac-panel letra"><app-tamano-letra></app-tamano-letra></section>
 
+    <section class="ac-panel">
+      <h2 class="ac-titulo">Mis datos</h2>
+      <dl class="ac-datos" *ngIf="patient">
+        <div><dt>Nombre</dt><dd>{{ patient.nombre || 'Sin datos' }}</dd></div>
+        <div><dt>Apellidos</dt><dd>{{ patient.apellidos || 'Sin datos' }}</dd></div>
+        <div><dt>Sexo</dt><dd>{{ patient.sexo === 'M' ? 'Mujer' : (patient.sexo === 'H' ? 'Hombre' : 'Sin datos') }}</dd></div>
+        <div><dt>Fecha de nacimiento</dt><dd>{{ patient.nacimiento || 'Sin datos' }}</dd></div>
+      </dl>
+    </section>
 
-  <ion-item-divider>
-    <ion-label>
-      Mis datos
-    </ion-label>
-  </ion-item-divider>
+    <section class="ac-panel">
+      <h2 class="ac-titulo">Mi tratamiento</h2>
+      <dl class="ac-datos">
+        <div><dt>Tratamiento</dt><dd>{{ treatment?.tratamiento || 'Sin datos' }}</dd></div>
+        <div><dt>Fecha de inicio del tratamiento</dt><dd>{{ treatment?.fecha_tratamiento || 'Sin datos' }}</dd></div>
+      </dl>
+    </section>
 
-  <ion-item>
-    <ion-grid *ngIf="patient">
-      <ion-row>
-        <ion-col class="profile-att" style="font-weight: bold;" size=5>Nombre</ion-col>
-        <ion-col size=7>{{ patient.nombre }}</ion-col>
-      </ion-row>
-
-      <ion-row>
-        <ion-col class="profile-att" style="font-weight: bold;" size=5>Apellidos</ion-col>
-        <ion-col size=7>{{ patient.apellidos }}</ion-col>
-      </ion-row>
-
-      <ion-row>
-        <ion-col class="profile-att" style="font-weight: bold;" size=5>Sexo</ion-col>
-        <ion-col size=7>{{ patient.sexo === 'M' ? 'Mujer' : (patient.sexo === 'H' ? 'Hombre' : 'Sin datos') }}</ion-col>
-      </ion-row>
-
-      <ion-row>
-        <ion-col class="profile-att" style="font-weight: bold;" size=5>Fecha de nacimiento</ion-col>
-        <ion-col size=7>{{ patient.nacimiento || 'Sin datos' }}</ion-col>
-      </ion-row>
-
-      <!-- <ion-row>
-        <ion-col class="profile-att" style="font-weight: bold;" size=5>Tipo primario</ion-col>
-        <ion-col size=7>{{ patient.tipo_primario }}</ion-col>
-      </ion-row> -->
-    </ion-grid>
-  </ion-item>
-
-  <ion-item-divider>
-    <ion-label>
-      Mi tratamiento
-    </ion-label>
-  </ion-item-divider>
-
-  <ion-item>
-    <ion-grid>
-      <ion-row>
-        <ion-col class="profile-att" style="font-weight: bold;" size=5>Tratamiento</ion-col>
-        <ion-col size=7>{{ treatment?.tratamiento || 'Sin datos' }}</ion-col>
-      </ion-row>
-
-      <ion-row>
-        <ion-col class="profile-att" style="font-weight: bold;" size=5>Fecha de inicio del tratamiento</ion-col>
-        <ion-col>{{ treatment?.fecha_tratamiento || 'Sin datos' }}</ion-col>
-      </ion-row>
-    </ion-grid>
-  </ion-item>
-
-  <!-- REPRESENTAR UNA LISTA DE MEDICAMENTOS BASALES -->
-  <!-- <ion-item-divider>
-    <ion-label>
-      Mi medicación
-    </ion-label>
-  </ion-item-divider> -->
-  
-  <!-- <ion-item> -->
-   <!-- <ion-grid>
-    <ion-row>
-      <ion-col class="profile-att" style="font-weight: bold;">Medicación rutinaria</ion-col>
-    </ion-row>
-    <ion-row>
-      <ion-col><ion-list *ngFor="let part of med">
-        <ion-label><ion-icon name="checkmark-circle"></ion-icon> {{part}}</ion-label>
-      </ion-list></ion-col>
-    </ion-row>
-   </ion-grid> -->
-
-   <!-- <ion-row>
-        <ion-col class="profile-att" size=5>Zonas tratadas</ion-col>
-        <ion-col><ion-list *ngFor="let part of treated_parts">
-          <ion-label>{{part.name}}</ion-label>
-        </ion-list></ion-col>
-      </ion-row> -->
-  <!-- </ion-item> -->
-  
+    <button type="button" class="ac-boton borde" routerLink="/tabs/home/information/acerca">Acerca de Accompain</button>
+  </div>
 </ion-content>
-

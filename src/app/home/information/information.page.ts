@@ -1,6 +1,8 @@
 import { Component, OnInit, ViewChild } from '@angular/core';
 import { ActivatedRoute, Router } from '@angular/router';
 import { IonContent, ModalController } from '@ionic/angular';
+import { Capacitor } from '@capacitor/core';
+import { App } from '@capacitor/app';
 import { ModalLegalComponent } from './modal-legal/modal-legal.component';
 import { ModalPrivacidadComponent } from './modal-privacidad/modal-privacidad.component';   // CAMBIO 12.2
 import { PatientService } from 'src/app/services/patient/patient.service';
@@ -28,6 +30,7 @@ export class InformationPage implements OnInit {
   patient: Patient = null;
   cargando = true;
   error = false;
+  version = '';
 
   // CAMBIO 19: infoA = información del grupo (o, si no hay, la del tipo); infoB = la del tipo, solo si existen las dos
   infoA: InfoCancer | null = null;
@@ -51,6 +54,9 @@ export class InformationPage implements OnInit {
   ngOnInit() {
     this.temaId = this.ruta.snapshot.paramMap.get('tema');
     this.cargar();
+    if (Capacitor.isNativePlatform()) {
+      App.getInfo().then(i => this.version = i.version).catch(() => {});
+    }
   }
 
   async cargar(): Promise<void> {

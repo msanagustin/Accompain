@@ -1,3 +1,4 @@
+import { ComponentesModule } from 'src/app/components/componentes.module';
 import { NgModule } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { FormsModule, ReactiveFormsModule } from '@angular/forms';
@@ -16,6 +17,7 @@ import { MedicationComponent } from 'src/app/home/diary/medication/medication.co
 
 @NgModule({
   imports: [
+    ComponentesModule,
     CommonModule,
     FormsModule,
     ReactiveFormsModule,

@@ -1,5 +1,6 @@
 .fondo { --background: #fff; }
-.pagina { padding: 16px 16px 32px; max-width: 640px; margin: 0 auto; }
+.pagina { display: flex; flex-direction: column; box-sizing: border-box; min-height: 100%; padding: 16px; max-width: 640px; margin: 0 auto; }
+.al-final { margin-top: auto; }
 
 .selector { display: flex; gap: 8px; margin-bottom: 16px;
   button { flex: 1; display: flex; align-items: center; justify-content: center; gap: 8px; min-height: 50px; border: 2px solid #b9cfdf; border-radius: 14px; background: #fff; color: #12303a; font-size: 18px; font-weight: 600; }

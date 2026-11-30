@@ -36,6 +36,10 @@
     <button type="button" class="fila lila" *ngFor="let t of temasApp" (click)="abrir(t.id)">
       <ion-icon [name]="t.icono" aria-hidden="true"></ion-icon><span>{{ t.titulo }}<small>{{ t.resumen }}</small></span><ion-icon class="flecha" name="chevron-forward" aria-hidden="true"></ion-icon></button>
 
+    <h2>Ayuda</h2>
+    <button type="button" class="fila gris" (click)="abrir('acerca')">
+      <ion-icon name="information-circle-outline" aria-hidden="true"></ion-icon><span>Acerca de Accompain<small>Quién la hace, versión y privacidad</small></span><ion-icon class="flecha" name="chevron-forward" aria-hidden="true"></ion-icon></button>
+
     <h2>Contacto ayuda técnica Accompain</h2>
     <button type="button" class="boton" (click)="soporte.escribir()"><ion-icon name="mail-outline" aria-hidden="true"></ion-icon>Escribir a soporte</button>
     <p class="correo">inc_accompain.hrc&#64;salud.madrid.org</p>
@@ -74,7 +78,28 @@
       <button type="button" class="boton" [routerLink]="[t.ruta]">{{ t.boton }}</button>
     </ng-container>
 
-    <ng-container *ngIf="!info && !tema && temaId !== 'emociones'">
+    <!-- CAMBIO 28: Acerca de. Los datos salen de la información legal de la propia app -->
+    <ng-container *ngIf="temaId === 'acerca'">
+      <img class="marca" src="assets/img/accompain.jpg" alt="Accompain">
+      <h1>Acerca de Accompain</h1>
+      <p>Accompain es una aplicación móvil de monitorización del dolor oncológico. Es una herramienta de apoyo para su médico y <b>no es una aplicación de diagnóstico</b>.</p>
+      <app-aviso-urgencias></app-aviso-urgencias>
+      <section><h2>Titulares</h2>
+        <p>Fundación para la Investigación Biomédica del Hospital Universitario Ramón y Cajal (FIBIOHRC)</p>
+        <p>Universidad Politécnica de Madrid (UPM)</p>
+        <div class="logos"><img src="assets/img/logo-huryc.jpg" alt="Hospital Universitario Ramón y Cajal"><img src="assets/img/logo_irycis.png" alt="IRYCIS"><img src="assets/img/logo.jpg" alt="Universidad Politécnica de Madrid"></div></section>
+      <section><h2>Accesibilidad</h2>
+        <p>Puede cambiar el tamaño de la letra en "Mi perfil" y ampliar la pantalla con dos dedos. Si algo le resulta difícil de usar, escríbanos.</p>
+        <button type="button" class="boton" (click)="soporte.escribir()"><ion-icon name="mail-outline" aria-hidden="true"></ion-icon>Escribir a soporte</button></section>
+      <section><h2>Documentos</h2>
+        <div class="legales">
+          <button type="button" (click)="openModalPrivacidad()">Política de privacidad</button>
+          <button type="button" (click)="openModalInfo()">Información legal Accompain</button>
+        </div></section>
+      <p class="version" *ngIf="version">Versión {{ version }}</p>
+    </ng-container>
+
+    <ng-container *ngIf="!info && !tema && temaId !== 'emociones' && temaId !== 'acerca'">
       <div class="aviso" *ngIf="cargando"><ion-spinner name="crescent"></ion-spinner></div>
       <div class="aviso" *ngIf="!cargando">
         <p>No se ha podido cargar la información sobre su enfermedad. Compruebe su conexión a internet.</p>

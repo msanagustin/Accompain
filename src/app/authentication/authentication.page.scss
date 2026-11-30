@@ -1,6 +1,6 @@
 .login { --background: linear-gradient(180deg, #ffffff 0, #ffffff 250px, #e3eef6 560px); }
 .logos { display: flex; align-items: center; justify-content: space-between; gap: 14px; padding: 14px 18px 6px;
-  img { height: 38px; width: auto; max-width: 42%; object-fit: contain; } .upm { height: 46px; } }
+  img { height: 38px; width: auto; min-width: 0; max-width: 42%; flex: 0 1 auto; object-fit: contain; } .upm { height: 46px; flex: none; } }
 :host-context(.plt-ios) .cabecera-logos { padding-top: calc(env(safe-area-inset-top, 47px) + 8px); }   /* CAMBIO 14.2 */
 .logo-app { display: block; width: 78%; max-width: 340px; margin: 12px auto 16px; }
 .contenido { padding: 0 18px 32px; max-width: 520px; margin: 0 auto; }

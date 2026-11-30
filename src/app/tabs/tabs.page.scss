@@ -3,4 +3,5 @@
 ion-tab-bar { --background: #fff; border-top: 1px solid #dfe8ef; height: 66px; }
 ion-tab-button { --color: #43606f; --color-selected: #1f6391; font-weight: 600; }
 ion-tab-button ion-label { font-size: 12.5px; }
+@media (max-width: 374px) { ion-tab-button { --padding-start: 2px; --padding-end: 2px; } ion-tab-button ion-label { font-size: 11.5px; } }
 ion-tab-button ion-icon { font-size: 26px; }

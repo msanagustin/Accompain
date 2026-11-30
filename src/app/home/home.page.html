@@ -32,7 +32,7 @@
 
     <button type="button" class="baldosa diario" [routerLink]="['diary']">
       <ion-icon name="add-circle-outline" aria-hidden="true"></ion-icon>
-      <span>Anotar mi dolor o medicación<small>Diario de dolor</small></span>
+      <span>Anotar mi dolor o medicación<small>Diario del dolor</small></span>
     </button>
 
     <!-- CAMBIO 17.3 / 18.2: la configuración (grupos-cancer.ts) decide si hay Dieta y Ejercicio -->
@@ -40,7 +40,7 @@
       <button type="button" class="baldosa info" [routerLink]="['information']">
         <ion-icon name="book-outline" aria-hidden="true"></ion-icon><span>Información</span></button>
       <button type="button" class="baldosa dieta" *ngIf="tarjetas.includes('dieta_ejercicio')" [routerLink]="['ejerdieta']">
-        <ion-icon name="fitness-outline" aria-hidden="true"></ion-icon><span>Dieta y ejercicio</span></button>
+        <ion-icon name="fitness-outline" aria-hidden="true"></ion-icon><span>Alimentación y ejercicio</span></button>
     </div>
 
     <h2>Mis últimos registros</h2>
@@ -57,5 +57,6 @@
       <li *ngFor="let m of last_medication_forms | slice:0:10"><span>{{ m.fecha_med }}<br><b>{{ m.name }}</b></span><b>{{ m.units }} ud.</b></li>
       <li class="sin" *ngIf="last_medication_forms.length === 0">Aún no ha anotado medicación de rescate.</li>
     </ul>
+    <app-aviso-urgencias></app-aviso-urgencias>
   </div>
 </ion-content>
