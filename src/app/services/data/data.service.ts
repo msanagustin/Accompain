@@ -1,5 +1,6 @@
 import { HttpClient, HttpHeaders } from '@angular/common/http';
 import {Injectable} from '@angular/core';
+import { Observable, of } from 'rxjs';
 
 import { BODYIMPORT } from 'src/app/shared/body-import';
 import { BODYEXPORT } from './../../shared/body-export';
@@ -32,9 +33,13 @@ export class DataService {
   // ===============================================================================================
   // EXPORT DATA DE REDCAP A LA APLICACIÓN
   // ===============================================================================================
-  export(record: number, forms: string, fields: string[]){
-    this.body_export.append("records", JSON.stringify(record));
-    this.body_export.append("forms", forms);
+  export(record: number, forms: string, fields: string[]): Observable<any> {
+    // CAMBIO 21: sin paciente no se pregunta nada; y set() en vez de append() para no arrastrar peticiones anteriores
+    if (!record) {
+      return of([] as any);
+    }
+    this.body_export.set("records", JSON.stringify(record));
+    this.body_export.set("forms", forms);
     //this.body_export.append("fields", JSON.stringify(fields));
       
     var res = this.http.post<any>(this.url, this.body_export.toString(), this.httpOptions);
@@ -56,7 +61,8 @@ export class DataService {
   // IMPORT DATA DE LA APLICACIÓN A REDCAP
   // ===============================================================================================
   import(data){
-    this.body_import.append('data', JSON.stringify(data));
+    // CAMBIO 21: set() en vez de append(): antes cada envío volvía a mandar todos los anteriores
+    this.body_import.set('data', JSON.stringify(data));
     var res = this.http.post<any>(this.url, this.body_import.toString(), this.httpOptions);
     return res;
   }

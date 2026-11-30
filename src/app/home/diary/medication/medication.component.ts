@@ -45,7 +45,7 @@ export class MedicationComponent implements OnInit {
   ) {
 
     this.form = this.formBuilder.group({
-      fecha_med: new FormControl(null, [Validators.required])
+      fecha_med: new FormControl(moment().format('YYYY-MM-DD'), [Validators.required])   // CAMBIO 21: hoy por defecto
     });
 
     this.medicine_form = this.formBuilder.group({
@@ -122,7 +122,7 @@ export class MedicationComponent implements OnInit {
       }).catch(err => {
         this.enviando = false;
         console.error('Error al enviar medicación:', err);
-        this.errorAlert.envioFallido(() => this.postMedForm(), 'No se han podido enviar los datos');
+        this.errorAlert.envioFallido(() => this.postMedForm(), 'No se han podido enviar los datos', err);
       });
     }
   }
@@ -132,7 +132,7 @@ export class MedicationComponent implements OnInit {
   }
   
   leaveModal(): void {
-    if(this.form.value.fecha_med == undefined && this.medication_form.length == 0){
+    if(this.medication_form.length == 0){
       this.dismissModal();
     } else {
       this.presentAlertConfirm();
@@ -182,7 +182,8 @@ export class MedicationComponent implements OnInit {
   async presentToast() {
     const toast = await this.toastCntrl.create({
       message: 'Sus respuestas se han registrado correctamente.',
-      duration: 2000,
+      duration: 4000,
+      cssClass: 'toast-grande',
       mode: 'ios',
       color: "success"
     });

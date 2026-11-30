@@ -1,6 +1,6 @@
 /* Fondo con un tono lila pastel */
 .custom-background {
-    background-color: #f3e5f5; /* Lila pastel */
+    background-color: #eef4f9; /* Lila pastel */
 }
 
 /* Contenedor de cada pregunta */
@@ -22,7 +22,7 @@ ion-text {
 h4 {
     font-weight: bold;
     font-size: 18px;
-    color: #995ea9; /* Morado oscuro */
+    color: #2f6a94; /* Morado oscuro */
 }
 
 /* Párrafos descriptivos */
@@ -34,7 +34,7 @@ p {
 
 /* Mejor presentación del ion-select */
 .custom-select {
-    background: #e1bee7; /* Lila claro */
+    background: #f3f7fb; /* Lila claro */
     border-radius: 10px;
     padding: 6px;
 }
@@ -43,7 +43,7 @@ p {
 .send-button {
     font-weight: bold;
     font-size: 18px;
-    background-color: #8e24aa; /* Morado */
+    background-color: #2f6a94; /* Morado */
     color: white;
     border-radius: 15px;
     box-shadow: 2px 4px 6px rgba(0, 0, 0, 0.15);
@@ -51,7 +51,7 @@ p {
 }
 
 .send-button:hover {
-    background-color: #6a1b9a;
+    background-color: #1b4f72;
 }
 
 /* Título centrado en la barra superior */
@@ -59,22 +59,11 @@ p {
     font-size: 1.4em;
     font-weight: bold;
     text-align: center;
-    color: #d33f6a !important; /* Rojo/rosa */
 }
 
-/* ESTILO CORREGIDO PARA QUE EL ENCABEZADO TENGA FONDO BLANCO Y LETRAS ROJAS */
-.ppal-toolbar {
-    background-color: white !important; /* Fondo blanco */
-    color: #d33f6a !important; /* Letras en rojo/rosa */
-    --ion-color-primary: white !important;
-    --background: white !important;
-}
 
-/* Asegurar que el título se vea rojo/rosa */
-ion-title {
-    color: #d33f6a !important; /* Rojo/rosa */
-    font-weight: bold;
-}
+
+
 
 /* Eliminar cualquier sombra o borde en el toolbar */
 ion-toolbar {

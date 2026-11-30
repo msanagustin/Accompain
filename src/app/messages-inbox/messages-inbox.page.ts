@@ -16,6 +16,7 @@ export class MessagesInboxPage implements OnInit {
   public read_messages = [];
 
   segmentModel: string;
+  cargado = false;   // CAMBIO 21
 
   constructor(
     private messageSrvc: MessagesService,
@@ -31,7 +32,9 @@ export class MessagesInboxPage implements OnInit {
   }
 
   ionViewWillEnter() {
-    this.getMessageList(null);
+    if (this.id) {
+      this.getMessageList(null);
+    }
   }
 
   async getStorage(){
@@ -41,6 +44,7 @@ export class MessagesInboxPage implements OnInit {
   getMessageList(event){
     this.messageSrvc.getMessageList(this.id).subscribe(data => {
 
+      this.cargado = true;
       this.unread_messages = data.filter(m => m.mensaje_leido === '0')
       this.read_messages = data.filter(m => m.mensaje_leido === '1')
 

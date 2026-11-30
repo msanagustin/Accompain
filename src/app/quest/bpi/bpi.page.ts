@@ -122,8 +122,7 @@ export class BpiPage implements OnInit {
   // Cuestionario de bpi
   postBpiForm(): void {
 
-    var date = this.dateTimeSrvc.getCurrentDateTime()
-    var date2 = date.getFullYear()+"-"+(date.getMonth()+1)+"-"+date.getDate();
+    const date2 = this.dateTimeSrvc.getFechaRedcap();   // CAMBIO 21
     this.bpi_form.fecha_bpi = date2;
 
     var i = 0;
@@ -161,7 +160,7 @@ export class BpiPage implements OnInit {
     }).catch(err => {
       this.enviando = false;
       console.error('Error al enviar BPI:', err);
-      this.errorAlert.envioFallido(() => this.enviarFormulario());
+      this.errorAlert.envioFallido(() => this.enviarFormulario(), undefined, err);
     });
   }
 
@@ -274,7 +273,8 @@ export class BpiPage implements OnInit {
   async presentToast() {
     const toast = await this.toastCntrl.create({
       message: 'Sus respuestas se han registrado correctamente.',
-      duration: 2000,
+      duration: 4000,
+      cssClass: 'toast-grande',
       mode: 'ios',
       color: "success"
     });

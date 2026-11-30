@@ -31,22 +31,9 @@
         <p>{{ feedback.question }}</p>
       </ion-text>
 
-      <ion-range mode="ios"
-                 min="1"
-                 max="5"
-                 step="1"
-                 snaps="true"
-                 ticks="true"
-                 pin="true"
-                 [(ngModel)]="feedback_form[feedback.redcap_value]">
-        <ion-label slot="start">1</ion-label>
-        <ion-label slot="end">5</ion-label>
-      </ion-range>
-
-      <div class="respuesta-elegida" *ngIf="feedback_form[feedback.redcap_value]">
-        <ion-text color="primary">
-          <small>Respuesta seleccionada: {{ feedback_form[feedback.redcap_value] }}</small>
-        </ion-text>
+      <div class="numeros" role="radiogroup" [attr.aria-label]="feedback.question">
+        <button type="button" role="radio" *ngFor="let n of [1,2,3,4,5]" [class.elegido]="feedback_form[feedback.redcap_value] === n"
+          [attr.aria-checked]="feedback_form[feedback.redcap_value] === n" (click)="feedback_form[feedback.redcap_value] = n">{{ n }}</button>
       </div>
     </div>
   </div>

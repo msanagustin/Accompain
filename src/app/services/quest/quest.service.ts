@@ -5,6 +5,8 @@ import { QuestControl } from 'src/app/interfaces/quest-control';
 import { AuthenticationService } from '../authentication/authentication.service';
 import { DataService } from '../data/data.service';
 import { PatientService } from '../patient/patient.service';
+import { GrupoCancerService } from '../grupo-cancer/grupo-cancer.service';   // CAMBIO 21
+import { CuestionarioId } from 'src/app/const/grupos-cancer';
 import { StorageService } from '../storage/storage.service';
 import { Patient } from 'src/app/redcap_interfaces/patient'; //yo
 
@@ -54,7 +56,8 @@ export class QuestService {
     private patientSrvc: PatientService,
     private storage: StorageService,
     private authSrvc: AuthenticationService,
-    private dataSrvc: DataService) { 
+    private dataSrvc: DataService,
+    private grupoSrvc: GrupoCancerService) {   // CAMBIO 21 
       this.getStorage().then(data => {})
       this.todayDate = moment().format('DD-MM-YYYY');
         console.log('>> QuestService')
@@ -162,182 +165,113 @@ async getPatientData(): Promise<any> {
     return datos;
   }
 
-  getEnableState(){
-    return new Promise <any>((resolve) =>{
-      this.patientSrvc.getControlQuest(this.id).subscribe(data => {
-                console.log("data", data);
+  // CAMBIO 21: última escritura de los controles. Se espera antes de volver a leerlos, para que
+  // un cuestionario recién enviado no aparezca otra vez como disponible.
+  private escritura: Promise<any> = Promise.resolve();
+  private manual = false;
 
-        // this.control_feedback = data[0].feedback;
-        if (data[0].control_manual === '0'){
-          this.control_enable = data[0].control_manual;
-          console.log("data", data)
+  async getEnableState(): Promise<any> {
+    await this.escritura;
+    const data: any[] = await this.patientSrvc.getControlQuest(this.id).toPromise();
+    const c = Array.isArray(data) ? data[0] : null;
+    if (!c) {
+      return null;   // sin ficha de control: se quedan las fechas
+    }
+    this.control_enable = c.control_manual;
+    this.hayControlModulo = c.control_modulo !== undefined;
+    // Solo hay control manual si el médico lo ha marcado. Vacío = manda el calendario.
+    this.manual = c.control_manual !== undefined && c.control_manual !== '' && c.control_manual !== '0';
 
-        }else{
-          if (data[0].control_bpi === '0'){
-            this.isenabledBPI = false;
-          } else {
-            this.isenabledBPI = true;
-          }
-      
-          if (data[0].control_qlq === '0'){
-            this.isenabledQLQ = false;
-          } else {
-            this.isenabledQLQ = true;
-          }
-      
-          if (data[0].control_sintomas === '0'){
-            this.isenabledSymp = false;
-          } else {
-            this.isenabledSymp = true;
-          }
-
-          if (data[0].control_mini_cog === '0'){
-            this.isenabledMC = false;
-          } else {
-            this.isenabledMC = true;
-          }
-
-          if (data[0].control_qlqbr === '0'){
-            this.isenabledQLQbr = false;
-          } else {
-            this.isenabledQLQbr = true;
-          }
-          if (data[0].control_sintomasmama === '0'){
-            this.isenabledSympmama = false;
-          } else {
-            this.isenabledSympmama = true;
-          }
-          if (data[0].control_estetica === '0'){
-            this.isenabledEstetica = false;
-          } else {
-            this.isenabledEstetica = true;
-          }
-          if (data[0].control_feedback === '0'){
-            this.isenabledFeedback = false;
-          } else {
-            this.isenabledFeedback = true;
-          }
-          // CAMBIO 20: misma codificación que control_qlq
-          this.hayControlModulo = data[0].control_modulo !== undefined;
-          if (data[0].control_modulo === '0'){
-            this.isenabledModulo = false;
-          } else if (this.hayControlModulo) {
-            this.isenabledModulo = true;
-          }
-
-          this.control_enable = data[0].control_manual;
-        }
-        resolve(null);
-      });
-    });
-  }
-
-  postEnableState(){
-    var enabledBPI: string;
-    var enabledQLQ: string;
-    var enabledSymp: string;
-    var enabledMC: string;
-    var enabledQLQbr: string;
-    var enabledSympmama: string;
-    var enabledEstetica: string;
-    var enabledFeedback: string;
-
-    if(this.isenabledBPI){
-      enabledBPI = '1';
-    }else{
-      enabledBPI = '0';
-    }
-    if(this.isenabledQLQ){
-      enabledQLQ = '1';
-    }else{
-      enabledQLQ = '0';
-    }
-    if(this.isenabledSymp){
-      enabledSymp = '1';
-    }else{
-      enabledSymp = '0';
-    }
-    if(this.isenabledMC){
-      enabledMC = '1';
-    }else{
-      enabledMC = '0';
-    }
-    if(this.isenabledQLQbr){
-      enabledQLQbr = '1';
-    }else{
-      enabledQLQbr = '0';
-    }
-    if(this.isenabledSympmama){
-      enabledSympmama = '1';
-    }else{
-      enabledSympmama = '0';
-    }
-    if(this.isenabledEstetica){
-      enabledEstetica = '1';
-    }else{
-      enabledEstetica = '0';
-    }
-    if(this.isenabledFeedback){
-      enabledFeedback = '1';
-    }else{
-      enabledFeedback = '0';
-    }
-
-    const data: QuestControl[] = [];
-      const mensaje: QuestControl = {
-        record_id: this.id,
-        //feedback: this.control_feedback,
-        control_manual: this.control,
-        control_bpi: enabledBPI,
-        control_qlq: enabledQLQ,
-        control_sintomas: enabledSymp,
-        control_mini_cog: enabledMC,
-        control_qlqbr: enabledQLQbr,
-        control_sintomasmama: enabledSympmama,
-        control_estetica: enabledEstetica,
-        control_feedback: enabledFeedback,
-        control_cuestionarios_complete: '2'
-      };
+    if (this.manual) {
+      // Abierto solo si vale '1' (antes un campo vacío contaba como abierto)
+      this.isenabledBPI = c.control_bpi === '1';
+      this.isenabledQLQ = c.control_qlq === '1';
+      this.isenabledSymp = c.control_sintomas === '1';
+      this.isenabledMC = c.control_mini_cog === '1';
+      this.isenabledQLQbr = c.control_qlqbr === '1';
+      this.isenabledSympmama = c.control_sintomasmama === '1';
+      this.isenabledEstetica = c.control_estetica === '1';
       if (this.hayControlModulo) {
-        mensaje.control_modulo = this.isenabledModulo ? '1' : '0';   // CAMBIO 20
+        this.isenabledModulo = c.control_modulo === '1';
       }
-      data.push(mensaje);
-
-      if (this.control_enable !== 'undefined') {
-        this.dataSrvc.import(data).subscribe((res) => {
-        });
-      }
-  }
-
-  blockQuest(quest: number){
-    if(quest === 1){
-      this.isenabledBPI = false;
-    }else if(quest === 2){
-      this.isenabledQLQ = false;
-    }else if(quest === 3){
-      this.isenabledSymp = false;
-    }else if(quest === 4){
-      this.isenabledMC = false;
-    }else if(quest === 5){
-      this.isenabledQLQbr = false;
-    }else if(quest === 6){
-      this.isenabledSympmama = false;
-    }else if(quest === 7){
-      this.isenabledEstetica = false;
-    }else if(quest === 8){
-      this.isenabledFeedback = false;
-    }else if(quest === 9){
-      this.isenabledModulo = false;   // CAMBIO 20 (módulo EORTC; posición 8 de los arrays)
-  }
-    
-  }
-
-  loadQuestBadge(){
-    if (this.isenabledBPI===false && this.isenabledQLQ===false && this.isenabledSymp===false && this.isenabledMC===false && this.isenabledQLQbr===false && this.isenabledSympmama===false, this.isenabledEstetica = false &&  this.isenabledFeedback === false){
-      return false;
-    } else {
-      return true;
     }
+    // Usabilidad no tiene calendario ni contador en REDCap: la abre siempre su propio control
+    this.isenabledFeedback = c.control_feedback === '1';
+    return null;
+  }
+
+  // Guarda en REDCap el estado de los cuestionarios (modo calendario).
+  // En control manual no se escribe: se pisaría lo que el médico haya cambiado mientras tanto.
+  postEnableState(): void {
+    if (this.control_enable === 'undefined' || this.manual) {
+      return;
+    }
+    const v = (abierto: boolean) => abierto ? '1' : '0';
+    const mensaje: QuestControl = {
+      record_id: this.id,
+      control_bpi: v(this.isenabledBPI),
+      control_qlq: v(this.isenabledQLQ),
+      control_sintomas: v(this.isenabledSymp),
+      control_mini_cog: v(this.isenabledMC),
+      control_qlqbr: v(this.isenabledQLQbr),
+      control_sintomasmama: v(this.isenabledSympmama),
+      control_estetica: v(this.isenabledEstetica),
+      control_cuestionarios_complete: '2'
+    };
+    if (this.hayControlModulo) {
+      mensaje.control_modulo = v(this.isenabledModulo);   // CAMBIO 20
+    }
+    this.escribirControl(mensaje);
+  }
+
+  // Las escrituras van en fila, una detrás de otra
+  private escribirControl(mensaje: QuestControl): void {
+    this.escritura = this.escritura
+      .then(() => this.dataSrvc.import([mensaje]).toPromise())
+      .catch(err => console.error('No se pudo guardar el control de cuestionarios:', err));
+  }
+
+  // Cierra el cuestionario recién enviado (1 BPI, 2 QLQ, 3 Síntomas, 4 Mini-Cog, 5 QLQ-BR23,
+  // 6 Síntomas mama, 7 Estética, 8 Usabilidad, 9 módulo EORTC)
+  blockQuest(quest: number){
+    const campos: { [n: number]: [string, keyof QuestControl] } = {
+      1: ['isenabledBPI', 'control_bpi'],
+      2: ['isenabledQLQ', 'control_qlq'],
+      3: ['isenabledSymp', 'control_sintomas'],
+      4: ['isenabledMC', 'control_mini_cog'],
+      5: ['isenabledQLQbr', 'control_qlqbr'],
+      6: ['isenabledSympmama', 'control_sintomasmama'],
+      7: ['isenabledEstetica', 'control_estetica'],
+      8: ['isenabledFeedback', 'control_feedback'],
+      9: ['isenabledModulo', 'control_modulo']
+    };
+    const campo = campos[quest];
+    if (!campo) {
+      return;
+    }
+    (this as any)[campo[0]] = false;
+
+    // CAMBIO 21: se guarda ya en REDCap, y SOLO el campo de este cuestionario
+    if (this.control_enable === 'undefined' || (quest === 9 && !this.hayControlModulo)) {
+      return;
+    }
+    const mensaje: any = { record_id: this.id, control_cuestionarios_complete: '2' };
+    mensaje[campo[1]] = '0';
+    this.escribirControl(mensaje);
+  }
+
+  // CAMBIO 21: hay aviso "!" solo si ESTE paciente tiene algún cuestionario abierto.
+  // El Mini-Cog no cuenta: todavía no se guarda, así que nunca se cerraría.
+  loadQuestBadge(){
+    const tiene = (id: CuestionarioId) => this.grupoSrvc.tieneCuestionario(this.tipo_primario, id);
+    return this.isenabledBPI
+      || (this.isenabledQLQ && tiene('qlq'))
+      || (this.isenabledSymp && tiene('sintomas'))
+      || (this.isenabledSympmama && tiene('sintomasmama'))
+      || (this.isenabledQLQbr && tiene('qlqbr'))
+      || (this.isenabledEstetica && tiene('estetica'))
+      || (this.isenabledModulo && !!this.grupoSrvc.moduloEortc(this.tipo_primario))
+      || this.isenabledFeedback;
   }
 
   //Sacamos la fecha de inicio de tratamiento
@@ -400,7 +334,7 @@ async getPatientData(): Promise<any> {
               } else {
                 this.numEstetica = +data[0].num_estetica;
               }
-              if (data[0].num_feedback === '') {
+              if (!data[0].num_feedback) {   // CAMBIO 21: el campo no existe en REDCap
                 this.numFeedback = 0;
               } else {
                 this.numFeedback = +data[0].num_feedback;
@@ -480,37 +414,36 @@ async getPatientData(): Promise<any> {
           return;
         }
     
-        const today = moment(this.todayDate, 'DD-MM-YYYY');
+        const today = moment().startOf('day');   // CAMBIO 21: la fecha de hoy, no la del arranque de la app
     
-        // Validamos cada periodo
-        for (let i = 0; i < this.periodos.length - 1; i++) {
-          const periodStart = moment(this.periodos[i], 'DD-MM-YYYY');
-          const periodEnd = moment(this.periodos[i + 1], 'DD-MM-YYYY');
-    
-          if (!today.isValid() || !periodStart.isValid() || !periodEnd.isValid()) {
-            console.error(`Fechas inválidas para el periodo ${i + 1}:`, { today, periodStart, periodEnd });
+        // CAMBIO 21: fuera de todo periodo, cerrado (antes se quedaba el valor anterior)
+        this.isenabledBPI = this.isenabledQLQ = this.isenabledSymp = this.isenabledMC = false;
+        this.isenabledQLQbr = this.isenabledSympmama = this.isenabledEstetica = this.isenabledModulo = false;
+
+        // Cada periodo va desde su fecha hasta la siguiente. El último (12 meses) no tiene siguiente:
+        // queda abierto hasta que el paciente lo complete (CAMBIO 21; antes no se abría nunca).
+        for (let i = 0; i < this.periodos.length; i++) {
+          const inicio = moment(this.periodos[i], 'DD-MM-YYYY');
+          const fin = i + 1 < this.periodos.length ? moment(this.periodos[i + 1], 'DD-MM-YYYY') : null;
+
+          if (!today.isValid() || !inicio.isValid() || (fin && !fin.isValid())) {
+            console.error(`Fechas inválidas para el periodo ${i + 1}`);
             continue;
           }
-    
-          if (today.isBetween(periodStart, periodEnd, 'days', '[)')) {
-            console.log(`Hoy está en el rango del Periodo ${i + 1}.`);
-            
-            // Ejemplo: Lógica específica para cada periodo
+
+          if (today.isSameOrAfter(inicio, 'day') && (!fin || today.isBefore(fin, 'day'))) {
             this.isenabledBPI = this.numBPI <= i;
             this.isenabledQLQ = this.numQLQ <= i;
             this.isenabledSymp = this.numSymp <= i;
-            this.isenabledSympmama = this.numSymp <= i;
+            this.isenabledSympmama = this.numSympmama <= i;   // CAMBIO 21: antes miraba numSymp
             this.isenabledMC = this.numMC <= i;
-            this.isenabledEstetica = (this.numEstetica <= i );  
-            this.isenabledQLQbr = (this.numQLQbr <= i ); 
-            this.isenabledFeedback = (this.numFeedback <= i );         //&& this.tipo_primario === 8);
-            this.isenabledModulo = (this.numModulo <= i );   // CAMBIO 20: mismos periodos que el QLQ-C30
-            console.log("isenabledQLQbr:", this.isenabledQLQbr, "numQLQbr:", this.numQLQbr, "tipo_primario:", this.tipo_primario);
-    
+            this.isenabledEstetica = this.numEstetica <= i;
+            this.isenabledQLQbr = this.numQLQbr <= i;
+            this.isenabledModulo = this.numModulo <= i;   // CAMBIO 20: mismos periodos que el QLQ-C30
             break;
           }
         }
-    
+
         // Devuelve el estado habilitado/deshabilitado
         const datos = [this.isenabledBPI, this.isenabledQLQ, this.isenabledSymp, this.isenabledMC, this.isenabledQLQbr, this.isenabledSympmama, this.isenabledEstetica, this.isenabledFeedback, this.isenabledModulo];
         resolve(datos);

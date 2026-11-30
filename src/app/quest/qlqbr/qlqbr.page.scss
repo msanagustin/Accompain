@@ -1,6 +1,6 @@
 /* Fondo con color suave */
 .custom-background {
-    background-color: #fce4ec; /* Rosa pastel */
+    background-color: #eef4f9; /* Rosa pastel */
 }
 
 /* Contenedor de cada pregunta */
@@ -22,7 +22,7 @@ ion-text {
 h4 {
     font-weight: bold;
     font-size: 18px;
-    color: #d81b60; /* Rosa fuerte */
+    color: #2f6a94; /* Rosa fuerte */
 }
 
 /* Párrafos descriptivos */
@@ -34,7 +34,7 @@ p {
 
 /* Mejor presentación del ion-select */
 .custom-select {
-    background: #f8bbd0; /* Rosa claro */
+    background: #f3f7fb; /* Rosa claro */
     border-radius: 8px;
     padding: 5px;
 }
@@ -43,7 +43,7 @@ p {
 .send-button {
     font-weight: bold;
     font-size: 18px;
-    background-color: #d81b60; /* Rosa fuerte */
+    background-color: #2f6a94; /* Rosa fuerte */
     color: white;
     border-radius: 12px;
     box-shadow: 2px 4px 6px rgba(0, 0, 0, 0.2);
@@ -51,13 +51,12 @@ p {
 }
 
 .send-button:hover {
-    background-color: #c2185b;
+    background-color: #1b4f72;
 }
 /* Título centrado en la barra superior */
 .title-text {
     font-size: 1.4em;
     font-weight: bold;
     text-align: center;
-    color: #d33f6a; /* Rojo elegante */
   }
   

@@ -51,4 +51,8 @@
     </ion-item>
   </ion-list>   
 
+  <!-- CAMBIO 21 -->
+  <p class="sin-mensajes" *ngIf="cargado && segmentModel == 'unread_messages' && unread_messages.length == 0">No tiene mensajes nuevos.</p>
+  <p class="sin-mensajes" *ngIf="cargado && segmentModel == 'read_messages' && read_messages.length == 0">Aún no hay mensajes leídos.</p>
+
 </ion-content>

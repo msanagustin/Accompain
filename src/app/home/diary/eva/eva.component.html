@@ -1,125 +1,3 @@
-<!-- <ion-header [translucent]="true">
-  <ion-toolbar class="ppal-modal-toolbar" >
-    <ion-title style="font-weight: bold;">Nivel de dolor (EVA)</ion-title>
-    <ion-button mode="ios" class="close-button" color="light" slot="end" fill="clear" (click)="leaveModal()">
-      <ion-icon name="close"></ion-icon>
-    </ion-button>
-  </ion-toolbar>
-</ion-header>
-
-<ion-content>
-  
-  <p><ion-text style="font-weight: bold;">Fecha de evaluación del dolor:</ion-text></p>
-
-  <ion-item>
-    <ion-label style="font-weight: bold;">Fecha</ion-label>
-    <ion-datetime mode="ios" displayFormat="DD-MM-YYYY" [max]="todayDate" placeholder="Seleccione una fecha"
-      [(ngModel)]="eva_form.fecha_eva" name="createdOn" cancelText="Cancelar" doneText="Hecho"></ion-datetime>
-  </ion-item>
-
-  <p>Teniendo en cuenta la escala que se muestra en la imagen, <ion-text style="font-weight: bold;">¿cuál es su dolor actual?</ion-text></p>
-    
-  <ion-item>
-    <ion-img src="assets/img/eva.jpeg"></ion-img>
-  </ion-item>
-
-  <ion-item>
-    <ion-label style="font-weight: bold; font-size: 110%;">Nivel de dolor: {{eva_form.eva}}</ion-label>
-  </ion-item>
-
-  <ion-text>
-    <br>
-    <ion-range mode="ios" min="0" max="10" step="1" snaps="true" ticks="true" pin="true"
-      [(ngModel)]="eva_form.eva">
-    </ion-range>
-  </ion-text>
-
-
-<ion-list>
-  <ion-row>
-    <ion-col>
-      <ion-button mode="ios" style="font-weight: bold;" class="send-button" expand="block" size="large" 
-        (click)="postEvaForm()">ENVIAR CUESTIONARIO</ion-button>
-    </ion-col>
-  </ion-row>
-</ion-list>
-
-</ion-content> -->
-  
-<!-- <ion-header [translucent]="true">
-  <ion-toolbar class="ppal-modal-toolbar" >
-    <ion-title style="font-weight: bold;">Nivel de dolor (EVA)</ion-title>
-    <ion-button mode="ios" class="close-button" color="light" slot="end" fill="clear" (click)="leaveModal()">
-      <ion-icon name="close"></ion-icon>
-    </ion-button>
-  </ion-toolbar>
-</ion-header>
-<ion-content>
-
-  <p>
-    <ion-text style="font-weight: bold;">
-      Introduzca su nivel de dolor:
-    </ion-text>
-  </p>
-
-  <p>
-    Teniendo en cuenta la escala que se muestra en la imagen,
-    <ion-text style="font-weight: bold;">¿cuál es su dolor actual?</ion-text>
-  </p>
-
-  <ion-item lines="none">
-    <ion-img src="assets/img/eva.jpeg" alt="Escala EVA"></ion-img>
-  </ion-item>
-
-  <ion-item>
-    <ion-label style="font-weight: bold; font-size: 110%;">Fecha</ion-label>
-    <ion-datetime
-      mode="ios"
-      displayFormat="DD-MM-YYYY"
-      [max]="todayDate"
-      placeholder="Seleccione una fecha"
-      [(ngModel)]="eva_form.fecha_eva"
-      name="createdOn"
-      cancelText="Cancelar"
-      doneText="Hecho">
-    </ion-datetime>
-  </ion-item>
-
-  <ion-item>
-    <ion-label style="font-weight: bold; font-size: 110%;">
-      Nivel de dolor: {{eva_form.eva}}
-    </ion-label>
-  </ion-item>
-
-  <ion-range
-    mode="ios"
-    min="0"
-    max="10"
-    step="1"
-    snaps="true"
-    ticks="true"
-    pin="true"
-    [(ngModel)]="eva_form.eva">
-  </ion-range>
-
-  <ion-list>
-    <ion-row>
-      <ion-col>
-        <ion-button
-          mode="ios"
-          style="font-weight: bold;"
-          class="send-button"
-          expand="block"
-          size="large"
-          (click)="postEvaForm()">
-          ENVIAR CUESTIONARIO
-        </ion-button>
-      </ion-col>
-    </ion-row>
-  </ion-list>
-
-</ion-content> -->
-
 <ion-header [translucent]="true">
   <ion-toolbar class="ppal-modal-toolbar" >
     <ion-title style="font-weight: bold;">Nivel de dolor (EVA)</ion-title>
@@ -149,7 +27,7 @@
   <!-- ✅ CASILLA 1: Fecha -->
   <ion-card class="eva-card">
     <ion-card-content>
-      <ion-label class="eva-label">📅 Fecha del dolor</ion-label>
+      <ion-label class="eva-label">Fecha del dolor</ion-label>
       <ion-item lines="full">
         <ion-datetime
           mode="ios"
@@ -168,17 +46,12 @@
   <!-- ✅ CASILLA 2: Nivel de dolor -->
   <ion-card class="eva-card">
     <ion-card-content>
-      <ion-label class="eva-label">🔢 Nivel de dolor: {{eva_form.eva}}</ion-label>
-      <ion-range
-        mode="ios"
-        min="0"
-        max="10"
-        step="1"
-        snaps="true"
-        ticks="true"
-        pin="true"
-        [(ngModel)]="eva_form.eva">
-      </ion-range>
+      <ion-label class="eva-label">Nivel de dolor: {{ eva_form.eva === undefined ? 'pulse un número' : eva_form.eva }}</ion-label>
+      <!-- CAMBIO 21: botones en vez de deslizador, para que no haya un 0 marcado sin querer -->
+      <div class="numeros" role="radiogroup" aria-label="Nivel de dolor">
+        <button type="button" role="radio" *ngFor="let n of niveles" [class.elegido]="eva_form.eva === n"
+          [attr.aria-checked]="eva_form.eva === n" (click)="eva_form.eva = n">{{ n }}</button>
+      </div>
     </ion-card-content>
   </ion-card>
 

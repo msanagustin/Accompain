@@ -38,8 +38,7 @@ export class QlqPage implements OnInit {
 
   postQlqForm(): void {
 
-    var date = this.dateTimeSrvc.getCurrentDateTime()
-    var date2 = date.getFullYear()+"-"+(date.getMonth()+1)+"-"+date.getDate();
+    const date2 = this.dateTimeSrvc.getFechaRedcap();   // CAMBIO 21
     this.qlq_form.fecha_qlq = date2;
 
     var i = 0;
@@ -68,7 +67,7 @@ export class QlqPage implements OnInit {
     }).catch(err => {
       this.enviando = false;
       console.error('Error al enviar QLQ-C30:', err);
-      this.errorAlert.envioFallido(() => this.enviarFormulario());
+      this.errorAlert.envioFallido(() => this.enviarFormulario(), undefined, err);
     });
   }
 
@@ -99,7 +98,8 @@ export class QlqPage implements OnInit {
   async presentToast() {
     const toast = await this.toastCntrl.create({
       message: 'Sus respuestas se han registrado correctamente.',
-      duration: 2000,
+      duration: 4000,
+      cssClass: 'toast-grande',
       mode: 'ios',
       color: "success"
     });

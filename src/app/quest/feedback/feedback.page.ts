@@ -5,6 +5,7 @@ import { Feedback } from 'src/app/redcap_interfaces/feedback';
 import { DatetimeService } from 'src/app/services/datetime/datetime.service';
 
 import { FeedbackService } from 'src/app/services/feedback/feedback.service';
+import { QuestService } from 'src/app/services/quest/quest.service';
 import { ErrorAlertService } from 'src/app/services/error-alert/error-alert.service';
 
 @Component({
@@ -25,7 +26,8 @@ export class FeedbackPage implements OnInit {
     private toastCntrl: ToastController,
     private modalCntrl: ModalController,
     private router: Router,
-    private errorAlert: ErrorAlertService   // CAMBIO 9
+    private errorAlert: ErrorAlertService,   // CAMBIO 9
+    private questSrvc: QuestService         // CAMBIO 21
   ) {}
 
   ngOnInit() {
@@ -60,8 +62,7 @@ export class FeedbackPage implements OnInit {
   //   }
   // }
   postFeedbackForm(): void {
-    const date = this.dateTimeSrvc.getCurrentDateTime();
-    const formattedDate = `${date.getFullYear()}-${date.getMonth() + 1}-${date.getDate()}`;
+    const formattedDate = this.dateTimeSrvc.getFechaRedcap();   // CAMBIO 21
     this.feedback_form.fecha_usabilidad = formattedDate;
   
     const totalPreguntas = 10; // ✅ Número fijo
@@ -84,13 +85,14 @@ export class FeedbackPage implements OnInit {
 
     this.feedbackSrvc.postFeedbackForm(this.feedback_form).then(() => {
       this.enviando = false;
+      this.questSrvc.blockQuest(8);   // CAMBIO 21
       this.feedback_form = {};
       this.router.navigateByUrl("tabs/home");
       this.presentToast();
     }).catch(err => {
       this.enviando = false;
       console.error('Error al enviar feedback:', err);
-      this.errorAlert.envioFallido(() => this.enviarFeedback());
+      this.errorAlert.envioFallido(() => this.enviarFeedback(), undefined, err);
     });
   }
   
@@ -132,7 +134,8 @@ export class FeedbackPage implements OnInit {
   async presentToast() {
     const toast = await this.toastCntrl.create({
       message: 'Sus respuestas se han registrado correctamente.',
-      duration: 2000,
+      duration: 4000,
+      cssClass: 'toast-grande',
       mode: 'ios',
       color: "success"
     });

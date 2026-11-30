@@ -190,3 +190,6 @@ ion-toast.toast-grande::part(message) {
   font-size: 22px;
   font-weight: 600;
 }
+
+/* CAMBIO 21: texto de los desplegables legible */
+ion-select { --placeholder-color: #444; --placeholder-opacity: 1; }

@@ -1,4 +1,6 @@
-import { Component, OnInit } from '@angular/core';
+import { Component, OnDestroy, OnInit } from '@angular/core';
+import { NavigationEnd, Router } from '@angular/router';
+import { Subscription } from 'rxjs';
 import * as moment from 'moment';
 import { QuestService } from '../services/quest/quest.service';
 import { TabsPage } from '../tabs/tabs.page';
@@ -14,7 +16,7 @@ import { Patient } from '../redcap_interfaces/patient'; //para coger el tipo_pri
   styleUrls: ['quest.page.scss']
 })
 
-export class QuestPage implements OnInit{
+export class QuestPage implements OnInit, OnDestroy {
 
   todayDate: string;
 
@@ -41,7 +43,8 @@ export class QuestPage implements OnInit{
     private questSrvc: QuestService,
     private questTabs: TabsPage,
     private avisosSrvc: AvisosService,   // CAMBIO 10
-    private grupoSrvc: GrupoCancerService   // CAMBIO 17
+    private grupoSrvc: GrupoCancerService,   // CAMBIO 17
+    private router: Router   // CAMBIO 21
     // private questPatient: Patient
 
     ) {
@@ -85,32 +88,70 @@ export class QuestPage implements OnInit{
   // }
 
 
-// 20-11 
-ngOnInit() {
-  this.questSrvc.getStorage().then(() => {
-    this.questSrvc.getPatientData().then((data) => {
-      this.tipoPrimario = Array.isArray(data) ? data[0].tipo_primario : data.tipo_primario;
-      console.log("tipoPrimario:", this.tipoPrimario);
-    
-      
-      // Llamar a enable() después de inicializar tipoPrimario
-      this.questSrvc.getQuestData().then((data) => {
-        this.periodos = data;
-        this.questSrvc.enable().then(() => {
-          this.numQuest = this.questSrvc.getNumQuest();
-          this.periodo();
-          console.log("periodo", this.periodos);
-          // Habilitar los cuestionarios según la lógica
-          this.questSrvc.getEnableState().then(() => {
-            this.enableCheck = this.questSrvc.getEnableInfo();
-            this.questTabs.questBadge();
-            this.actualizarAvisos();   // CAMBIO 10
-          });
-        });
-      });
+  // CAMBIO 21: todo se carga en un único sitio (cargar): al entrar en Encuestas, al volver de un
+  // cuestionario y al refrescar. Así el estado que se ve es siempre el de REDCap.
+  private cargando = false;
+  private repetir = false;
+  private rutaSub: Subscription;
+
+  ngOnInit() {
+    this.rutaSub = this.router.events.subscribe(e => {
+      if (e instanceof NavigationEnd && e.urlAfterRedirects.startsWith('/tabs/quest')) {
+        this.cargar();
+      }
     });
-  });
-}
+  }
+
+  ngOnDestroy() {
+    if (this.rutaSub) {
+      this.rutaSub.unsubscribe();
+    }
+  }
+
+  async cargar(): Promise<void> {
+    if (this.cargando) {
+      this.repetir = true;   // ya hay una carga en marcha: se repite al acabar, con los datos nuevos
+      return;
+    }
+    this.cargando = true;
+    try {
+      await this.questSrvc.getStorage();
+      const paciente = await this.questSrvc.getPatientData();
+      this.tipoPrimario = Array.isArray(paciente) ? paciente[0].tipo_primario : paciente.tipo_primario;
+      this.periodos = await this.questSrvc.getQuestData();
+      await this.questSrvc.enable();
+      await this.questSrvc.getEnableState();
+      this.numQuest = this.questSrvc.getNumQuest();
+      this.enableCheck = this.questSrvc.getEnableInfo();
+      this.periodo();
+      this.questTabs.questBadge();
+      this.actualizarAvisos();   // CAMBIO 10
+    } catch (err) {
+      console.error('No se pudieron cargar los cuestionarios:', err);
+    } finally {
+      this.cargando = false;
+      if (this.repetir) {
+        this.repetir = false;
+        this.cargar();
+      }
+    }
+  }
+
+  // Qué se dice cuando un cuestionario está cerrado
+  textoCerrado(periodo: string): string {
+    if (!periodo || periodo === 'Calculando..') {
+      return 'Cargando…';
+    }
+    return periodo === 'CERRADO' ? 'Ya lo ha completado todas las veces previstas.' : 'Disponible a partir del: ' + periodo;
+  }
+
+  // ¿Tiene este paciente algo que hacer?
+  get hayDisponibles(): boolean {
+    const e = this.enableCheck;
+    return e[0] || (e[1] && this.tiene('qlq')) || (e[2] && this.tiene('sintomas')) || e[3]
+      || (e[4] && this.tiene('qlqbr')) || (e[5] && this.tiene('sintomasmama')) || (e[6] && this.tiene('estetica'))
+      || e[7] || (!!this.moduloEortc && e[8]);
+  }
 
   //ESTO FUNCIONA POR LO MENOS
   // ngOnInit() {
@@ -177,20 +218,7 @@ ngOnInit() {
   }
 
   ionViewWillEnter(){
-    this.enableCheck = this.questSrvc.getEnableInfo();
-    this.questSrvc.getQuestData().then(data => {
-      this.periodos = data;
-      this.numQuest = this.questSrvc.getNumQuest();
-      console.log("Datos cargados correctamente:", this.numQuest);
-      this.periodo();
-      this.questTabs.questBadge();
-      // CAMBIO 10: al volver a Encuestas tras completar uno, se programa el siguiente.
-      // Solo si ngOnInit ya cargó tipoPrimario (si no, se nombrarían cuestionarios equivocados).
-      if (this.tipoPrimario !== undefined) {
-        this.actualizarAvisos();
-      }
-      //this.tipoPrimario();   //20-11
-    });
+    this.cargar();
   }
 
   ionViewDidLeave(){
@@ -198,24 +226,10 @@ ngOnInit() {
   }
 
   refresh(event) {
-    this.enableCheck = this.questSrvc.getEnableInfo();
-    this.questSrvc.getQuestData().then(data => {
-      this.periodos = data;
-      this.numQuest = this.questSrvc.getNumQuest();
-      this.periodo();
-      
-      //Función encargada del control manual
-      this.questSrvc.getEnableState().then(data => {
-        this.enableCheck=this.questSrvc.getEnableInfo();
-        this.questTabs.questBadge();
-        this.actualizarAvisos();   // CAMBIO 10
-
-      if (event)
-        {event.target.complete();}
-      }, error => {
-      if (event)
-        {event.target.complete();}
-      });
+    this.cargar().then(() => {
+      if (event) {
+        event.target.complete();
+      }
     });
   }
 // tipoPrimario(){
@@ -255,7 +269,7 @@ ngOnInit() {
     }
 
   console.log("numquest4 es: ", this.numQuest[4], "tipo primario;", this.tipoPrimario);
-    if (this.numQuest[4]<7 && this.tipoPrimario === 8){
+    if (this.numQuest[4]<7 && Number(this.tipoPrimario) === 8){
       this.periodoQLQbr = this.periodos[this.numQuest[4]];
       console.log("numquest4 es: ", this.numQuest[4], "tipo primario;", this.tipoPrimario);
       console.log("periodo qlqbr", this.periodoQLQbr);

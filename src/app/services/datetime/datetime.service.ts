@@ -42,6 +42,11 @@ export class DatetimeService {
         return moment().toDate();
     }
 
+    // CAMBIO 21: fecha de hoy como la espera REDCap (con ceros: 2027-01-05)
+    getFechaRedcap(): string {
+        return moment().format('YYYY-MM-DD');
+    }
+
     createDateFromString(date: string): Date {
         return moment(date).toDate();
     }

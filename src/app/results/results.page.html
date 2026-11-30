@@ -8,20 +8,21 @@
 
 <ion-content [fullscreen]="true">
   
-  <ion-refresher slot="fixed" (ionRefresh)="[patientEva($event), patientNumQuest($event)]">
+  <ion-refresher slot="fixed" (ionRefresh)="actualizar($event)">
     <ion-refresher-content></ion-refresher-content>
   </ion-refresher>
   
   <div class="ion-padding">
+    <p class="ion-text-center" *ngIf="errorDatos" style="font-size: 18px;">No se han podido cargar sus datos. Deslice hacia abajo para volver a intentarlo.</p>
  
     <ion-card>
       <ion-card-header class="ion-text-center" style="font-weight: bold; font-size: 130%;">
-        EVA en el último mes
+        Nivel de dolor (EVA) en los últimos 30 días
       </ion-card-header>
       <ion-card-content>
-        <canvas #lineCanvas style="position: relative; height:30vh; width:40vw"></canvas>
+        <canvas #lineCanvas [hidden]="noData || errorDatos" style="position: relative; height:30vh; width:40vw"></canvas>
         <ion-item *ngIf="noData" lines="none">
-          <ion-label class="ion-text-wrap" color="danger" style="font-weight: bold; font-size: 110%;">Aún no existen datos de EVA en {{mes}}</ion-label>
+          <ion-label class="ion-text-wrap ion-text-center" style="font-size: 110%;">Aún no ha registrado su nivel de dolor en los últimos 30 días. Puede hacerlo en "Diario de dolor".</ion-label>
         </ion-item>
       </ion-card-content>
     </ion-card>

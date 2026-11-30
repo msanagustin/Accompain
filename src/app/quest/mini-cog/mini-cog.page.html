@@ -17,7 +17,7 @@
         <p>A continuación, al pulsar sobre el siguiente botón en el que pone "Sonido", va a escuchar tres palabras que necesita recordar ahora y más tarde.</p>
         <ion-button mode="ios" style="font-weight: bold;" class="send-button" expand="block" size="large" 
         (click)="playPalabras()" [disabled]="buttonDisabled">Sonido</ion-button>
-        <p class="deslizar"><i>Desliza a la izquierda para continuar <<</i></p>
+        <p class="deslizar"><i>Deslice a la izquierda para continuar <<</i></p>
       </div>
     </ng-template>
 
@@ -41,7 +41,7 @@
         <br>
         <ion-button mode="ios" style="font-weight: bold;" class="send-button" expand="block" size="large" 
         (click)="comprobarPalabras()" [disabled]="comprobarDisabled">Comprobar</ion-button>
-        <p class="deslizar"><i>Desliza a la izquierda para continuar <<</i></p>
+        <p class="deslizar"><i>Deslice a la izquierda para continuar <<</i></p>
       </div>
     </ng-template>
 
@@ -56,7 +56,7 @@
         </ion-list>
         <ion-button mode="ios" style="font-weight: bold;" class="send-button" expand="block" size="large" 
         (click)="mostrarSiguienteInstruccion()" [disabled]="buttonDisabled2">Siguiente</ion-button> 
-        <p *ngIf="mostrarDeslizar" class="deslizar"><i>Desliza a la izquierda para continuar <<</i></p>
+        <p *ngIf="mostrarDeslizar" class="deslizar"><i>Deslice a la izquierda para continuar <<</i></p>
       </div>
     </ng-template> 
 
@@ -67,7 +67,7 @@
         <p>A continuación, tome una foto de su dibujo. Pulse en <i>"Hacer foto"</i></p>
         <ion-button (click)="iniciarCamara()">Hacer foto</ion-button>
         <img *ngIf="foto" [src]="foto" alt="Foto Capturada"> 
-        <p *ngIf="mostrarDeslizar" class="deslizar"><i>Desliza a la izquierda para continuar <<</i></p>
+        <p *ngIf="mostrarDeslizar" class="deslizar"><i>Deslice a la izquierda para continuar <<</i></p>
       </div>
     </ng-template>
 

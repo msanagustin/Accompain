@@ -40,7 +40,7 @@
 /* Fondo con color suave */
 /* Fondo con un tono más relajante */
 .custom-background {
-    background-color: #e0f7fa; /* Azul pastel */
+    background-color: #eef4f9; /* Azul pastel */
 }
 
 /* Contenedor de cada pregunta */
@@ -62,7 +62,7 @@ ion-text {
 h4 {
     font-weight: bold;
     font-size: 18px;
-    color: #00796b; /* Azul oscuro */
+    color: #2f6a94; /* Azul oscuro */
 }
 
 /* Párrafos descriptivos */
@@ -74,7 +74,7 @@ p {
 
 /* Mejor presentación del ion-select */
 .custom-select {
-    background: #b2ebf2; /* Azul claro */
+    background: #f3f7fb; /* Azul claro */
     border-radius: 10px;
     padding: 5px;
 }
@@ -83,7 +83,7 @@ p {
 .send-button {
     font-weight: bold;
     font-size: 18px;
-    background-color: #009688; /* Turquesa */
+    background-color: #2f6a94; /* Turquesa */
     color: white;
     border-radius: 15px;
     box-shadow: 2px 4px 6px rgba(0, 0, 0, 0.15);
@@ -91,13 +91,12 @@ p {
 }
 
 .send-button:hover {
-    background-color: #00796b;
+    background-color: #2f6a94;
 }
 /* Título centrado en la barra superior */
 .title-text {
     font-size: 1.4em;
     font-weight: bold;
     text-align: center;
-    color: #d33f6a; /* Rojo elegante */
   }
   

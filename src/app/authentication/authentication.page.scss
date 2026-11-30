@@ -204,12 +204,22 @@ h3 {
   --padding-top: 0;
   --padding-bottom: 0;
 }
-:host-context(.plt-ios) #boxLogin ion-label {
-  margin-top: 8px;
-  margin-bottom: 8px;
+:host-context(.plt-ios) #boxLogin ion-item ion-label {
+  margin-top: 4px;
+  margin-bottom: 0;
+  font-size: 16px;
+}
+:host-context(.plt-ios) #boxLogin ion-item ion-input {
+  --padding-top: 0;
+  --padding-bottom: 4px;
+  min-height: 34px;
 }
 
 /* ===== CAMBIO 14.2: logos por debajo del notch / Dynamic Island (SOLO iOS) ===== */
 :host-context(.plt-ios) .cabecera-logos {
   padding-top: env(safe-area-inset-top, 47px);
 }
+
+/* CAMBIO 21: etiqueta siempre visible y campo compacto */
+#boxLogin ion-item ion-label { margin-top: 6px; margin-bottom: 0; font-size: 20px; }   /* la etiqueta apilada se reduce al 75 % */
+#boxLogin ion-item ion-input { --padding-top: 4px; --padding-bottom: 8px; font-size: 18px; min-height: 40px; }

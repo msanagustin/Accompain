@@ -39,8 +39,7 @@ export class SymptomsmamaPage implements OnInit {
   }
 
   postSymptomsmamaForm() {
-    const date = this.dateTimeSrvc.getCurrentDateTime();
-    const date2 = date.getFullYear() + "-" + (date.getMonth() + 1) + "-" + date.getDate();
+    const date2 = this.dateTimeSrvc.getFechaRedcap();   // CAMBIO 21
     this.symptomsmama_form.fecha_sintomas_mama = date2;
 
     // Calcular total de preguntas (principales + subpreguntas activas)
@@ -69,7 +68,7 @@ export class SymptomsmamaPage implements OnInit {
 
     this.symptomsmamaSrvc.postSymptomsmamaForm(this.symptomsmama_form).then(() => {
       this.enviando = false;
-      this.questSrvc.blockQuest(3);
+      this.questSrvc.blockQuest(6);   // CAMBIO 21: antes 3 (cerraba Síntomas general)
       this.symptomsmama_form = {};
       this.router.navigateByUrl('tabs/quest');
       this.presentToast();
@@ -77,7 +76,7 @@ export class SymptomsmamaPage implements OnInit {
     }).catch(err => {
       this.enviando = false;
       console.error('Error al enviar síntomas mama:', err);
-      this.errorAlert.envioFallido(() => this.enviarFormulario());
+      this.errorAlert.envioFallido(() => this.enviarFormulario(), undefined, err);
     });
   }
 
@@ -120,7 +119,8 @@ export class SymptomsmamaPage implements OnInit {
   async presentToast() {
     const toast = await this.toastCntrl.create({
       message: 'Sus respuestas se han registrado correctamente.',
-      duration: 2000,
+      duration: 4000,
+      cssClass: 'toast-grande',
       mode: 'ios',
       color: "success"
     });

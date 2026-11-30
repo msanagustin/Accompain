@@ -67,8 +67,7 @@ export class QlqbrPage implements OnInit {
   }
 
   postQlqbrForm(): void {
-    const date = this.dateTimeSrvc.getCurrentDateTime();
-    const date2 = date.getFullYear() + "-" + (date.getMonth() + 1) + "-" + date.getDate();
+    const date2 = this.dateTimeSrvc.getFechaRedcap();   // CAMBIO 21
     this.qlqbr_form.fecha_qlqbr = date2;
 
     const totalQuestions = this.qlqbr_questions.filter(q => !q.condition || this.shouldShowQuestion(q)).length;
@@ -100,7 +99,7 @@ export class QlqbrPage implements OnInit {
       this.enviando = false;
       console.error("❌ Error al enviar QLQBR:", err);
       // Se queda en el cuestionario con las respuestas intactas para poder reintentar
-      this.errorAlert.envioFallido(() => this.enviarFormulario());   // CAMBIO 6
+      this.errorAlert.envioFallido(() => this.enviarFormulario(), undefined, err);   // CAMBIO 6
     });
   }
 

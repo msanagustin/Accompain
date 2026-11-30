@@ -13,6 +13,7 @@ import { ErrorAlertService } from 'src/app/services/error-alert/error-alert.serv
 export class EvaComponent implements OnInit {
 
   eva_form: Eva;
+  niveles = [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10];   // CAMBIO 21
   // CAMBIO 2: evita enviar dos veces si se pulsa varias veces mientras se espera a REDCap
   enviando: boolean = false;
 
@@ -30,7 +31,8 @@ export class EvaComponent implements OnInit {
    }
 
   ngOnInit() {
-    this.eva_form.eva = 0;
+    // CAMBIO 21: fecha de hoy y ningún nivel marcado de antemano
+    this.eva_form.fecha_eva = this.todayDate;
   }
 
   
@@ -64,14 +66,14 @@ export class EvaComponent implements OnInit {
         this.enviando = false;
         console.error(err);
         // Se queda en el formulario con los datos escritos para poder reintentar
-        this.errorAlert.envioFallido(() => this.postEvaForm(), 'No se han podido enviar los datos');   // CAMBIO 6
+        this.errorAlert.envioFallido(() => this.postEvaForm(), 'No se han podido enviar los datos', err);   // CAMBIO 6
       });
       // ===== CAMBIO 2 (fin) =====
     }
   }
 
   leaveModal(): void{
-    if(this.eva_form.fecha_eva == null && this.eva_form.eva == 0){
+    if(this.eva_form.eva === undefined){
       this.dismissModal();
     } else {
       this.presentAlertConfirm();

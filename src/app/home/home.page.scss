@@ -160,3 +160,14 @@ ion-segment-button.segment-button-checked {
   padding-left: 10px;
   color: var(--ion-color-medium);
 }
+
+/* CAMBIO 21: pantallas estrechas */
+.home-date { white-space: nowrap; }
+@media (max-width: 375px) {
+  .home-date { font-size: 12px; }
+  .home-name { font-size: 20px; }
+  ion-thumbnail { display: none; }   /* deja sitio al botón de perfil */
+  .profile-button { margin-left: 2px; min-width: 42px; }
+  .scrollable-table { margin: 0 4px; }
+  .results-table ion-col { font-size: 12px; padding: 4px 1px; }
+}

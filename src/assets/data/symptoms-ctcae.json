@@ -1,0 +1,380 @@
+[
+  {
+    "id": 1,
+    "question": "Durante los últimos días, ¿ha sufrido CANSANCIO o FATIGA?",
+    "label": "Cansancio",
+    "redcap_value": "cansancio_sintoma",
+    "answers": [
+      {
+        "option": "No",
+        "redcap_value": 0
+      },
+      {
+        "option": "Sí",
+        "redcap_value": 1,
+        "properties": [
+          {
+            "question": "Frecuencia del cansancio o fatiga",
+            "label": "Frecuencia",
+            "redcap_value": "frec_cansancio",
+            "answers": [
+              {
+                "option": "Todo el día",
+                "redcap_value": 0
+              },
+              {
+                "option": "Por la mañana",
+                "redcap_value": 1
+              },
+              {
+                "option": "Por la tarde",
+                "redcap_value": 2
+              }
+            ]
+          },
+          {
+            "question": "Intensidad del cansancio o fatiga",
+            "label": "Intensidad",
+            "redcap_value": "intensidad_cansancio",
+            "answers": [
+              {
+                "option": "Leve",
+                "redcap_value": 1
+              },
+              {
+                "option": "Moderada (limitante)",
+                "redcap_value": 2
+              },
+              {
+                "option": "Obnubilación o estupor",
+                "redcap_value": 3
+              }
+            ]
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": 2,
+    "question": "Durante los últimos días, ¿ha sufrido DOLOR DE CABEZA?",
+    "label": "Cefalea",
+    "redcap_value": "cefalea_sintoma",
+    "answers": [
+      {
+        "option": "No",
+        "redcap_value": 0
+      },
+      {
+        "option": "Sí",
+        "redcap_value": 1,
+        "properties": [
+          {
+            "question": "Frecuencia de los dolores",
+            "label": "Frecuencia",
+            "redcap_value": "frec_cefalea",
+            "answers": [
+              {
+                "option": "Todo el día",
+                "redcap_value": 0
+              },
+              {
+                "option": "Por la mañana",
+                "redcap_value": 1
+              },
+              {
+                "option": "Por la tarde",
+                "redcap_value": 2
+              }
+            ]
+          },
+          {
+            "question": "Intensidad de los dolores",
+            "label": "Intensidad",
+            "redcap_value": "intensidad_cefalea",
+            "answers": [
+              {
+                "option": "Leve",
+                "redcap_value": 1
+              },
+              {
+                "option": "Moderada (limitante)",
+                "redcap_value": 2
+              },
+              {
+                "option": "Severa (muy limitante)",
+                "redcap_value": 3
+              }
+            ]
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": 3,
+    "question": "Durante los últimos días, ¿ha sufrido MAREOS?",
+    "label": "Mareos",
+    "redcap_value": "mareo_sintoma",
+    "answers": [
+      {
+        "option": "No",
+        "redcap_value": 0
+      },
+      {
+        "option": "Sí",
+        "redcap_value": 1,
+        "properties": [
+          {
+            "question": "Frecuencia de los mareos",
+            "label": "Frecuencia",
+            "redcap_value": "frec_mareo",
+            "answers": [
+              {
+                "option": "Todo el día",
+                "redcap_value": 0
+              },
+              {
+                "option": "Por la mañana",
+                "redcap_value": 1
+              },
+              {
+                "option": "Por la tarde",
+                "redcap_value": 2
+              }
+            ]
+          },
+          {
+            "question": "Intensidad de los mareos",
+            "label": "Intensidad",
+            "redcap_value": "intensidad_mareo",
+            "answers": [
+              {
+                "option": "Leve inestabilidad",
+                "redcap_value": 1
+              },
+              {
+                "option": "Moderada inestabilidad(limitante)",
+                "redcap_value": 2
+              },
+              {
+                "option": "Severa inestabilidad (muy limitante)",
+                "redcap_value": 3
+              }
+            ]
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": 4,
+    "question": "Durante los últimos días, ¿ha sufrido NÁUSEAS?",
+    "label": "Nauseas",
+    "redcap_value": "nauseas_sintoma",
+    "answers": [
+      {
+        "option": "No",
+        "redcap_value": 0
+      },
+      {
+        "option": "Sí",
+        "redcap_value": 1,
+        "properties": [
+          {
+            "question": "Frecuencia de las náuseas",
+            "label": "Frecuencia",
+            "redcap_value": "frec_nauseas",
+            "answers": [
+              {
+                "option": "Todo el día",
+                "redcap_value": 0
+              },
+              {
+                "option": "Por la mañana",
+                "redcap_value": 1
+              },
+              {
+                "option": "Por la tarde",
+                "redcap_value": 2
+              }
+            ]
+          },
+          {
+            "question": "Consecuencia de las náuseas",
+            "label": "Consecuencias",
+            "redcap_value": "consecuencias_nauseas",
+            "answers": [
+              {
+                "option": "Pérdida de apetito",
+                "redcap_value": 1
+              },
+              {
+                "option": "Disminución de la ingesta (sin pérdida de peso significativa)",
+                "redcap_value": 2
+              },
+              {
+                "option": "Disminución severa de la ingesta",
+                "redcap_value": 3
+              }
+            ]
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": 5,
+    "question": "Durante los últimos días, ¿ha sufrido VÓMITOS?",
+    "label": "Vomitos",
+    "redcap_value": "vomito_sintoma",
+    "answers": [
+      {
+        "option": "No",
+        "redcap_value": 0
+      },
+      {
+        "option": "Sí",
+        "redcap_value": 1,
+        "properties": [
+          {
+            "question": "Frecuencia de los vómitos",
+            "label": "Frecuencia",
+            "redcap_value": "frec_vomito",
+            "answers": [
+              {
+                "option": "Todo el día",
+                "redcap_value": 0
+              },
+              {
+                "option": "Por la mañana",
+                "redcap_value": 1
+              },
+              {
+                "option": "Por la tarde",
+                "redcap_value": 2
+              }
+            ]
+          },
+          {
+            "question": "Intensidad de los vómitos",
+            "label": "Intensidad",
+            "redcap_value": "intensidad_vomito",
+            "answers": [
+              {
+                "option": "1-2 episodios (en 24h)",
+                "redcap_value": 1
+              },
+              {
+                "option": "3-5 episodios (en 24h)",
+                "redcap_value": 2
+              },
+              {
+                "option": "6 o más episodios (en 24h)",
+                "redcap_value": 3
+              }
+            ]
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": 6,
+    "question": "Durante los últimos días, ¿ha sufrido ESTREÑIMIENTO (3 o más días sin deposición)?",
+    "label": "Estreñimiento",
+    "redcap_value": "estrenimiento_sintoma",
+    "answers": [
+      {
+        "option": "No",
+        "redcap_value": 0
+      },
+      {
+        "option": "Sí",
+        "redcap_value": 1,
+        "properties": [
+          {
+            "question": "Frecuencia del estreñimiento",
+            "label": "Frecuencia",
+            "redcap_value": "frec_estrenimiento",
+            "answers": [
+              {
+                "option": "Ocasional o intermitente",
+                "redcap_value": 1
+              },
+              {
+                "option": "Persistente (con laxantes/enemas)",
+                "redcap_value": 2
+              },
+              {
+                "option": "Estreñimiento con evacuación manual indicada",
+                "redcap_value": 3
+              }
+            ]
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": 7,
+    "question": "Durante los últimos días, ¿ha sufrido DIARREA (3 o más deposiciones al día)?",
+    "label": "Diarrea",
+    "redcap_value": "diarrea_sintoma",
+    "answers": [
+      {
+        "option": "No",
+        "redcap_value": 0
+      },
+      {
+        "option": "Sí",
+        "redcap_value": 1,
+        "properties": [
+          {
+            "question": "Incremento de las deposiciones por día (sobre la normalidad)",
+            "label": "Incremento",
+            "redcap_value": "intensidad_diarrea",
+            "answers": [
+              {
+                "option": "1-4 deposiciones",
+                "redcap_value": 1
+              },
+              {
+                "option": "4-6 deposiciones",
+                "redcap_value": 2
+              },
+              {
+                "option": "7 o más deposiciones",
+                "redcap_value": 3
+              }
+            ]
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": 8,
+    "question": "¿Ha sufrido otros síntomas no mencionados anteriormente?",
+    "label": "Otros síntomas",
+    "redcap_value": "otros_sintomas",
+    "answers": [
+      {
+        "option": "No",
+        "redcap_value": 0
+      },
+      {
+        "option": "Sí",
+        "redcap_value": 1,
+        "properties": [
+          {
+            "question": "Indique cuáles han sido los síntomas no mencionados:",
+            "label": "Escriba sus síntomas",
+            "redcap_value": "nuevos_sintomas",
+            "input_type": "text"
+          }
+        ]
+      }
+    ]
+  }
+]

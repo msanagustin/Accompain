@@ -264,7 +264,7 @@ export class EortcPage implements OnInit {
       this.enviando = false;
       console.error('❌ Error al enviar EORTC:', err);
       // Se queda en el cuestionario con las respuestas intactas para poder reintentar
-      this.errorAlert.envioFallido(() => this.enviar());
+      this.errorAlert.envioFallido(() => this.enviar(), undefined, err);
     });
   }
 

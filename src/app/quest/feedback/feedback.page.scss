@@ -82,3 +82,26 @@ ion-content {
     font-size: 130%;
 }
   
+
+/* CAMBIO 21: números grandes, fáciles de pulsar */
+.numeros {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: 12px;
+}
+.numeros button {
+  flex: 1 0 44px;
+  min-width: 44px;
+  min-height: 48px;
+  border: 2px solid #2874A6;
+  border-radius: 10px;
+  background: #ffffff;
+  color: #1b4f72;
+  font-size: 18px;
+  font-weight: 600;
+}
+.numeros button.elegido {
+  background: #2874A6;
+  color: #ffffff;
+}

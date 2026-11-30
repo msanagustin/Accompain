@@ -75,8 +75,8 @@ export class MiniCogPage implements OnInit {
 
   async playPalabras() {
     const alert = await this.alertController.create({
-      header: 'Asegúrate de tener el volumen al máximo',
-      message: 'Por favor, asegúrate de que el volumen de tu dispositivo esté al máximo para poder escuchar las palabras correctamente.',
+      header: 'Asegúrese de tener el volumen al máximo',
+      message: 'Por favor, asegúrese de que el volumen de su dispositivo esté al máximo para poder escuchar las palabras correctamente.',
       buttons: [
         {
           text: 'OK',
@@ -107,8 +107,8 @@ export class MiniCogPage implements OnInit {
       // Verificar que las tres palabras estén rellenadas
     if (!this.palabra1_1 || !this.palabra1_2 || !this.palabra1_3) {
       const alert = await this.alertController.create({
-        header: '¡Error!',
-        message: 'Debes rellenar todas las palabras antes de comprobar.',
+        header: 'Faltan palabras',
+        message: 'Debe rellenar todas las palabras antes de comprobar.',
         buttons: ['OK']
       });
       await alert.present();
@@ -132,7 +132,7 @@ export class MiniCogPage implements OnInit {
       if (this.intentos > 0) {
         const alert = await this.alertController.create({
           header: '¡Incorrecto!',
-          message: `Te quedan ${this.intentos} intentos.`,
+          message: `Le quedan ${this.intentos} intentos.`,
           buttons: [
             {
               text: 'OK'
@@ -152,8 +152,8 @@ export class MiniCogPage implements OnInit {
       } else {
         this.comprobarDisabled = true;
         const alert = await this.alertController.create({
-          header: '¡Agotaste tus intentos!',
-          message: 'Ya no tienes más intentos disponibles. Pase a la siguiente sección.',
+          header: 'Ha agotado los intentos',
+          message: 'Ya no tiene más intentos disponibles. Pase a la siguiente sección.',
           buttons: ['OK']
         });
         await alert.present();
@@ -234,8 +234,8 @@ export class MiniCogPage implements OnInit {
     // Verificar que las tres palabras estén rellenadas
     if (!this.palabra2_1 || !this.palabra2_2 || !this.palabra2_3) {
       const alert = await this.alertController.create({
-        header: '¡Error!',
-        message: 'Debes rellenar todas las palabras antes de enviar el cuestionario.',
+        header: 'Faltan palabras',
+        message: 'Debe rellenar todas las palabras antes de enviar el cuestionario.',
         buttons: ['OK']
       });
       await alert.present();
@@ -249,8 +249,9 @@ export class MiniCogPage implements OnInit {
 
   async presentToast() {
     const toast = await this.toastCntrl.create({
-      message: 'Sus respuestas se han registrado correctamente.',
-      duration: 2000,
+      message: 'Ha terminado el Mini-Cog.',   // CAMBIO 21: todavía no se guarda en REDCap (pendiente de Elena)
+      duration: 4000,
+      cssClass: 'toast-grande',
       mode: 'ios',
       color: "success"
     });
@@ -259,8 +260,8 @@ export class MiniCogPage implements OnInit {
 
   leaveQuest() {
     this.alertController.create({
-      header: '¿Seguro que quieres salir del cuestionario?',
-      message: 'Si sales, perderás todos tus progresos.',
+      header: '¿Seguro que quiere salir del cuestionario?',
+      message: 'Si sale, perderá las respuestas.',
       buttons: [
         {
           text: 'Permanecer',

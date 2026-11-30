@@ -14,8 +14,8 @@
 
   <div class="ion-padding">
 
-    <ion-label *ngIf="enableCheck[0] || enableCheck[1] || enableCheck[2] || enableCheck[3] || enableCheck[4] || (moduloEortc && enableCheck[8])" style="font-weight: bold; font-size: 120%;">
-      Por favor, complete los cuestionarios que están disponibles:</ion-label>
+    <ion-label style="font-weight: bold; font-size: 120%;">
+      {{ hayDisponibles ? 'Por favor, complete los cuestionarios que están disponibles:' : 'Ahora mismo no tiene cuestionarios pendientes.' }}</ion-label>
 
     <!-- Cuestionario BPI -->
     <ion-card mode="ios">
@@ -26,7 +26,7 @@
         <ion-card-subtitle *ngIf="!enableCheck[0]">Estado: <ion-text color="danger">Cerrado</ion-text></ion-card-subtitle>
       </ion-card-header>
       <ion-card-content>
-        <ion-label *ngIf="!enableCheck[0]">Disponible a partir del: {{periodoBPI}}</ion-label>
+        <ion-label *ngIf="!enableCheck[0]">{{ textoCerrado(periodoBPI) }}</ion-label>
         <ion-label *ngIf="enableCheck[0]"><ion-text style="font-weight: bold; font-size: 110%;">Brief Pain Inventory (BPI)</ion-text></ion-label>
         <p class="info_time" *ngIf="enableCheck[0]">Tiempo estimado: <ion-text style="font-weight: bold;">3 minutos</ion-text></p>
         <ion-button mode="ios" expand="block" [disabled]="!enableCheck[0]" [routerLink]="['/bpi']">Comenzar</ion-button>
@@ -42,7 +42,7 @@
         <ion-card-subtitle *ngIf="!enableCheck[1]">Estado: <ion-text color="danger">Cerrado</ion-text></ion-card-subtitle>
       </ion-card-header>
       <ion-card-content>
-        <ion-label *ngIf="!enableCheck[1]">Disponible a partir del: {{periodoQLQ}}</ion-label>
+        <ion-label *ngIf="!enableCheck[1]">{{ textoCerrado(periodoQLQ) }}</ion-label>
         <ion-label *ngIf="enableCheck[1]"><ion-text style="font-weight: bold; font-size: 110%;">Cuestionario QLQ-C30</ion-text></ion-label>
         <p class="info_time" *ngIf="enableCheck[1]">Tiempo estimado: <ion-text style="font-weight: bold;">4 minutos</ion-text></p>
         <ion-button mode="ios" expand="block" [disabled]="!enableCheck[1]" [routerLink]="['/qlq']">Comenzar</ion-button>
@@ -58,7 +58,7 @@
         <ion-card-subtitle *ngIf="!enableCheck[8]">Estado: <ion-text color="danger">Cerrado</ion-text></ion-card-subtitle>
       </ion-card-header>
       <ion-card-content>
-        <ion-label *ngIf="!enableCheck[8]">Disponible a partir del: {{periodoModulo}}</ion-label>
+        <ion-label *ngIf="!enableCheck[8]">{{ textoCerrado(periodoModulo) }}</ion-label>
         <ion-label *ngIf="enableCheck[8]"><ion-text style="font-weight: bold; font-size: 110%;">{{ mod.nombre }}</ion-text></ion-label>
         <ion-button mode="ios" expand="block" [disabled]="!enableCheck[8]" [routerLink]="['/eortc']">Comenzar</ion-button>
       </ion-card-content>
@@ -73,7 +73,7 @@
         <ion-card-subtitle *ngIf="!enableCheck[2]">Estado: <ion-text color="danger">Cerrado</ion-text></ion-card-subtitle>
       </ion-card-header>
       <ion-card-content>
-        <ion-label *ngIf="!enableCheck[2]">Disponible a partir del: {{periodoSymp}}</ion-label>
+        <ion-label *ngIf="!enableCheck[2]">{{ textoCerrado(periodoSymp) }}</ion-label>
         <ion-label *ngIf="enableCheck[2]"><ion-text style="font-weight: bold; font-size: 110%;">Cuestionario CTCAE</ion-text></ion-label>
         <p class="info_time" *ngIf="enableCheck[2]">Tiempo estimado: <ion-text style="font-weight: bold;">2 minutos</ion-text></p>
         <ion-button mode="ios" expand="block" [disabled]="!enableCheck[2]" [routerLink]="['/symptoms']">Comenzar</ion-button>
@@ -89,7 +89,7 @@
         <ion-card-subtitle *ngIf="!enableCheck[5]">Estado: <ion-text color="danger">Cerrado</ion-text></ion-card-subtitle>
       </ion-card-header>
       <ion-card-content>
-        <ion-label *ngIf="!enableCheck[5]">Disponible a partir del: {{periodoSympmama}}</ion-label>
+        <ion-label *ngIf="!enableCheck[5]">{{ textoCerrado(periodoSympmama) }}</ion-label>
         <ion-label *ngIf="enableCheck[5]"><ion-text style="font-weight: bold; font-size: 110%;">Cuestionario CTCAE</ion-text></ion-label>
         <p class="info_time" *ngIf="enableCheck[5]">Tiempo estimado: <ion-text style="font-weight: bold;">2 minutos</ion-text></p>
         <ion-button mode="ios" expand="block" [disabled]="!enableCheck[5]" [routerLink]="['/symptomsmama']">Comenzar</ion-button>
@@ -106,7 +106,7 @@
       <ion-card-subtitle *ngIf="!enableCheck[4]">Estado: <ion-text color="danger">Cerrado</ion-text></ion-card-subtitle>
     </ion-card-header>
     <ion-card-content>
-      <ion-label *ngIf="!enableCheck[4]">Disponible a partir del: {{periodoQLQbr}}</ion-label>
+      <ion-label *ngIf="!enableCheck[4]">{{ textoCerrado(periodoQLQbr) }}</ion-label>
       <ion-label *ngIf="enableCheck[4]"><ion-text style="font-weight: bold; font-size: 110%;">Cuestionario QLQ-BR23</ion-text></ion-label>
       <p class="info_time" *ngIf="enableCheck[4]">Tiempo estimado: <ion-text style="font-weight: bold;">4 minutos</ion-text></p>
       <ion-button mode="ios" expand="block" [disabled]="!enableCheck[4]" [routerLink]="['/qlqbr']">Comenzar</ion-button>
@@ -122,7 +122,7 @@
       <ion-card-subtitle *ngIf="!enableCheck[6]">Estado: <ion-text color="danger">Cerrado</ion-text></ion-card-subtitle>
     </ion-card-header>
     <ion-card-content>
-      <ion-label *ngIf="!enableCheck[6]">Disponible a partir del: {{periodoEstetica}}</ion-label>
+      <ion-label *ngIf="!enableCheck[6]">{{ textoCerrado(periodoEstetica) }}</ion-label>
       <ion-label *ngIf="enableCheck[6]"><ion-text style="font-weight: bold; font-size: 110%;">Cuestionario Valoración Estética</ion-text></ion-label>
       <p class="info_time" *ngIf="enableCheck[6]">Tiempo estimado: <ion-text style="font-weight: bold;">4 minutos</ion-text></p>
       <ion-button mode="ios" expand="block" [disabled]="!enableCheck[6]" [routerLink]="['/estetica']">Comenzar</ion-button>
@@ -139,9 +139,9 @@
         <ion-card-subtitle *ngIf="!enableCheck[3]">Estado: <ion-text color="danger">Cerrado</ion-text></ion-card-subtitle>
       </ion-card-header>
       <ion-card-content>
-        <ion-label *ngIf="!enableCheck[3]">Disponible a partir del: {{periodoMC}}</ion-label>
+        <ion-label *ngIf="!enableCheck[3]">{{ textoCerrado(periodoMC) }}</ion-label>
         <ion-label *ngIf="enableCheck[3]"><ion-text style="font-weight: bold; font-size: 110%;">Cuestionario Mini-Cog</ion-text></ion-label>
-        <p class="info_time" *ngIf="enableCheck[2]">Tiempo estimado: <ion-text style="font-weight: bold;">3 minutos</ion-text></p>
+        <p class="info_time" *ngIf="enableCheck[3]">Tiempo estimado: <ion-text style="font-weight: bold;">3 minutos</ion-text></p>
         <ion-button mode="ios" expand="block" [disabled]="!enableCheck[3]" [routerLink]="['/mini-cog']">Comenzar</ion-button>
       </ion-card-content>
     </ion-card>
@@ -150,13 +150,13 @@
       <ion-card-header>
         <ion-card-title>Cuestionario de Usabilidad</ion-card-title>
         <br>
-        <ion-card-subtitle *ngIf="enableCheck[3]">Estado: <ion-text color="success">Disponible</ion-text></ion-card-subtitle>
-        <ion-card-subtitle *ngIf="!enableCheck[3]">Estado: <ion-text color="danger">Cerrado</ion-text></ion-card-subtitle>
+        <ion-card-subtitle *ngIf="enableCheck[7]">Estado: <ion-text color="success">Disponible</ion-text></ion-card-subtitle>
+        <ion-card-subtitle *ngIf="!enableCheck[7]">Estado: <ion-text color="danger">Cerrado</ion-text></ion-card-subtitle>
       </ion-card-header>
       <ion-card-content>
-        <ion-label *ngIf="!enableCheck[3]">Disponible a partir del: {{periodoFeedback}}</ion-label>
-        <ion-label *ngIf="enableCheck[3]"><ion-text style="font-weight: bold; font-size: 110%;">Cuestionario de Usabilidad</ion-text></ion-label>
-        <p class="info_time" *ngIf="enableCheck[2]">Tiempo estimado: <ion-text style="font-weight: bold;">3 minutos</ion-text></p>
-        <ion-button mode="ios" expand="block" [disabled]="!enableCheck[3]" [routerLink]="['/feedback']">Comenzar</ion-button>
+        <ion-label *ngIf="!enableCheck[7]">Su equipo se lo abrirá cuando corresponda.</ion-label>
+        <ion-label *ngIf="enableCheck[7]"><ion-text style="font-weight: bold; font-size: 110%;">Cuestionario de Usabilidad</ion-text></ion-label>
+        <p class="info_time" *ngIf="enableCheck[7]">Tiempo estimado: <ion-text style="font-weight: bold;">3 minutos</ion-text></p>
+        <ion-button mode="ios" expand="block" [disabled]="!enableCheck[7]" [routerLink]="['/feedback']">Comenzar</ion-button>
       </ion-card-content>
     </ion-card>

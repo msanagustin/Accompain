@@ -65,8 +65,7 @@ export class EsteticaPage implements OnInit {
   }
 
   postEsteticaForm(): void {
-    const date = this.dateTimeSrvc.getCurrentDateTime();
-    const date2 = date.getFullYear() + "-" + (date.getMonth() + 1) + "-" + date.getDate();
+    const date2 = this.dateTimeSrvc.getFechaRedcap();   // CAMBIO 21
     this.estetica_form.fecha_estetica = date2;
 
     let i = 0;
@@ -93,14 +92,14 @@ export class EsteticaPage implements OnInit {
 
     this.esteticaSrvc.postEsteticaForm(this.estetica_form).then(() => {
       this.enviando = false;
-      this.questSrvc.blockQuest(2);
+      this.questSrvc.blockQuest(7);   // CAMBIO 21: antes 2 (cerraba QLQ-C30)
       this.estetica_form = {};
       this.router.navigateByUrl("tabs/quest");
       this.presentToast();
     }).catch(err => {
       this.enviando = false;
       console.error('Error al enviar estética:', err);
-      this.errorAlert.envioFallido(() => this.enviarFormulario());
+      this.errorAlert.envioFallido(() => this.enviarFormulario(), undefined, err);
     });
   }
 
@@ -145,7 +144,8 @@ export class EsteticaPage implements OnInit {
   async presentToast() {
     const toast = await this.toastCntrl.create({
       message: 'Sus respuestas se han registrado correctamente.',
-      duration: 2000,
+      duration: 4000,
+      cssClass: 'toast-grande',
       mode: 'ios',
       color: "success"
     });

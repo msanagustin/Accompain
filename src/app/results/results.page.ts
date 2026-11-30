@@ -2,7 +2,10 @@ import { Component, ElementRef, OnInit, ViewChild } from '@angular/core';
 
 import * as moment from 'moment';
 
-import { ChartService } from '../services/charts/charts.service';
+import { EvaService } from '../services/eva/eva.service';
+import { AuthenticationService } from '../services/authentication/authentication.service';
+import { PatientService } from '../services/patient/patient.service';
+import { GrupoCancerService } from '../services/grupo-cancer/grupo-cancer.service';
 import { Chart, registerables} from 'chart.js';
 import { StorageService } from '../services/storage/storage.service';
 
@@ -19,146 +22,74 @@ export class ResultsPage implements OnInit{
   @ViewChild('lineCanvas') private lineCanvas: ElementRef;
 
 
-MONTHS = ['Enero','Febrero','Marzo','Abril','Mayo','Junio','Julio','Agosto','Septiembre','Octubre','Noviembre','Diciembre'];
 
   
   id: number;
 
   barChart: any;
   lineChart: any;
-  fecha: string;
-  mes: string;
 
   xEVA: string[] = [];
   yEVA: number[] = [];
-  xPRE: string[] = [];
-  yPRE: number[] = [];
 
   yQuest: number[] = [];
   noData = false;
+  errorDatos = false;   // CAMBIO 21
 
   constructor(
-    private chartSrvc: ChartService,
+    private evaSrvc: EvaService,
+    private authSrvc: AuthenticationService,
+    private patientSrvc: PatientService,
+    private grupoSrvc: GrupoCancerService,
     private storage: StorageService
     ) { 
-      this.getStorage().then(data => {});
+      
     }
 
-  async ngOnInit() {
-    await this.getStorage(); // asegura que this.id está listo
-    this.fecha = moment().format('MM-YYYY');
-    console.log('Fecha actual esperada (this.fecha):', this.fecha);
-
-    this.mes = this.MONTHS[+(moment().format('M')) - 1];
-  
-    this.patientEva(null);
-    this.patientNumQuest(null);
-  }
-  
+  ngOnInit() {}
 
   ionViewWillEnter() {
-    this.patientEva(null);
-    this.patientNumQuest(null);
+    this.actualizar(null);
   }
-
 
   async getStorage(): Promise<number> {
     const data = await this.storage.getString('record_id');
     this.id = +data; // asegura que sea un número
     return this.id;
   }
-  
 
-
-  //Método que elimina un mensaje (ASYNC/AWAIT)
-  patientEva(event) {
-    //Vaciamos las variables cada vez que se llama a la función
-    this.xPRE = [];
-    this.yPRE = [];
-
-    this.chartSrvc.getData(202).then(datos => {
-      console.log('Datos EVA:', datos);
-      const results = datos.filter((place) =>
-      place.record_id == this.id && place.eva !== '');
-
-      for (const valor of results) {
-        if (!valor.fecha_eva) continue;
-      
-        const fechaValida = moment(valor.fecha_eva, 'YYYY-MM-DD', true);
-        if (!fechaValida.isValid()) continue;
-      
-        const mesDelValor = fechaValida.format('MM-YYYY');
-        const dia = fechaValida.format('DD/MM');
-      
-        if (mesDelValor === this.fecha) {
-          if (!this.xPRE.includes(dia)) {
-            this.xPRE.push(dia);
-            const index = this.xPRE.indexOf(dia);
-            this.axeY(index, +valor.eva);
-          } else {
-            const index = this.xPRE.indexOf(dia);
-            this.axeY(index, +valor.eva);
-          }
-        }
-      }
-      
-      
-      console.log('xPRE antes de merge:', this.xPRE);
-      console.log('yPRE antes de merge:', this.yPRE);
-
-
-      //Ordenamos el array cronológicamente
-      let merge = this.xPRE.map((day,i) => {
-        return {
-          x: this.xPRE[i],
-          y: this.yPRE[i]
-
-        }
-      })
-
-      const dataSort = merge.sort(function(a, b) {
-        return (a.x < b.x) ? -1 : (a.x > b.x) ? 1 : 0;
-      });
-      console.log('xEVA final:', this.xEVA);
-      console.log('yEVA final:', this.yEVA);
-
-
-      this.xEVA = [];
-      this.yEVA = [];
-      for (let n=0; n < dataSort.length; n++){
-        this.xEVA.push(dataSort[n].x);
-        this.yEVA.push(dataSort[n].y);
-      }
-      console.log('xEVA:', this.xEVA);
-      console.log('yEVA:', this.yEVA);
-      this.noData = this.xEVA.length === 0;
-
-      if (this.xEVA.length === 0) {
-        this.noData = true;
-      } else {
-        this.noData = false;
-      }
-
-      this.lineChartMethod();
-
-      if (event)
-        event.target.complete();
-      }, error => {
-      if (event)
-        event.target.complete();
-    });
+  async actualizar(event) {
+    await this.getStorage();
+    await Promise.all([this.patientEva(), this.patientNumQuest()]);
+    if (event) {
+      event.target.complete();
+    }
   }
 
-  axeY(index: number, valor: number){
-    if ((this.yPRE.length-1) < index){
-      this.yPRE.push(valor);
-    } else {
-      //Hace la media de los valores de un mismo día
-      //this.yPRE[index] = ((this.yPRE[index]+valor)/2);
-      //Se queda con el valor máximo de entre dos valores
-      if (this.yPRE[index]<valor){
-        this.yPRE[index] = valor;
-      }
+  // CAMBIO 21: se leen solo los EVA de ESTE paciente (antes se pedía un informe de REDCap con todos,
+  // y ese informe no existe en el proyecto). Se muestran los últimos 30 días, el máximo de cada día.
+  async patientEva() {
+    try {
+      const filas: any[] = await this.evaSrvc.getEva(this.id).toPromise();
+      const desde = moment().startOf('day').subtract(30, 'days');
+      const porDia: { [dia: string]: number } = {};
+      (filas || []).forEach(v => {
+        const dia = moment(v.fecha_eva, 'YYYY-MM-DD', true);
+        if (v.eva === '' || v.eva === undefined || !dia.isValid() || dia.isBefore(desde) || dia.isAfter(moment())) {
+          return;
+        }
+        const clave = dia.format('YYYY-MM-DD');
+        porDia[clave] = Math.max(porDia[clave] === undefined ? 0 : porDia[clave], +v.eva);
+      });
+      const dias = Object.keys(porDia).sort();
+      this.xEVA = dias.map(x => moment(x, 'YYYY-MM-DD').format('DD/MM'));
+      this.yEVA = dias.map(x => porDia[x]);
+      this.noData = dias.length === 0;
+      this.errorDatos = false;
+      this.lineChartMethod();
+    } catch (err) {
+      console.error('No se pudieron cargar los EVA:', err);
+      this.errorDatos = true;
     }
   }
 
@@ -193,35 +124,20 @@ MONTHS = ['Enero','Febrero','Marzo','Abril','Mayo','Junio','Julio','Agosto','Sep
       }
     });
   }
-  patientNumQuest(event) {
-    this.yQuest = [];
-  
-    this.chartSrvc.getData(203).then(datos => {
-      const result = datos.filter(place => place.record_id == this.id);
-  
-      console.log("Datos Cuestionarios:", result);
-  
-      if (result.length === 0 || !result[0]?.num_eva) {
-        console.warn("No hay datos de cuestionarios disponibles para este paciente.");
-        this.yQuest = [0, 0, 0];  // O cualquier fallback
-      } else {
-        this.yQuest.push(
-          +result[0].num_eva,
-          +result[0].num_med,
-         // +result[0].num_sintomas,
-          +result[0].num_sintomasmama
-        );
-      }
-  
+  async patientNumQuest() {
+    try {
+      const ficha: any[] = await this.authSrvc.getUser(this.id).toPromise();
+      const paciente: any = await this.patientSrvc.getPatient(this.id).toPromise();
+      const c = (ficha && ficha[0]) || {};
+      const mama = this.grupoSrvc.grupoDe(paciente && paciente[0] && paciente[0].tipo_primario) === 'mama';
+      this.yQuest = [+(c.num_eva || 0), +(c.num_med || 0), +((mama ? c.num_sintomasmama : c.num_sintomas) || 0)];
       this.barChartMethod();
-  
-      if (event) event.target.complete();
-    }).catch(error => {
-      console.error("Error obteniendo cuestionarios:", error);
-      if (event) event.target.complete();
-    });
+    } catch (err) {
+      console.error('No se pudieron cargar los cuestionarios respondidos:', err);
+      this.errorDatos = true;
+    }
   }
-  
+
   barChartMethod() {
     if (this.barChart) {
       this.barChart.destroy();
@@ -251,7 +167,8 @@ MONTHS = ['Enero','Febrero','Marzo','Abril','Mayo','Junio','Julio','Agosto','Sep
       scales: {
         y: {
           ticks: {
-            stepSize: 1
+            stepSize: 1,
+            precision: 0
           }
         }
       }

@@ -182,10 +182,11 @@ async postRegister(action: number): Promise<void>{
       
       this.dataSrvc.import(data_register).subscribe(async (res) => {
         await this.cerrarRueda();
-        this.runnerSrvc.borrarUsuario();   // CAMBIO 16: el segundo plano deja de consultar
-        this.storage.clear().then( value => {
-          this.router.navigateByUrl('authentication');
-        })
+        await this.runnerSrvc.borrarUsuario();   // CAMBIO 16: el segundo plano deja de consultar
+        await this.storage.clear();
+        // CAMBIO 21: se recarga la app entera. Los servicios guardan en memoria el paciente y sus contadores:
+        // sin recargar, quien entrase después podía guardar sus respuestas en la ficha del anterior.
+        window.location.replace('/');
       }, () => this.cerrarRueda())   // si falla, la rueda no se queda abierta
   
     }, () => this.cerrarRueda())

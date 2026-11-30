@@ -14,11 +14,8 @@ import { ErrorAlertService } from 'src/app/services/error-alert/error-alert.serv
 })
 export class SymptomsPage implements OnInit {
 
-  categories = ['Dermatológico', 'Hematológico', 'Respiratorio', 'Ginecológico/Rep Femenino', 'Endocrino/Rep Masculino', 'Urinario', 'Gastrointestinal', 'General', 'Neurológico'];
   symptoms_questions = []; // Para almacenar todas las preguntas del JSON
   symptoms_form: Symptoms = {};
-  showQuestions: boolean = false;
-  selectedCategory: string = 'Síntomas';
 
   enviando = false;   // CAMBIO 9
 
@@ -39,35 +36,35 @@ export class SymptomsPage implements OnInit {
     });
   }
 
-  selectSymptom(category: string) {
-    this.showQuestions = true;
-    this.selectedCategory = category;
-    this.symptomsSrvc.getSymptomsQuestionsByCategory(category).subscribe(data => {
-      this.symptoms_questions = data;
-      console.log(this.symptoms_questions);
-    });
+  // Subpreguntas que hay que contestar: solo las de los síntomas marcados con "Sí"
+  subpreguntas(symptom: any): any[] {
+    const si = symptom.answers.find((r: any) => r.redcap_value === 1);
+    return this.symptoms_form[symptom.redcap_value] === 1 && si && si.properties ? si.properties : [];
+  }
+
+  private vacia(clave: string): boolean {
+    const v = this.symptoms_form[clave];
+    return v === undefined || v === null || String(v).trim() === '';
   }
 
   postSymptomsForm() {
-    var date = this.dateTimeSrvc.getCurrentDateTime();
-    var date2 = date.getFullYear() + "-" + (date.getMonth() + 1) + "-" + date.getDate();
-    this.symptoms_form.fecha_sintomas = date2;
+    this.symptoms_form.fecha_sintomas = this.dateTimeSrvc.getFechaRedcap();   // CAMBIO 21
 
-    // Contar el número total de preguntas y subpreguntas
-    let totalQuestions = 0;
-    this.symptoms_questions.forEach(question => {
-      totalQuestions++; // Cuenta la pregunta principal
-      if (this.symptoms_form[question.redcap_value] == 1 && question.answers[1].properties) {
-        totalQuestions += question.answers[1].properties.length; // Añade el número de subpreguntas si la respuesta es "Sí"
+    let vacios = 0;
+    this.symptoms_questions.forEach((q: any) => {
+      if (this.vacia(q.redcap_value)) { vacios++; }
+      const visibles = this.subpreguntas(q);
+      visibles.forEach((p: any) => { if (this.vacia(p.redcap_value)) { vacios++; } });
+      // Si el síntoma es "No", se borra lo que se hubiera contestado antes en sus subpreguntas
+      if (visibles.length === 0) {
+        q.answers.forEach((r: any) => (r.properties || []).forEach((p: any) => {
+          if (p.redcap_value in this.symptoms_form) { this.symptoms_form[p.redcap_value] = ''; }
+        }));
       }
     });
 
-    // Contar el número de preguntas respondidas
-    var answeredQuestions = Object.keys(this.symptoms_form).length;
-
-    if (answeredQuestions < (totalQuestions+1)) {
-      var camposVacios = totalQuestions - answeredQuestions;
-      this.presentAlert(camposVacios);
+    if (vacios > 0) {
+      this.presentAlert(vacios);
     } else {
       this.enviarFormulario();
     }
@@ -84,12 +81,10 @@ export class SymptomsPage implements OnInit {
       this.symptoms_form = {};
       this.router.navigateByUrl('tabs/quest');
       this.presentToast();
-      this.showQuestions = false;
-      this.selectedCategory = 'Síntomas';
     }).catch(err => {
       this.enviando = false;
       console.error('Error al enviar síntomas:', err);
-      this.errorAlert.envioFallido(() => this.enviarFormulario());
+      this.errorAlert.envioFallido(() => this.enviarFormulario(), undefined, err);
     });
   }
 
@@ -100,8 +95,6 @@ export class SymptomsPage implements OnInit {
       i++;
     }
     if(i == 0){
-      this.showQuestions = false;
-      this.selectedCategory = 'Síntomas';
       this.router.navigateByUrl('tabs/quest');
     } else {
       this.presentAlertConfirm().then(data => {});
@@ -112,7 +105,7 @@ export class SymptomsPage implements OnInit {
     const alert = await this.alertCntrl.create({
       cssClass: 'my-custom-class',
       header: 'Campos incompletos',
-      message: `Hay ${num+1} campos vacíos`,
+      message: num === 1 ? 'Le falta 1 respuesta.' : `Le faltan ${num} respuestas.`,
       mode: 'ios',
       buttons: ['Vale']
     });
@@ -121,9 +114,13 @@ export class SymptomsPage implements OnInit {
   }
 
   leaveQuest2() {
+    if (Object.keys(this.symptoms_form).length === 0) {   // sin respuestas no hay nada que perder
+      this.router.navigateByUrl('tabs/quest');
+      return;
+    }
     this.alertCntrl.create({
-      header: '¿Seguro que quieres salir del cuestionario?',
-      message: 'Si sales, perderás todos tus progresos.',
+      header: '¿Seguro que quiere salir del cuestionario?',
+      message: 'Si sale, perderá las respuestas.',
       buttons: [
         {
           text: 'Permanecer',
@@ -132,8 +129,6 @@ export class SymptomsPage implements OnInit {
         }, {
           text: 'Salir',
           handler: () => {
-            this.showQuestions = false;
-            this.selectedCategory = 'Síntomas'; // Restablecer el título al valor inicial
             this.router.navigateByUrl('tabs/quest');
           }
         }
@@ -144,12 +139,12 @@ export class SymptomsPage implements OnInit {
   async presentToast() {
     const toast = await this.toastCntrl.create({
       message: 'Sus respuestas se han registrado correctamente.',
-      duration: 2000,
+      duration: 4000,
+      cssClass: 'toast-grande',
       mode: 'ios',
       color: "success"
     });
     toast.present();
-    this.showQuestions = false;
   }
 
   async presentAlertConfirm() {

@@ -65,7 +65,7 @@ export class MessageComponent implements OnInit {
       console.error('Error al guardar el estado del mensaje:', err);
       // se deshace el cambio local para que la pantalla no mienta
       this.message.mensaje_leido = this.message.mensaje_leido === '1' ? '0' : '1';
-      this.errorAlert.envioFallido(() => this.changeReadStatus(), 'No se ha podido guardar el cambio');
+      this.errorAlert.envioFallido(() => this.changeReadStatus(), 'No se ha podido guardar el cambio', err);
     });
 
     //this.messages.splice(parseInt(id,10)-1,1,message);
@@ -118,7 +118,7 @@ export class MessageComponent implements OnInit {
       if (aviso) { this.presentToast(aviso); }
     }).catch(err => {
       console.error('Error al guardar la confirmación:', err);
-      this.errorAlert.envioFallido(() => this.changeConfirmationStatus(valor), 'No se ha podido guardar el cambio');
+      this.errorAlert.envioFallido(() => this.changeConfirmationStatus(valor), 'No se ha podido guardar el cambio', err);
     });
 
   }

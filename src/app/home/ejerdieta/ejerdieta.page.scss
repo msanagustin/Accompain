@@ -141,3 +141,8 @@ ion-card-title {
 .tarjeta-ejercicio .custom-button:hover {
   background-color: var(--accompain-verde-ejercicio) !important;
 }
+
+/* CAMBIO 21: en pantallas estrechas el título no tapa la flecha */
+@media (max-width: 375px) {
+  ion-toolbar ion-title { font-size: 15px; padding-left: 52px; padding-right: 12px; }
+}

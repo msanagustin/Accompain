@@ -8,7 +8,6 @@ import { Symptoms } from 'src/app/redcap_interfaces/symptoms';
 import { Observable } from 'rxjs';
 import { HttpClient } from '@angular/common/http';
 
-import { map } from 'rxjs/operators';
 
 @Injectable({
   providedIn: 'root'
@@ -17,7 +16,9 @@ export class SymptomsService {
 
   id: number;
   num_symptoms: number;
-  private symptomsUrl = '../../../assets/data/symptoms.json';
+  // CAMBIO 21: lista corta, la que existe en REDCap (sintomas_ctcae). La larga por categorías sigue en
+  // symptoms.json, pero 130 de sus 150 campos no están en REDCap y el envío se rechazaba entero.
+  private symptomsUrl = '../../../assets/data/symptoms-ctcae.json';
 
   constructor(
     private dataSrvc: DataService,
@@ -36,19 +37,13 @@ export class SymptomsService {
     })
   }
 
-  getSymptomsQuestionsByCategory(category: string) {
-    return this.http.get(this.symptomsUrl).pipe(
-      map(data => Object.values(data).filter(symptom => symptom.category === category))
-    );
-  }
-
   async getStorage(){
     const data = await this.storage.getString('record_id');
     this.id = +data;
   }
 
   getSymptomsQuestions(): Observable<any> {
-    return this.http.get('../../../assets/data/symptoms.json');
+    return this.http.get(this.symptomsUrl);
   }
 
   // Import del cuestionario de síntomas
@@ -67,29 +62,6 @@ export class SymptomsService {
 
     for (var key in symptoms_form) {
       data[0][key] = symptoms_form[key];
-    }
-
-    for (var key in symptoms_form) {
-
-      if (key.includes('frec_')) {
-        const root = key.slice(5);
-        const symptom = root+'_sintoma'
-        if (symptoms_form[symptom] == 0) {
-          data[0][key] = '';
-        }
-      } else if (key.includes('intensidad_')) {
-        const root = key.slice(11);
-        const symptom = root+'_sintoma'
-        if (symptoms_form[symptom] == 0) {
-          data[0][key] = '';
-        }
-      } else if (key.includes('consecuencia_')){
-        const root = key.slice(13);
-        const symptom = root+'_sintoma'
-        if (symptoms_form[symptom] == 0) {
-          data[0][key] = '';
-        } 
-      }
     }
 
     // CAMBIO 9: esperar a REDCap antes de dar el envío por bueno
