@@ -1,0 +1,44 @@
+<ion-header>
+  <ion-toolbar class="ppal-toolbar">
+    <ion-buttons slot="start" class="close-buttons">
+      <ion-back-button text="" aria-label="Volver a cuestionarios" icon="arrow-back" color="light" defaultHref="/tabs/quest"></ion-back-button>
+    </ion-buttons>
+    <ion-title>Mi día a día</ion-title>
+  </ion-toolbar>
+</ion-header>
+
+<ion-content>
+  <div class="ac-pagina">
+    <p class="maqueta"><ion-icon name="construct-outline" aria-hidden="true"></ion-icon><span><b>Propuesta.</b> Las preguntas aún no están disponibles y no se guarda nada.</span></p>
+
+    <p class="entrada">Queremos saber cómo se encuentra entre una consulta y otra. Puede hacerlo a su ritmo y en varios días.</p>
+
+    <h2 id="quien">¿Quién va a contestar?</h2>
+    <div role="radiogroup" aria-labelledby="quien">
+      <button type="button" role="radio" class="opcion" *ngFor="let o of opciones" [class.elegida]="quien === o.valor" [attr.aria-checked]="quien === o.valor" (click)="elegir(o.valor)">
+        <ion-icon [name]="quien === o.valor ? 'checkmark-circle' : 'ellipse-outline'" aria-hidden="true"></ion-icon>
+        <span>{{ o.titulo }}<small *ngIf="o.resumen">{{ o.resumen }}</small></span></button>
+    </div>
+
+    <ng-container *ngIf="quien === 'otro'">
+      <h2 id="parentesco">¿Quién es usted?</h2>
+      <div class="chips" role="radiogroup" aria-labelledby="parentesco">
+        <button type="button" role="radio" *ngFor="let x of parentescos" [class.elegida]="parentesco === x" [attr.aria-checked]="parentesco === x" (click)="parentesco = x">{{ x }}</button>
+      </div>
+    </ng-container>
+
+    <h2>Partes</h2>
+    <div class="avance"><div class="barra" role="progressbar" aria-valuenow="0" aria-valuemin="0" [attr.aria-valuemax]="partes.length" aria-label="Partes hechas"><div style="width: 0"></div></div><span>0 de {{ partes.length }} partes hechas</span></div>
+    <p class="ac-suave" *ngIf="!listo">Elija antes quién va a contestar.</p>
+
+    <button type="button" class="parte" *ngFor="let p of partes" [class.bloqueada]="bloqueada(p)" [disabled]="!listo" (click)="abrir(p)">
+      <ion-icon [name]="p.icono" aria-hidden="true"></ion-icon>
+      <span>{{ p.titulo }}<small>{{ p.resumen }}</small>
+        <small class="escala" *ngIf="p.escala">{{ p.escala }}</small>
+        <small class="solo" *ngIf="bloqueada(p)">Solo la puede contestar el paciente</small></span>
+      <ion-icon class="flecha" [name]="bloqueada(p) ? 'lock-closed-outline' : 'chevron-forward'" aria-hidden="true"></ion-icon>
+    </button>
+
+    <app-aviso-urgencias></app-aviso-urgencias>
+  </div>
+</ion-content>

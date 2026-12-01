@@ -1,0 +1,16 @@
+/* Letra más grande que en el resto de la app: está pensado para personas mayores */
+.maqueta { display: flex; align-items: center; gap: 12px; margin: 0 0 16px; padding: 12px 16px; border: 1px dashed #a9823a; border-radius: 14px; background: #fff8e6; color: #4a3600; font-size: 16px; line-height: 1.4; ion-icon { font-size: 26px; flex: none; } }
+.entrada { font-size: 21px; line-height: 1.5; margin: 0 0 8px; }
+h2 { font-size: 23px; font-weight: 800; line-height: 1.3; margin: 24px 0 12px; color: #12303a; }
+.opcion { display: flex; align-items: center; gap: 14px; width: 100%; min-height: 70px; padding: 12px 16px; margin-bottom: 10px; border: 2px solid #b9cfdf; border-radius: 16px; background: #fff; color: #12303a; font-size: 21px; line-height: 1.3; text-align: left;
+  ion-icon { font-size: 30px; flex: none; color: #5c7d94; } small { display: block; margin-top: 2px; font-size: 17px; color: #43606f; }
+  &.elegida { border-color: #1f6391; background: #efe6f7; font-weight: 700; ion-icon { color: #1f6391; } small { font-weight: 400; color: #33505f; } } }
+.chips { display: grid; grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); gap: 10px;
+  button { min-height: 60px; padding: 8px 10px; border: 2px solid #b9cfdf; border-radius: 14px; background: #fff; color: #12303a; font-size: 19px; }
+  .elegida { border-color: #1f6391; background: #efe6f7; font-weight: 700; } }
+.avance { margin-bottom: 14px; span { font-size: 18px; font-weight: 600; color: #12303a; } }
+.barra { height: 12px; margin-bottom: 6px; border-radius: 6px; background: #e2d3f0; overflow: hidden; div { height: 100%; background: #1f6391; } }
+.parte { display: flex; align-items: center; gap: 16px; width: 100%; min-height: 92px; padding: 16px; margin-bottom: 12px; border-radius: 20px; background: #efe6f7; color: #12303a; font-size: 22px; font-weight: 700; line-height: 1.25; text-align: left;
+  > ion-icon { font-size: 38px; flex: none; color: #1f6391; } > .flecha { font-size: 26px; } > span { flex: 1; }
+  small { display: block; margin-top: 4px; font-size: 18px; font-weight: 400; color: #33505f; } .escala { font-size: 16px; color: #33505f; } .solo { font-weight: 700; color: #12303a; }
+  &:disabled { opacity: .55; } &.bloqueada { background: #edf1f4; > ion-icon { color: #5c7d94; } } }

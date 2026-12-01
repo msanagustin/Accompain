@@ -11,3 +11,17 @@ ion-card ion-button { min-height: 54px; margin-top: 12px; font-size: 19px; font-
 .vacio { text-align: center; padding: 28px 16px; color: #12303a;
   p { font-size: 20px; line-height: 1.4; } ion-icon { font-size: 64px; color: #5c7d94; }
   &.bien ion-icon { color: #1e7e34; } ion-button { min-height: 54px; font-weight: 700; } }
+
+/* CAMBIO 30: bloque propio del módulo oncogeriátrico */
+.pagina { display: flex; flex-direction: column; }
+.pagina > * { flex: none; }
+.apartado { font-size: 23px; }
+.pagina > ion-card, .pagina > .proximos { order: 1; }
+.modulo { order: 2; }
+.modulo.arriba { order: 0; }
+.modulo { margin: 6px 0 24px; padding-top: 18px; border-top: 2px solid #d3bfe6; }
+.tarjeta-modulo { padding: 20px; border: 2px solid #d3bfe6; border-radius: 20px; background: #efe6f7; color: #12303a; }
+.cabecera-modulo { display: flex; align-items: center; gap: 16px; ion-icon { font-size: 44px; flex: none; color: #1f6391; } p { margin: 0; font-size: 19px; line-height: 1.4; } }
+.tarjeta-modulo .barra { height: 12px; margin: 16px 0 6px; border-radius: 6px; background: #fff; overflow: hidden; div { height: 100%; background: #1f6391; } }
+.partes { margin: 0 0 14px; font-size: 18px; font-weight: 600; }
+.boton-modulo { width: 100%; min-height: 60px; border-radius: 16px; background: #1f6391; color: #fff; font-size: 20px; font-weight: 700; }

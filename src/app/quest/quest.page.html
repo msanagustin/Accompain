@@ -19,6 +19,7 @@
     </div>
 
     <ng-container *ngIf="cargado">
+      <h2 class="apartado" *ngIf="verModulo">Mis cuestionarios</h2>
       <div class="vacio bien" *ngIf="abiertas.length === 0">
         <ion-icon name="checkmark-circle" aria-hidden="true"></ion-icon>
         <p>Ahora mismo no tiene cuestionarios pendientes.</p>
@@ -26,6 +27,7 @@
 
       <h2 *ngIf="abiertas.length > 0">Por favor, complete los cuestionarios que están disponibles:</h2>
 
+      <h2 class="apartado proximos" *ngIf="verModulo && abiertas.length === 0">Próximos cuestionarios</h2>
       <!-- CAMBIO 23: tarjetas como las del Diario. Primero las disponibles -->
       <ion-card mode="ios" *ngFor="let t of tarjetas">
         <ion-card-header>
@@ -38,6 +40,17 @@
           <ion-button mode="ios" expand="block" [disabled]="!t.abierto" [routerLink]="t.ruta">Comenzar</ion-button>
         </ion-card-content>
       </ion-card>
+
+      <!-- Primero lo que tiene que hacer; si no hay nada pendiente, el módulo va antes que los que aún no tocan -->
+      <section class="modulo" [class.arriba]="abiertas.length === 0" *ngIf="verModulo">
+        <h2 class="apartado">Mi día a día</h2>
+        <div class="tarjeta-modulo">
+          <div class="cabecera-modulo"><ion-icon name="people-outline" aria-hidden="true"></ion-icon><p>Cómo se encuentra entre una consulta y otra. Puede hacerlo con o sin ayuda, y en varios días.</p></div>
+          <div class="barra" aria-hidden="true"><div style="width: 0"></div></div>
+          <p class="partes">0 de {{ numPartes }} partes hechas</p>
+          <button type="button" class="boton-modulo" routerLink="/tabs/quest/dia-a-dia">Ver las partes</button>
+        </div>
+      </section>
     </ng-container>
   </div>
 </ion-content>

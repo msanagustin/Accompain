@@ -1,12 +1,17 @@
 import { NgModule } from '@angular/core';
 import { RouterModule, Routes } from '@angular/router';
 import { QuestPage } from './quest.page';
+import { DiaADiaPage } from './dia-a-dia/dia-a-dia.page';
 
 
 const routes: Routes = [
   {
     path: '',
     component: QuestPage,
+  },
+  {
+    path: 'dia-a-dia',   // CAMBIO 30
+    component: DiaADiaPage,
   },
   {
     path: 'qlq',

@@ -2,6 +2,7 @@ import { Component, OnDestroy, OnInit } from '@angular/core';
 import { NavigationEnd, Router } from '@angular/router';
 import { Subscription } from 'rxjs';
 import { QuestService, TarjetaCuestionario } from '../services/quest/quest.service';
+import { MODULO_ONCOGERIATRICO_VISIBLE, PARTES_MODULO } from '../const/oncogeriatrico';   // CAMBIO 30
 import { AvisosService } from '../services/avisos/avisos.service';   // CAMBIO 10
 
 // CAMBIO 23: tarjetas como las del Diario, con las disponibles primero
@@ -15,6 +16,8 @@ export class QuestPage implements OnInit, OnDestroy {
   abiertas: TarjetaCuestionario[] = [];
   tarjetas: TarjetaCuestionario[] = [];
   cargado = false;
+  readonly verModulo = MODULO_ONCOGERIATRICO_VISIBLE;
+  readonly numPartes = PARTES_MODULO.length;
   error = false;
   private sub: Subscription;
 
